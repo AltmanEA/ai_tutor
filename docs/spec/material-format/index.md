@@ -1,6 +1,6 @@
 # Material Format
 id: material-format
-Version: 0.1.0
+Version: 0.2.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/material-format.changes.md

@@ -1,14 +1,15 @@
 # Glossary
 id: glossary
-Version: 0.2.0
+Version: 0.3.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
-has_translation: docs/ru/glossary/index-RU.md
 
 Canonical domain terms of the ai_tutor project. The English form is
-authoritative; the Russian form guides the translated mirror
-(`docs/ru/glossary/index-RU.md`).
+authoritative; Russian renderings follow the glossary's parenthesized
+equivalents (normative entry grammar, documentation-rules Glossary
+Management). The retired RU mirror lives at `docs/archive/ru-legacy/`
+(observational history, not authority).
 
 ## 1. Knowledge
 

@@ -1,10 +1,9 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.4.0
+Version: 0.5.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
-has_translation: docs/ru/project-concept/index-RU.md
 
 The concept of the ai_tutor project: AI-based means of automating the
 learning process. Council sessions read this document as the anchor for
@@ -231,5 +230,5 @@ expected to work with validation-feedback tooling (deferred, §10).
 ## 12. Glossary Note
 
 Domain terms used here are defined in the project glossary
-(`docs/en/glossary/index.md`); the glossary is authoritative for term
+(`docs/spec/glossary/index.md`); the glossary is authoritative for term
 forms in both languages.
