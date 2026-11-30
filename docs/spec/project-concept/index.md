@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.5.0
+Version: 0.6.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -65,9 +65,9 @@ tool calls.
 - A **concept** is a unit of knowledge uniting several senses of one
   entity, denoted in language by a **term**.
 - Cardinality: many senses → one concept → one term. Materials are
-  given to the Student in atoms that contain one thought each; concepts
+  given to the Student in atoms that contain one sense each; concepts
   are formed by gradually filling them with senses.
-- A definition gives only the main thought of the concept; the concept
+- A definition gives only the main sense of the concept; the concept
   is replenished with a sense when the term is refined.
 - Before a term's definition is met, the term may be used in material
   text as an ordinary natural-language word — except where the everyday

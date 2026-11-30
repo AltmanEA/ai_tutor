@@ -51,13 +51,13 @@ documents:
   - id: principles
     path: docs/guide/principles/index.md
     title: 'Как устроен ai_tutor: принципы'
-    version: 0.1.0
+    version: 0.2.0
     status: draft
     abstraction: reference
     type: guide
     spec_refs:
       - id: project-concept
-        version: 0.5.0
+        version: 0.6.0
       - id: glossary
         version: 0.3.0
     changelog-path: CHANGELOGS/principles.changes.md
@@ -65,7 +65,7 @@ documents:
   - id: project-concept
     path: docs/spec/project-concept/index.md
     title: ai_tutor Project Concept
-    version: 0.5.0
+    version: 0.6.0
     status: draft
     abstraction: conceptual
     type: spec
