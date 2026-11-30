@@ -1,0 +1,1 @@
+<!-- CHANGES v0.1.0: Initial knowledge model split from project-concept v0.8.0 sections 4-7 (teaching concept, material structure, naming, links); reference retargeting (operator-approved split, WIP task) -->

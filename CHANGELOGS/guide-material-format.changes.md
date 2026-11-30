@@ -1,2 +1,3 @@
+<!-- CHANGES v0.2.1: spec_refs sync after project-concept split (0.9.0; knowledge-model and learning-process; material-format 0.2.1; glossary 0.4.1) -->
 <!-- CHANGES v0.2.0: Rename id material-format -> guide-material-format (de-collide with same-named spec); spec_refs project-concept 0.5.0 -> 0.6.0 -->
 <!-- CHANGES v0.1.0: Initial Russian guide «Формат учебных материалов» — derivative of spec material-format, project-concept and glossary (operator-approved 2026-11-30) -->

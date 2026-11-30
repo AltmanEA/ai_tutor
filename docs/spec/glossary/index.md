@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.4.0
+Version: 0.4.1
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -22,7 +22,7 @@ Management). The retired RU mirror lives at `docs/archive/ru-legacy/`
   because its everyday word-sense diverges from its term-sense, so using
   the everyday word in its place risks a misconception; the Docent must
   not substitute a plain everyday description for such a term. See:
-  `project-concept` §4, §8.
+  `knowledge-model` §1, `learning-process` §1.
 - **name** (имя) — A unique identifier of an atom, a term or a sense
   within a course.
 

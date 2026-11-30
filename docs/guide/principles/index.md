@@ -1,13 +1,13 @@
 # Как устроен ai_tutor: принципы
 
 id: principles
-Version: 0.3.0
+Version: 0.3.1
 Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/principles.changes.md
 spec_refs:
-  - {id: project-concept, version: 0.8.0}
-  - {id: glossary, version: 0.4.0}
+  - {id: project-concept, version: 0.9.0}
+  - {id: glossary, version: 0.4.1}
 
 Человеческое описание того, как ai_tutor автоматизирует обучение: зачем
 он нужен, кто в нём участвует и как устроены знания, прогресс и занятие.

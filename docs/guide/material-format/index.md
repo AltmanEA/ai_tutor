@@ -1,14 +1,14 @@
 # Формат учебных материалов
 
 id: guide-material-format
-Version: 0.2.0
+Version: 0.2.1
 Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/guide-material-format.changes.md
 spec_refs:
-  - {id: material-format, version: 0.2.0}
-  - {id: project-concept, version: 0.6.0}
-  - {id: glossary, version: 0.3.0}
+  - {id: material-format, version: 0.2.1}
+  - {id: project-concept, version: 0.9.0}
+  - {id: glossary, version: 0.4.1}
 
 Русское описание того, как записывать учебный материал так, чтобы его
 безошибочно читала машина. Полные и точные правила — в спеке `material-format`;

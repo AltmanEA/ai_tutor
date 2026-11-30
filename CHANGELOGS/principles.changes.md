@@ -1,3 +1,4 @@
+<!-- CHANGES v0.3.1: spec_refs sync after project-concept split (project-concept 0.9.0; glossary 0.4.1) -->
 <!-- CHANGES v0.3.0: sync to project-concept 0.8.0 / glossary 0.4.0; add 'Как Доцент объясняет' section (consensus sess-docent-explanation-grounding) -->
 <!-- CHANGES v0.2.0: Aligned to project-concept 0.6.0: 'мысль'->'смысл' (sense is the domain term); 'с термином'->'с смыслом термина' -->
 <!-- CHANGES v0.1.0: Initial Russian guide «Как устроен ai_tutor: принципы» — derivative of spec project-concept and glossary (operator-approved 2026-11-30) -->

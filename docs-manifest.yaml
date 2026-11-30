@@ -17,7 +17,7 @@ documents:
   - id: glossary
     path: docs/spec/glossary/index.md
     title: Glossary
-    version: 0.4.0
+    version: 0.4.1
     status: draft
     abstraction: conceptual
     type: spec
@@ -26,23 +26,41 @@ documents:
   - id: guide-material-format
     path: docs/guide/material-format/index.md
     title: Формат учебных материалов
-    version: 0.2.0
+    version: 0.2.1
     status: draft
     abstraction: reference
     type: guide
     spec_refs:
       - id: material-format
-        version: 0.2.0
+        version: 0.2.1
       - id: project-concept
-        version: 0.6.0
+        version: 0.9.0
       - id: glossary
-        version: 0.3.0
+        version: 0.4.1
     changelog-path: CHANGELOGS/guide-material-format.changes.md
+
+  - id: knowledge-model
+    path: docs/spec/knowledge-model/index.md
+    title: Knowledge Model
+    version: 0.1.0
+    status: draft
+    abstraction: conceptual
+    type: spec
+    changelog-path: CHANGELOGS/knowledge-model.changes.md
+
+  - id: learning-process
+    path: docs/spec/learning-process/index.md
+    title: Learning Process
+    version: 0.1.0
+    status: draft
+    abstraction: conceptual
+    type: spec
+    changelog-path: CHANGELOGS/learning-process.changes.md
 
   - id: material-format
     path: docs/spec/material-format/index.md
     title: Material Format
-    version: 0.2.0
+    version: 0.2.1
     status: draft
     abstraction: format
     type: spec
@@ -51,21 +69,21 @@ documents:
   - id: principles
     path: docs/guide/principles/index.md
     title: 'Как устроен ai_tutor: принципы'
-    version: 0.3.0
+    version: 0.3.1
     status: draft
     abstraction: reference
     type: guide
     spec_refs:
       - id: project-concept
-        version: 0.8.0
+        version: 0.9.0
       - id: glossary
-        version: 0.4.0
+        version: 0.4.1
     changelog-path: CHANGELOGS/principles.changes.md
 
   - id: project-concept
     path: docs/spec/project-concept/index.md
     title: ai_tutor Project Concept
-    version: 0.8.0
+    version: 0.9.0
     status: draft
     abstraction: conceptual
     type: spec

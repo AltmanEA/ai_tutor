@@ -1,0 +1,1 @@
+<!-- CHANGES v0.1.0: Initial learning process split from project-concept v0.8.0 sections 8-9 (progress with Docent explanation invariants, lesson and step); reference retargeting (operator-approved split, WIP task) -->

@@ -1,13 +1,13 @@
 # Material Format
 id: material-format
-Version: 0.2.0
+Version: 0.2.1
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/material-format.changes.md
 
 Machine-parsable format of learning material files, per the
-`project-concept` hierarchy (§5–§7). This document defines the concrete
-syntax deferred by `project-concept` §10 ("material format and marker
+`knowledge-model` hierarchy (§2–§4). This document defines the concrete
+syntax deferred by `project-concept` §5 ("material format and marker
 specification"), as resolved by Council session
 `sess-material-format-2026-11-23`. Domain terms are defined in the
 glossary.
@@ -37,7 +37,7 @@ glossary.
 - An example begins with the marker `Example (name; term):`; an
   assignment begins with `Assignment (name; term):`. The name is
   mandatory and unique across the shared name space of atom, term and
-  sense names (`project-concept` §6); the term is optional.
+  sense names (`knowledge-model` §3); the term is optional.
 - An example/assignment marker without a link term —
   `Example (name):` — is permitted and carries no automatic link.
 - The link term in the marker is an implicit `requires` link from the
@@ -84,16 +84,16 @@ glossary.
 - A link list may contain several typed groups: `{refines: X, requires: A, B}`;
   the comma separates targets within one type; different types are
   written in one braces group, each introduced by its keyword and colon.
-- `refines` and `extends` take exactly one target (`project-concept` §7).
+- `refines` and `extends` take exactly one target (`knowledge-model` §4).
 - Parentheses `(...)` carry no format meaning: they are ordinary text.
 - A link to a term not yet defined in the course is legal
   (forward reference); a link unresolvable anywhere in the curriculum
   and a link from an atom to itself are errors
-  (`project-concept` §7 link closure rule).
+  (`knowledge-model` §4 link closure rule).
 
 ## 6. Errors
 
-The following are errors, not warnings (`project-concept` §10
+The following are errors, not warnings (`project-concept` §5
 invariant), detected at two levels:
 
 - **Syntax (per file)**: missing or malformed frontmatter; missing or
@@ -138,7 +138,7 @@ f(x) = x^2 + 3x.
 ## 8. Deferred
 
 - Tooling: parser/validator implementation, name index, IDE feedback —
-  separate session (`project-concept` §10).
+  separate session (`project-concept` §5).
 - `course_id` in frontmatter: undecided (OQ-A of
   `sess-material-format-2026-11-23`).
 - Canonical form of names reconciling exact-name and morphological
@@ -146,7 +146,7 @@ f(x) = x^2 + 3x.
 
 ## Cross-References
 
-- `project-concept` §5–§7 — hierarchy, naming, links (concept level);
+- `knowledge-model` §2–§4 — hierarchy, naming, links (concept level);
   heading levels there are to be aligned to this format in a separate
   Council session (operator decision 2026-11-23).
 - `glossary` — domain terms.
