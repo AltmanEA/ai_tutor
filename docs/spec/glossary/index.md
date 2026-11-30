@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.4.1
+Version: 0.5.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -59,9 +59,19 @@ Material hierarchy: lecture → topic → segment → atom.
 
 ## 4. Learning process
 
-- **progress** (прогресс) — The recorded state of mastery (level of
-  command) of each sense by a given Student, tracked over time with
-  account of memory dynamics.
+- **progress** (прогресс) — The recorded state of a Student's command of
+  each sense, tracked over time with account of memory dynamics; its
+  per-sense value is the retention level.
+- **retention level** (уровень запоминания) — The single continuous
+  per-sense quantity held by a Student for a sense: how firmly it is
+  consolidated. Raised by the Docent's explanation, by successful tests
+  and assignments, and by use as a building block of an explanation
+  (secondary, capped); lowered by repeated unrecovered failures and by
+  decay over time. A Student-invisible value, readable by the Professor
+  and used by the Docent as operational input. See: `learning-process` §1.
+- **familiar** (знакомый, о смысле) — A derived predicate on a sense, not
+  a stored quantity: its retention level exceeds the familiarity
+  threshold. See: `learning-process` §1.
 - **lesson** (занятие) — A continuous stretch of the learning process
   during which the Student studies a given volume of material; consists
   of a sequence of steps.

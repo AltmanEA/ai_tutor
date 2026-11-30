@@ -18,3 +18,13 @@
 - justification_hash: sha256:ab9ef097c5a4b4327cc11058a5ce08c6091bb09ecfc04c51eb50fbe58590ab33
 
 
+## BLG-sess-ret-1
+- summary: Docent both authors and grades the test whose success raises the retention level
+- origin: sess-retention-level/pedagogical-assessment-specialist
+- related_subjects: SUBJ-003
+- severity: medium
+- impact: Self-validated upward moves; needs deterministic validation
+- status: open
+- justification_hash: sha256:2b8ca124f0f59123e906e886e7cec3430d95b366e8c8efda5182020ef363d44c
+
+

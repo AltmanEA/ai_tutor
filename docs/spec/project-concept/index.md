@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.9.0
+Version: 0.10.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -106,7 +106,10 @@ expected to work with validation-feedback tooling (deferred, §5).
 - OQ-5 Cross-course identity: per-course namespace for a student taking
   several courses.
 - OQ-6 Memory-dynamics model: time base (wall-clock vs study time);
-  does it drive automatic re-presentation?
+  does it drive automatic re-presentation? (Scope fixed by
+  sess-retention-level 2026-11-30: decay curve shape and time base,
+  windows for explanation-refresh caps, failure clustering and re-take
+  caps; direction of every channel is decided, magnitudes are not.)
 - OQ-7 Policy for cyclic links.
 - OQ-8 Boundary of the Docent's authority to adjust the program.
 - OQ-9 Version compatibility of installed artifacts; rule precedence
@@ -115,7 +118,9 @@ expected to work with validation-feedback tooling (deferred, §5).
   model gives both to the Docent)?
 - OQ-11 Threshold of familiarity: how many confirmed applications and
   what time windows make a sense familiar for use in explanations, given
-  the memory-dynamics model of OQ-6?
+  the memory-dynamics model of OQ-6? (Scope fixed by sess-retention-level
+  2026-11-30: the threshold value read off the retention level, the
+  single quantity of which familiarity is a boolean projection.)
 
 ## 7. Glossary Note
 

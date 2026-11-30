@@ -1,3 +1,4 @@
+<!-- CHANGES v0.10.0: OQ-6 and OQ-11 scoped by the retention-level decision (consensus sess-retention-level) -->
 <!-- CHANGES v0.9.0: Split: sections 4-7 to knowledge-model, 8-9 to learning-process; Derived Documents section; section renumbering 10/11/12 to 5/6/7; reference retargeting (operator-approved split) -->
 <!-- CHANGES v0.8.0: Docent explanation from familiar material: §8 invariants (familiar-building-block criterion, plain substitution with step-record and deferred disclosure, hazardous-term ban, Professor-set level, Technician/Docent boundary); §9 cross-ref; §10 binding invariants + progress-data as data; OQ-11 (consensus sess-docent-explanation-grounding) -->
 <!-- CHANGES v0.7.0: Technician form decision (sess-technician-form): §2 supporting software = deterministic tooling scripts; §10 deferred scope rephrased, MCP demoted to optional deferred transport -->
