@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.6.0
+Version: 0.7.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -21,7 +21,8 @@ all programming; the target audience is students of IT specialties.
 Two projects are distinguished in the documentation:
 
 - **Core Project (Core)** — creation of the documentation set, skills
-  for AI agents, and supporting software (an MCP server).
+  for AI agents, and supporting software (deterministic tooling scripts;
+  see the Technician decision, §9 and §10).
 - **Learning Project** — the project into which the results of the
   Core Project are installed and in which the learning materials and
   the records of their mastery (progress data) live.
@@ -193,7 +194,11 @@ only within the scope of the student they belong to.
 Deferred to later Council sessions: material format and marker
 specification; role prompts and skill specifications; the progress and
 control-step specification; material authoring and validation tools;
-MCP server design and authorization.
+the Technician's subcommand contracts, audit-journal format, and memory-
+dynamics parameters (the form itself is decided: a deterministic CLI
+tooling package, §3 and §9; an MCP transport stays an optional future
+delivery over the same stateless core — no logic, no own authority — and
+is deferred).
 
 Already binding concept-level invariants (not deferred): single
 namespace with cross-kind uniqueness; the link closure rule; evidence

@@ -1,3 +1,4 @@
+<!-- CHANGES v0.7.0: Technician form decision (sess-technician-form): §2 supporting software = deterministic tooling scripts; §10 deferred scope rephrased, MCP demoted to optional deferred transport -->
 <!-- CHANGES v0.6.0: Terminology alignment: replace non-term 'thought' with domain term 'sense' in section 4 (atoms contain one sense; definition gives main sense) -->
 <!-- CHANGES v0.5.0: Spec+Guide migration (council-dist 0.2.0): relocated docs/en/project-concept to docs/spec/project-concept; retired has_translation and glossary cross-reference retargeted to docs/spec/; RU mirror archived to docs/archive/ru-legacy/ (operator-approved 2026-11-30) -->
 <!-- CHANGES v0.4.0: Russian translation added (docs/ru/project-concept/index-RU.md) per operator-approved changeset; EN frontmatter records has_translation -->

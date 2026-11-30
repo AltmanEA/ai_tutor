@@ -1,6 +1,11 @@
 
 # Council framework (managed block)
-sessions
+# Session workspaces are ephemeral; only the Consensus Document is retained
+# in git (fallback/index.md §Session workspace lifecycle — cleanup is the
+# operator's). Directories are re-included so git can descend into them.
+sessions/**
+!sessions/**/
+!sessions/**/consensus-doc.md
 .council/backup-*/
 .council/**/__pycache__/
 .council/telemetry/**/*.jsonl
