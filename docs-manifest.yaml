@@ -32,6 +32,36 @@ documents:
     type: spec
     changelog-path: CHANGELOGS/material-format.changes.md
 
+  - id: material-format
+    path: docs/guide/material-format/index.md
+    title: Формат учебных материалов
+    version: 0.1.0
+    status: draft
+    abstraction: reference
+    type: guide
+    spec_refs:
+      - id: material-format
+        version: 0.2.0
+      - id: project-concept
+        version: 0.5.0
+      - id: glossary
+        version: 0.3.0
+    changelog-path: CHANGELOGS/guide-material-format.changes.md
+
+  - id: principles
+    path: docs/guide/principles/index.md
+    title: 'Как устроен ai_tutor: принципы'
+    version: 0.1.0
+    status: draft
+    abstraction: reference
+    type: guide
+    spec_refs:
+      - id: project-concept
+        version: 0.5.0
+      - id: glossary
+        version: 0.3.0
+    changelog-path: CHANGELOGS/principles.changes.md
+
   - id: project-concept
     path: docs/spec/project-concept/index.md
     title: ai_tutor Project Concept
