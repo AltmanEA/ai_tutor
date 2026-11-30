@@ -1,16 +1,26 @@
 # Session Task Brief Template
 
+> `MODE: operational/v2.0.0` — операционный шаблон v2. Ссылочная конвенция файлов движка: `documentation-rules` §7.9.
+
 ---
 
 ## Purpose
 
 Fill this template **before** launching subagents. It ensures each role receives a focused task with clear expectations, preventing verbose or off-topic output.
 
-Copy the template below into a new file (`session-task-brief.md`) and fill every `[...]` field. Pass the completed file as context to all three subagents in Phase 2.
+Copy the template below into a new file (`session-task-brief.md`) and fill every `[...]` field. Pass the completed file as context to all activated subagents in Phase 2.
 
 ---
 
 ## Task Brief
+
+## Provenance (mandatory, copied to consensus-doc header)
+- **worktree-path:** [actual working directory of the session, e.g. `/home/ea/council`]
+- **mode:** [operational | dev-engine | dev-dogfood]
+- **engine:** [regulation this session is conducted by: `v1.0.<x>@<sha>` for operational/engine sessions; `draft@<sha>` for dogfood sessions (draft frozen Phase 1 → consensus-doc)]
+- **arbiter:** [semver@sha for gate windows | n/a (reason) otherwise] <!-- required field; value and criteria owned by arbiter-gate-rules.md L9–10 (gate sessions: two pins, engine + arbiter) -->
+- **backlog_id:** [set ONLY when this brief is raised from a backlog entry, e.g. `BLG-abc12345-2`; omit the line entirely otherwise; cross-reference per `index.md` §Phase 5 Extension — Project-Wide Promotion Gate]
+- **pin:** [draft-freeze-<N> tag — required for dogfood gate windows; omit otherwise] <!-- gate-window notation per arbiter-gate-rules.md; operator decision Q1, sess-fix-brief-provenance -->
 
 ### Session Goal
 [One sentence: what decision or outcome do we want by the end of this session?]
@@ -44,6 +54,73 @@ Copy the template below into a new file (`session-task-brief.md`) and fill every
 - Simple task: **0 rounds** → jump from review directly to consensus check
 - Medium task: **1 round**
 - Complex task: **up to 2 rounds** + targeted resolution if needed
+
+---
+
+## Scenario-driven Role Assignment (Pre-Phase 0)
+
+Per `index.md` §Pre-Phase 0 — Role Analyzer: fixed Core roles are always active. Advisory Extended roles may be recommended by the AI role analyzer before Phase 1 starts.
+
+### Analyzer Settings
+
+- **analyzer_enabled:** `[true | false]` (optional — omit to follow classification)
+  - `true` = force launch even for simple tasks.
+  - `false` = skip; Core-only roster is used regardless of complexity.
+  - Omitted = apply §Default Decision Rule of `session-complexity-threshold.md`
+    (Simple→`false`; Moderate→`true`, operator may reject; Complex→`true`,
+    mandatory unless operator disables with documented reason). Absence is an
+    intentional state, not a defect.
+
+- **enable_clarification_pass:** `[true | false]` (default `false`)
+  - `true` = run the Pre-Council Grill clarification pass (CA-3, see `index.md`
+    §Clarification Pass — Hybrid Grill) after scenario preview approval and before Phase 1.
+  - Skipped automatically on Simple (per `session-complexity-threshold.md` §Complexity Dimensions) and meta tasks (session economy).
+
+- **ca3_skipped:** `[true | false]` (default `false`)
+  - Set `true` ONLY when the pass was intended (`enable_clarification_pass: true`)
+    but did not run — an economy skip (Simple per `session-complexity-threshold.md` / meta task) or an
+    operator-decreed lightweight-protocol skip. A pass that ran needs no line
+    (its `ca3-clarify.jsonl` trace is the evidence); a pass that never was
+    intended stays `false`.
+  - Before Phase 1 the orchestrator checks this line is populated (presence,
+    not correctness); an intended-but-unrun pass with no trace and no skip line
+    is a silent-skip defect, flagged by the `ca3-skipguard` advisory
+    (`tools/check_all.py --rule ca3-skipguard`, medium, never-gating).
+
+- **ca3_skip_reason:** `[simple | meta | operator]` (required when `ca3_skipped: true`)
+  - `simple` = classified Simple per `session-complexity-threshold.md`
+    §Complexity Dimensions; `meta` = meta-task exemption
+    (`session-complexity-threshold.md` §Meta-task Exemption); `operator` =
+    operator-decreed lightweight protocol (precedent, no per-session
+    justification). Short free-text annotation may follow.
+
+### Task Complexity Assessment
+
+**Classification:** [Simple | Moderate | Complex] — per `session-complexity-threshold.md` (C1–C3)
+
+Rationale: [one phrase, e.g. "single-file prose fix" / "cross-spec audit" / "meta-procedure"]
+
+### Analyzer Artifacts
+
+When analyzer is enabled, the session workspace must contain:
+
+- **review-analyzer.json** — machine-readable output with schema `{core_locked, self_assessed_complexity, extended_roles[], timestamp, session_id}`.
+- **review-analyzer.md** — human-readable justification for each recommended extended role (one block per role, max 5–7 lines per role).
+
+Schema validation via `tools/check_all.py` (subcommand TBD per sess-council-role-selection action item №3).
+
+### Meta-task Exemption
+
+For meta-tasks (analyzing procedures, dogfood gate sessions, process improvement): set `analyzer_enabled: false` unless concrete protocol-level changes are under discussion.
+
+### Extended Role List (from analyzer or manual)
+
+If any Extended roles are activated, list them here (used in Phase 2 subagent launches):
+
+- `[Extended role name]: [justification, copied from analyzer or operator decision]`
+- ...
+
+---
 
 ### Subject List
 - `[SUBJ-ID]: [description]`

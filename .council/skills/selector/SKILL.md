@@ -45,9 +45,9 @@ Layer 1.  Activate Layer 2 behaviour:
 
 - **Facts + references**: output includes `facts[]` (evidence-based claims),
   `sources[]` (verifiable references with SHA-256), and `integrity{}`.
-- **EN authoritative**: English documentation (`docs/en/`) is the source of
-  truth.  Russian translations (`docs/ru/`) are derivative convenience and
-  do NOT appear in the output unless explicitly requested by the caller.
+- **Spec authoritative**: the spec tree (`docs/spec/`, English) is the source of
+  truth.  Human guides (`docs/guide/`, Russian) are derivative of the specs via
+  `spec_refs` and do NOT appear in the output unless explicitly requested by the caller.
 - **Docs by default**: documents are discovered from manifest entries with
   existing regular-file paths.
 - **Code opt-in**: codebase search is disabled by default (`modes.code == "off"`);
@@ -230,10 +230,10 @@ Documents with `status: archive` or located under archived paths:
 
 ## References
 
-- `docs/en/selector/index.md` — Selector specification (Layer 1 / Layer 2)
+- `docs/spec/selector/index.md` — Selector specification (Layer 1 / Layer 2)
 - `docs-manifest.yaml` — authoritative document index
 - `.council/fallback/index.md` — fallback-mode procedure and artifact conventions
-- `.council/docs/en/glossary/index.md` — project terminology
+- `.council/docs/spec/glossary/index.md` — project terminology
 - `.council/skills/selector/roles/selector_layer2.md` — Layer 2 role constraints
 
 ## Internal Runtime Harness (deterministic Layer 1)
@@ -251,12 +251,16 @@ checks (injection defence, index-only, integrity, budget, fail-closed, audit).
 
 The Council framework is isolated under `.council/` (consensus
 `sess-dist-isolated-install-2026-11-22`): every `tools/`, framework
-`docs/en/<framework-id>/`, `.agents/skills/` and `defaults/` path in this
+`docs/spec/<framework-id>/`, `.agents/skills/` and `fallback/` path in this
 file resolves under `.council/` (e.g. `.council/tools/check_all.py`,
-`.council/docs/en/documentation-rules/index.md`). Host-owned paths stay at
-the host root: your own `docs/en/<your-id>/` documents, the root
-`docs-manifest.yaml`, `CHANGELOGS/`, and `documenter/` translation
-provenance. Because the tools' default `--root` is the parent of their own
-location (`.council/`), always pass explicit roots for host work:
+`.council/docs/spec/documentation-rules/index.md`). Host-owned paths stay at
+the host root: your own `docs/spec/<your-id>/` documents, the root
+`docs-manifest.yaml`, and `CHANGELOGS/`. Because the tools' default `--root`
+is the parent of their own location (`.council/`), always pass explicit roots
+for host work:
 `python3 .council/tools/check_all.py --root . --core-root .council` and
 `python3 .council/tools/gen_manifest.py --root . --write`.
+
+Next steps: start with the framework glossary at
+`.council/docs/spec/glossary/index.md` before using domain terms; Russian
+guides follow post-upgrade (not yet shipped under Option X).

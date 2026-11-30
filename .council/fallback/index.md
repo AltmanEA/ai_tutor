@@ -1,15 +1,23 @@
 # Subagent Fallback Mode
-Version: 0.6.0
-Status: draft
-Last Modified: 2026-11-12
+Version: 2.0.0
+Status: active
+Last Modified: 2026-11-29
 Abstraction: reference
 changelog-path: CHANGELOGS/fallback-mode.changes.md
+
+> **ОПЕРАЦИОННАЯ ВЕРСИЯ v2.0.0 — правки только по подтверждённым дефектам.**
+> Это единственный операционный регламент Council (workspace `council/`,
+> branch `master`). Разработка следующих версий ведётся в dev-worktree
+> (движок `.engine/<version>/`, см. `tools/gen_engine.sh`).
+> `MODE: operational/v2.0.0` (заполняется в task-brief)
+> Ссылочная конвенция файлов движка (sibling-имена + `docs/spec/…` от корня репо):
+> `documentation-rules` §7.9.
 
 ---
 
 ## Overview
 
-This document defines how to run the Council interaction protocol using named subagents when the Moderator (code-based orchestrator) is not yet implemented. It is a manual approximation of the same protocol defined in `../docs/protocol-core/index.md`; all artifacts and role status semantics remain identical. Use this mode until a dedicated tool layer replaces it.
+This document defines how to run the Council interaction protocol using named subagents when the Moderator (code-based orchestrator) is not yet implemented. It is a manual approximation of the same protocol defined in `docs/spec/protocol-core/index.md`; all artifacts and role status semantics remain identical. Use this mode until a dedicated tool layer replaces it.
 
 ### Base Roles
 
@@ -50,6 +58,11 @@ Each subagent produces a single structured document containing:
 - Clarification needed on topic X.
 - ...
 
+## Stance
+support / oppose / null
+(the role's position on the task as a whole; machine-readable field consumed by
+`session-consolidation-prompt.md` Step 1 — see `service-contract` Finding stance requirement)
+
 ## Status
 agree / concerns / blocked-in-scope / blocked-escalation
 
@@ -58,6 +71,107 @@ agree / concerns / blocked-in-scope / blocked-escalation
 ```
 
 Critical findings must include a justification naming a concrete failure mode or attack scenario plus affected subject identifier(s). Missing or invalid justification causes automatic downgrade to high severity for protocol purposes.
+
+---
+
+## Pre-Phase 0 — Role Analyzer (Advisory Extended Roles)
+
+Per consensus `sess-council-role-selection` (2026-11-23): the Council protocol uses a **hybrid role selection principle** — fixed locked Core roles + advisory Extended roles recommended by an AI analyzer. The analyzer is **not a role and not a protocol phase**; it is a Pre-Phase 0 generator of scenario artifact content (structured JSON), fitting into the §Scenario-driven assignment pattern from `protocol-core/index.md`.
+
+### Locked Core (immutable invariant)
+
+| Role | Rationale for locking |
+|------|-----------------------|
+| Architect | System structure analysis — structural invariant |
+| Reliability & Security Specialist | Failure mode coverage — security invariant |
+| Human-Centric Designer | User capability calibration — trust invariant |
+
+The analyzer is **forbidden** from recommending exclusion of any locked Core role. This is an architectural invariant, not a policy choice (closes prompt-injection vector through task description).
+
+### Advisory Analyzer Contract
+
+**Input:** completed task brief (goal, subjects, focus areas, constraints).
+
+**Output:** machine-readable artifact (`review-analyzer.json`) + human-readable justification (`review-analyzer.md`).
+
+JSON schema:
+```json
+{
+  "core_locked": true,
+  "self_assessed_complexity": "simple | moderate | complex",
+  "extended_roles": [
+    {
+      "role_name": "<string>",
+      "reason": "<one-line justification, max 5-7 lines>",
+      "perspective": "<what angle this role adds>"
+    }
+  ],
+  "timestamp": "<ISO 8601 UTC>",
+  "session_id": "<string>"
+}
+```
+
+**Fallback behavior (analyzer failure):** if JSON validation fails or the analyzer cannot produce output → full Core roster only (no extended roles). Documented in `session-task-brief-template.md` as explicit field.
+
+**Audit trail:** the full trace (input task brief, JSON output, human readability justification, operator decision) is preserved in session workspace (`review-analyzer.md` / `review-analyzer.json`). Schema validation via `tools/check_all.py`.
+
+### Operator Decision — Instant operator approval
+
+The operator may accept, reject, or augment the analyzer's recommendation. The operator's decision is final and recorded in the analyzer artifact for audit purposes.
+
+### Integration Points
+
+- Analyzer output feeds into the task brief before Phase 1: extended role list populated from `review-analyzer.json.extended_roles[].role_name`.
+- Scenario artifacts expressed as "live scenario" fields within the task brief — no separate file needed unless explicitly required.
+- If no extended roles apply (see §Complexity Threshold below), skip analyzer entirely; proceed with base set.
+
+### Clarification Pass — Hybrid Grill (CA-3)
+
+Per consensus `sess-pre-council-grill-v2` (Hybrid A+) with implementation design from
+`sess-pre-council-grill-impl` (contract status `[draft]`). Runs **after** the operator approves
+the scenario preview and **before** Phase 1, only when the bound scenario (or task brief field)
+sets `enable_clarification_pass: true` (default `false`). **Skip guard:** Simple
+(Simple per `session-complexity-threshold.md` §Complexity Dimensions) and meta tasks skip the entire pass for session economy (`protocol-core` §Service Agents)
+— but a skip is never silent: whenever the pass was intended (`enable_clarification_pass: true`)
+and does not run, the brief must carry `ca3_skipped: true` with `ca3_skip_reason: simple | meta |
+operator` (see `session-task-brief-template.md` §Analyzer Settings). A pass that ran leaves its
+`ca3-clarify.jsonl` trace; a pass never intended needs nothing. Before Phase 1 the orchestrating
+agent checks that exactly one of the three holds (trace present, skip documented, or not
+intended) — presence only, not classification correctness; a silently skipped pass (intended, no
+trace, no skip line) is a defect the `ca3-skipguard` advisory surfaces
+(`tools/check_all.py --rule ca3-skipguard`, medium, never-gating; the blocking pre-flight is a
+separate concern, BLG-sess-doc-4). The orchestrating agent acts as CA-3 under the `[draft]`
+prompt-contract (one short LLM pass); no separate persona.
+
+1. **Signal gathering (single-pass).** Launch one short subagent per activated role: from the
+   task brief alone, emit ≤2 bullet concerns. No role sees another role's output; no discussion.
+   Announce the pass to the operator with the framing line `[SIGNAL GATHERING — single-pass, not
+   a re-review]`. Each signal is appended as a `signal_input` record to
+   `ca3-clarify.jsonl` before synthesis (crash-resume: signals present → never re-collect).
+2. **Synthesis (CA-3).** The orchestrator deduplicates and prioritizes signals into ≤5
+   questions (full format and schema: `protocol-core` §Service Agents; `service-contract`
+   §Ca3ClarifyRecord). Persist `synthesized_question` records **before** presenting; on resume
+   re-present the persisted set verbatim.
+3. **Delivery.** One batched block to the operator, Phase 5 Extension checklist format with
+   full role names: `- [ ] Q<n> [<Full Role Name(s)>]: <text> · why: <one-line decision
+   driver>`, plus `DISMISS: <n>` (pre-council sense: omit question `n` from the merge; nothing
+   is amended).
+4. **Amendment.** Operator answers merge into the brief as a new brief version: copy the current
+   `task-brief.md` to `service-agents/brief-archive/v<N>.md` (fsync), then atomically overwrite
+   `task-brief.md`, then record `brief_version++` and `pre_phase_0: {state: complete, ...}`.
+   Emit the one-line merge confirmation: `Brief v2: <k> answers merged, <m> dismissed → Phase 1`.
+   Answers are trusted at brief level (operator input is authoritative).
+5. **Failure branch.** If synthesis fails (LLM outage/timeout/prompt violation), present the raw
+   signals once under a labeled fallback section with a one-time `ACCEPT` (signals kept as
+   informational context, brief unchanged, `clari_pass_skipped: true` + `skip_reason`) / `ABORT`
+   choice. Never proceed silently.
+6. **Trace.** Every invocation (per-role signal + synthesis) appends its typed
+   `Ca3ClarifyRecord` to `sessions/<id>/service-agents/ca3-clarify.jsonl`
+   (append-only, monotonic `sequence_id`; schema: `service-contract`
+   §Ca3ClarifyRecord). CA-3 does not write to `ca-run.jsonl` — the generic
+   service-agent trace is out of scope for the clarification pass; the whole pass
+   is prohibited from becoming multi-round: one solicitation, one synthesis, one
+   delivery, one amendment.
 
 ---
 
@@ -110,9 +224,79 @@ Produce a Consensus Document containing:
 - Subjects with outcomes (agreed / conditionally agreed).
 - Role reservations tied to subjects.
 - Open questions.
-- Action items.
+- Action items (each may carry `scope: task|project`, default `task`).
 - References to escalations (if any resolved en route).
 - List of critical findings downgraded for invalid justification (transparency).
+
+#### Phase 5 Extension — Project-Wide Promotion Gate
+
+Per consensus `sess-out-of-scope-findings-channel` (contract status `[draft]`).
+The sole cross-session carrier is the Action Item with `scope: project`; the
+Finding schema has no project-wide field — marking is prose-only. Fallback flow:
+
+1. **Capture (Phase 2–3).** Roles freely annotate findings with
+   `Project-Wide: <text>`. No cap at capture — marking is signal, not decision.
+2. **Two-zone view.** The Consensus Document separates `## Task Findings` from
+   `## Project-Wide Findings`. Each secondary-zone line:
+   `- [ ] BLG-… · [severity] · <summary ≤80> · why: <≤60> · approve/dismiss/defer?`
+3. **Gate (operator, single reply).** Collect marks, apply the cap **≤3 total,
+   severity-first**, reply once with the verb block:
+   `APPROVE: 1 3 · DISMISS: 2 · DEFER: 4`.
+4. **Orchestrator write path (1–5).**
+   1. APPROVE/DEFER items become Action Items with `scope: project` plus a
+      trailing backticked provenance run: `` `scope: project · origin: <session-id>/<role> · review: <review-id> · subjects: SUBJ-…,SUBJ-… · severity: <sev> · summary: <≤80> · impact: <≤60> · hash: sha256:<64hex>` ``
+      (DEFER adds `` `· defer: true` ``). `hash` = sha256 over the originating
+      finding's summary+justification at capture time (no backdating).
+   2. Run `python3 tools/extract_project_findings.py --session-dir sessions/<id>/
+      --backlog-file backlog/project-backlog.md`.
+   3. Exit 1 → adjudicate `[DEDUP-CANDIDATE]` blocks in
+      `sessions/<id>/dedup-candidates.md` (approve/merge/dismiss; no auto-merge), rerun.
+   4. Operator reviews the backlog diff.
+   5. Orchestrator commits backlog patch + consensus-doc in ONE atomic commit.
+      Validation exit 2 → fix the consensus doc and rerun (nothing partial is ever
+      committed). Dismissed-excess footer log: `N marks received, M retained`.
+5. **Visibility loop.** Every Consensus Document footer carries the one-line
+   backlog mention: active `BLG-…` IDs with status and IDs resolved since the
+   previous session, or `— No cross-session findings.`
+6. **Emergence.** A backlog entry raised as a task brief copies its summary into a
+   new brief whose header carries `backlog_id: BLG-<…>`; entry status → `resolved`
+   on closure or `superseded` (with `superseded_by:` reference).
+
+Governance: `backlog/project-backlog.md` is a git-tracked implementation file
+(AGENTS.md §1.6), manifest-excluded; sole writer = orchestrating agent via the
+extraction tool only (manual prose-append prohibited).
+
+#### Phase 5 Extension — Clarification Round
+
+Per consensus `sess-post-council-questionnaire-v2` (contract status `[draft]`). A bounded
+post-resolution overlay that closes residual information gaps after `consensus`/`conditional`
+without a full re-run. The operator is the source of truth for the task statement; answers are
+**authoritative brief amendments**, never advisory. Not an escalation — the session stays
+`resolved`; lifecycle is tracked by manifest counters (`supplement_rounds_used`/`_max` ≤2,
+`learning_complete`, `questionnaire_version`), not by a new phase state.
+
+1. **Qualification.** Union the roles' `material_questions` (open-question indices whose answer
+   would change that role's position), dedup, cap 3 (schema max 5). Append to the Consensus
+   Document as a `## Post-Council Clarifications` checklist: `- [ ] Qn (<origin_role>): <text ≤200> · why: <≤100, decision driver, no pros/cons> · Options: …`.
+2. **Delivery.** One batched block; operator replies once with numbered answers, or `DISMISS: <n>`
+   (= authoritative "not relevant, proceed as decided"; no re-review).
+3. **Amendment.** Non-dismissed answers → `answers.md` (hash-chained supplement) and merged into
+   the brief as `task-brief-amended.md` with `brief_version++` (CA-3 authority).
+4. **Learning round 1 (single pass).** Only roles whose material questions were answered re-review
+   (~8K-token input: amended brief + own review + answers); each emits a one-line position delta.
+   Operator sees a one-page delta view (brief diff + per-role deltas + confirmation), never a
+   transcript.
+5. **Contradiction.** An answer amends any decision it names, by operator authority. A role that
+   finds a contradiction flags `VAL.amendment_contradiction` on that subject → learning round 2
+   (targeted retry, that role/subject only). Still unresolved → archived as
+   `notice.contradiction_unresolved` in the footer. `reopened_subjects ⊆ subjects named in answers`.
+6. **Close.** Amend the Consensus Document in place (inline per-subject diff); footer logs
+   answered / dismissed / unresolved-archived. Labels: `Resolved (clarifications pending)` →
+   `Resolved` / `Resolved (clarifications exhausted)`.
+
+An answer adding out-of-scope subjects sets `scope_diverged: true`, emits informational
+`VAL.supplement_scope_widened`, and escalates the learning round to all active roles — flag, never
+block. Full schema: `service-contract` §ConsensusVerdict / §QuestionItem / §SessionManifest.
 
 ---
 
@@ -135,7 +319,7 @@ The following auxiliary documents live in the same directory and are referenced 
 
 Fill out before launching subagents. Defines session goal, focus areas, questionnaires, output limits, and constraints. Pass as context to every activated subagent in Phase 2.
 
-See also: `../docs/protocol-core/index.md` §1.x (task submission requirements).
+See also: `docs/spec/protocol-core/index.md` §1.x (task submission requirements).
 
 ### Execution Profile (`koda-execution-mode.md`)
 
@@ -145,7 +329,7 @@ Binds the phases above to the concrete primitives of a given harness. The defaul
 
 Step-by-step instructions for the operator acting as Moderator during the Phase 4 → Phase 5 transition. Covers matrix normalization, deduplication, conflict identification, consensus determination, and Consensus Document drafting under 300 lines.
 
-See also: `../docs/protocol-core/index.md` §4–5 (consensus check and resolution formation).
+See also: `docs/spec/protocol-core/index.md` §4–5 (consensus check and resolution formation).
 
 ### Session workspace convention
 
@@ -160,14 +344,14 @@ All per-session artifacts created by or for the operator go into `sessions/<sess
 - `task-brief.md` — filled-out task brief
 - `review-<role>.md` — each role's final review output
 - `consensus-doc.md` — the produced Consensus Document
+- `dedup-candidates.md` — near-duplicate candidates awaiting operator adjudication
+  (written by `tools/extract_project_findings.py`, Phase 5 promotion gate)
 - Optional: `discussion-round-N.md` — transcript of round N
 
-The workspace directory is isolated from the root project directory. When a session produces approved changes to core documents (`../docs/protocol-core/index.md`, etc.), those changes are applied manually after operator review, never automatically.
+The workspace directory is isolated from the root project directory. When a session produces approved changes to core documents (`docs/spec/protocol-core/index.md`, etc.), those changes are applied manually after operator review, never automatically.
 
 ---
 
 ## Compliance Notes
 
-This fallback mode implements the same five-phase interaction protocol as `../docs/protocol-core/index.md` with operator-in-the-loop substitution for the code-based Moderator. All terminology inherits from `../docs/glossary/index.md`. Role prompts are derived from the role definitions in `../docs/protocol-core/index.md` (§1).
-
-*Aligned with planned architecture v0.4.0 and project reference 0.3.1.*
+This fallback mode implements the same five-phase interaction protocol as `docs/spec/protocol-core/index.md` with operator-in-the-loop substitution for the code-based Moderator. All terminology inherits from `docs/spec/glossary/index.md`. Role prompts are derived from the role definitions in `docs/spec/protocol-core/index.md` (§1).

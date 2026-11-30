@@ -1,5 +1,7 @@
 # Koda Execution Profile (Fallback Council)
 
+> `MODE: operational/v2.0.0` — операционный профиль v2. Ссылочная конвенция файлов движка: `documentation-rules` §7.9.
+
 Operational helper cross-referenced from `fallback/index.md`. It does **not** change the
 protocol: the five phases, role semantics, output structure and conflict aggregation rules are
 defined in `fallback/index.md` and remain authoritative. This file only binds those phases to the
@@ -108,7 +110,7 @@ Phase 2 positions available for the Phase 4 matrix, which compares stances acros
 Parts of the contract:
 
 1. **Role identity** (`prompts/role-<slug>.md`) — perspective and responsibilities copied from
-   `docs/en/protocol-core/index.md` §Role Definitions, plus the isolation clause below.
+   `docs/spec/protocol-core/index.md` §Role Model, plus the isolation clause below.
 2. **Task input** (`prompts/phase2-<slug>.md`) — filled task brief, canonical subject list,
    required output structure from `fallback/index.md` §Output Structure, output limits. For
    Phase 3, additionally the other roles' reviews from the previous round.
@@ -150,15 +152,8 @@ behaviour described above.
 | 1 — Task Submission | operator provides task + subjects | Orchestrator fills `task-brief.md` from `session-task-brief-template.md`, writes `subjects.md`; operator approves the brief **before** any launch |
 | 2 — Individual Review | launch one subagent per role in parallel | Spawn all role processes concurrently (`& … wait`), one `review-<slug>.md` each |
 | 3 — Discussion Round | feed every review back to every role | For each role, build `prompts/phase3-r<N>-<slug>.md` = own previous review + all other reviews; relaunch in parallel; save `discussion-round-<N>.md` |
-| 4 — Consensus Check | operator acts as Moderator | Orchestrator runs `session-consolidation-prompt.md` Steps 1–3 itself (no subagent), reports statuses to the operator |
-| 5 — Resolution Formation | produce Consensus Document | Orchestrator drafts `consensus-doc.md` per Step 4, runs Step 5 self-check, hands to the operator |
-
-**Role-count parameterization.** `session-consolidation-prompt.md` and
-`session-task-brief-template.md` are written for a three-role roster. Under this profile, read
-"three roles" as "the activated roles" (§Base Roles / §Extended Roles of `fallback/index.md`): the
-normalization matrix gains one `From Role` value per activated role, and the questionnaire section
-is filled only for roles present in the session. This is a reading instruction for this profile
-only — the two helper files are not modified and the OpenCode profile keeps its original wording.
+| 4 — Consensus Check | operator acts as Moderator | Orchestrator runs `session-consolidation-prompt.md` Steps 0–3 itself (no subagent), recording checkpoint lines, reports statuses to the operator |
+| 5 — Resolution Formation | produce Consensus Document | Orchestrator drafts `consensus-doc.md` per Step 4 (sub-steps 4a/4b/4c, each closed by a checkpoint line), runs Step 5 self-check, hands to the operator |
 
 The orchestrator never votes. It may aggregate and normalise, but stance assignment belongs to
 roles and the final decision to the operator.
