@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.7.0
+Version: 0.8.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -164,6 +164,30 @@ Progress is used to: evaluate atoms to be offered next for study or
 repetition; formulate explanations using only senses familiar to the
 Student; assign attestation grades.
 
+Explanations of the Docent (concept-level invariants):
+
+- A term is a familiar building block of an explanation when the Student
+  was exposed to its atom and demonstrated at least one successful
+  application (an answer or a solved assignment); a sense forgotten under
+  memory dynamics ceases to be familiar. Success is verified
+  deterministically from recorded progress evidence, not judged by the
+  Docent; counts and windows are deferred (OQ-6, OQ-11).
+- For a not-yet-mastered term the Docent substitutes a plain everyday
+  description — except a term the Professor marked hazardous (everyday
+  sense diverging from the term's sense, the §4 exception): the Docent
+  never substitutes such a term, but describes it neutrally without
+  everyday transfer or defers the explanation until the term is studied.
+- Every substitution is recorded as evidence for the identified step (the
+  term identifier and the step; format deferred); the substituted term
+  carries an obligation of deferred disclosure — on reaching its
+  definition the Docent reconciles the formal term with the earlier plain
+  description.
+- The level of a plain explanation is set by the Professor through the
+  course materials, defaulting to the course's target-audience background.
+  The Technician computes the familiar-sense set and candidate atoms; the
+  pedagogical choice of what an explanation uses and the recording of
+  substitutions belong to the Docent.
+
 Concept-level invariants: progress is recorded as evidence per step — a
 step is an identified unit and its evidence is counted once, so an
 interrupted or repeated step neither loses nor duplicates it; grades
@@ -186,8 +210,10 @@ only within the scope of the student they belong to.
   knowledge check (a test or a practical task).
 - After choosing the step type the Docent loads the matching skill
   (explanation — `docent-explain`; control — to be described later).
-  At the end of the step the Docent updates the learning progress and
-  uses the Technician to minimize context.
+  At an explanation step the Docent builds the explanation from senses
+  familiar to the Student under the substitution rules of §8. At the end
+  of the step the Docent updates the learning progress and uses the
+  Technician to minimize context.
 
 ## 10. Deferred Scope
 
@@ -203,8 +229,11 @@ is deferred).
 Already binding concept-level invariants (not deferred): single
 namespace with cross-kind uniqueness; the link closure rule; evidence
 per identified step and grade reproducibility; progress as
-student-scoped personal data; material text is data, never instruction;
-no write to either project until the target project is established;
+student-scoped personal data; material text is data, never instruction —
+progress data the Docent reads is data under the same rule; the §8
+explanation invariants (familiar-building-block criterion, substitution
+recording, deferred disclosure, the hazardous-term ban); no write to
+either project until the target project is established;
 materials are validated deterministically before use — duplicate names,
 unresolved links and structural violations are errors, not warnings
 (the mechanism itself is deferred).
@@ -231,6 +260,9 @@ expected to work with validation-feedback tooling (deferred, §10).
   when the two projects' rules conflict.
 - OQ-10 Should test authoring be separated from grading (the current
   model gives both to the Docent)?
+- OQ-11 Threshold of familiarity: how many confirmed applications and
+  what time windows make a sense familiar for use in explanations, given
+  the memory-dynamics model of OQ-6?
 
 ## 12. Glossary Note
 
