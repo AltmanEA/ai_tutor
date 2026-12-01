@@ -1,0 +1,1 @@
+<!-- CHANGES v0.1.0: Initial Russian guide «Как устроен экзамен» — derivative of spec exam 0.1.0 (principle-level exam: Examiner, prior notice, free-form responses, clarifying dialogue, attempts, appeals) (operator-approved 2026-12-01) -->

@@ -1,3 +1,4 @@
+<!-- CHANGES v0.7.1: Re-pin spec_refs after glossary 0.12.0 (Examiner term re-added) -->
 <!-- CHANGES v0.7.0: Remove Examiner role and 'Режимы и экзамен' exam sections with exam block withdrawal (operator decision 2026-12-01) -->
 <!-- CHANGES v0.6.0: Sync guide with exam specs: re-pin spec_refs (exam-mode 0.3.0, glossary 0.10.0, add exam-dialogue 0.1.0); add clarification-probe sentences (operator-approved) -->
 <!-- CHANGES v0.5.1: Terminology sync: assessor rendered as glossary term оценщик (glossary 0.9.0 re-pin) -->
