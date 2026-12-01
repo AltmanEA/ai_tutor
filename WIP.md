@@ -27,23 +27,39 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      (operator); guide unblocked — depends on the landed spec only
 1. [x] Russian guide «Как устроен экзамен» (docs/guide/exam/index.md,
      spec_refs: exam@0.1.0, glossary@0.12.0, project-concept, learning-process)
-2. [ ] Council session: model of summative grading — how the grade is
-     derived from semantic judgment (OQ-10); owner of thresholds
-3. [ ] Council session: item source and bank scope (reopens OQ-12);
-     attempt policy: cap mechanics, operative-grade rule, abort-vs-fault
-     (OQ-11 family; principle-level guarantee against indefinite attempts
-     already in exam §7)
-4. [ ] Follow-on sessions as the above resolve (selection algorithm,
-     dialogue bounds values, skill contract, UX wording)
-
-## Guide audit follow-ups (2026-12-01)
-
-1. [x] check_all.py guide-stale message defect — stale-guide report prints
-     the wrong spec version (loop-variable leak, `f"spec is now at {ver}"`;
-     fix + regression test on the finding message)
+2. [x] Council session sess-exam-detail-plan (fallback, 6 roles) —
+     detailization plan only: aspect map, merges, session sequence; operator
+     adjudicated Q1–Q6 (evidence record → engineering spec; exam tracks run
+     parallel to learning-model work; coverage matrix embedded in S2; appeals
+     standalone; lottery before attempt policy; ~8 sessions) — consensus-doc
+     in sessions/sess-exam-detail-plan/
+3. [ ] S0 Evidence-record integrity engineering spec (no Council; append-only
+     mechanics, retention, audit-channel scoping, sanitization gate,
+     correction-vs-rewrite rule) — Re/S constraint sign-off required (R1)
+4. [ ] A2 Close OQ-10 at principle level in `project-concept` §6 (Examiner/
+     Docent separation fixed by exam 0.1.0 §2/§4) — propose via Documentation
+     Worker after operator Approve
+5. [ ] S1 Council: Grading Model & Criteria Versioning (SUBJ-01+09;
+     proficiency→grade mapping; inter-rater calibration deliverable)
+6. [ ] S2 Council: Item Bank Scope & Selection Algorithm (SUBJ-02+04; OQ-12
+     decided here; knowledge-model coverage matrix as binding requirement;
+     content-alignment deliverable)
+7. [ ] S3 Council: Attempt Policy (SUBJ-03; needs S2 item-set stability;
+     operative-grade rule; ceiling-effect check; numerics need X1)
+8. [ ] S4 Council: Dialogue Bounds & Examiner Contract (SUBJ-05+06; pacing
+     clause; side-channel inference checklist; numerics need X1)
+9. [ ] S5 Council: Administration & Notification (SUBJ-10+08; sole §3 notice
+     drafting point — blocked until S1/S3/S4 land)
+10. [ ] S6 Council: Appeals Mechanics standalone + final traceability audit
+     (evidence → grading → grade → appeals; needs S0, S1, S2, S3)
+11. [ ] A3 Add `visible_to_student:` annotation field to task-brief template
+     for S1–S6 sessions
+- X1 (external, learning-process track): OQ-6 + OQ-11 resolution — blocks
+  numeric values in S3/S4 only; see Retention-level task item 6
 
 ## Archived
 
+- 2026-12-01: Guide audit follow-ups — check_all.py guide-stale message defect (loop-variable leak; stale-guide report printed wrong spec version) fixed with regression test
 - 2026-12-01: Exam block withdrawn (operator decision) — exam-mode, exam-dialogue specs, guide-exam-mode, Examiner role and rubric/assessor terms hard-deleted; summative grading reopened (OQ-10/OQ-12); superseded by "Exam redesign"
 - 2026-12-01: Docent working modes (sess-docent-modes) — all items done
 - 2026-12-01: Terminology assessor → оценщик — done (glossary 0.9.0, guides synced)
