@@ -32,10 +32,24 @@ documents:
     type: spec
     changelog-path: CHANGELOGS/glossary.changes.md
 
+  - id: guide-exam-mode
+    path: docs/guide/exam-mode/index.md
+    title: Как устроен экзамен
+    version: 0.1.0
+    status: draft
+    abstraction: reference
+    type: guide
+    spec_refs:
+      - id: exam-mode
+        version: 0.2.0
+      - id: glossary
+        version: 0.8.0
+    changelog-path: CHANGELOGS/guide-exam-mode.changes.md
+
   - id: guide-material-format
     path: docs/guide/material-format/index.md
     title: Формат учебных материалов
-    version: 0.2.3
+    version: 0.2.4
     status: draft
     abstraction: reference
     type: guide
@@ -43,9 +57,9 @@ documents:
       - id: material-format
         version: 0.2.1
       - id: project-concept
-        version: 0.11.0
+        version: 0.13.0
       - id: glossary
-        version: 0.6.0
+        version: 0.8.0
     changelog-path: CHANGELOGS/guide-material-format.changes.md
 
   - id: knowledge-model
@@ -78,17 +92,19 @@ documents:
   - id: principles
     path: docs/guide/principles/index.md
     title: 'Как устроен ai_tutor: принципы'
-    version: 0.4.1
+    version: 0.5.0
     status: draft
     abstraction: reference
     type: guide
     spec_refs:
       - id: project-concept
-        version: 0.11.0
+        version: 0.13.0
       - id: glossary
-        version: 0.6.0
+        version: 0.8.0
       - id: learning-process
-        version: 0.3.0
+        version: 0.5.0
+      - id: exam-mode
+        version: 0.2.0
     changelog-path: CHANGELOGS/principles.changes.md
 
   - id: project-concept

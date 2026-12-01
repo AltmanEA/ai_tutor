@@ -46,9 +46,10 @@
 3. [x] Phase 5 promotion gate (operator): APPROVE P-1, P-2 → BLG-sess-exa-1,
    BLG-sess-exa-2 (extract_project_findings.py exit 0); DISMISS P-3;
    BLG-sess-ret-1 → resolved (containment contract)
-4. [ ] Guide session (operator decision): re-pins (principles,
-   guide-material-format → 0.4.0/0.7.0/0.12.0) + Exam prose in principles
-   guide + possible guide for exam-mode — separate session, approve needed
+4. [x] Guide session (operator decision): re-pins (principles → 0.5.0
+   with exam-mode 0.2.0 added to spec_refs, guide-material-format →
+   0.2.4) + Exam prose in principles guide + guide-exam-mode 0.1.0
+   created (combined with sess-examiner-role item 4, operator-approved)
 5. [ ] Follow-up sessions: rubric format spec; bank-selection algorithm
    (interleaving mechanism, coverage validation); UX phrasing deliverable
    (pre-exam announcement, repeat framing)
@@ -65,8 +66,10 @@
 3. [x] Approved changeset landed: exam-mode 0.2.0, learning-process 0.5.0,
    project-concept 0.13.0 (OQ-10 completed), glossary 0.8.0; manifest
    regenerated
-4. [ ] Guide session (combined with sess-exam-spec item 4): re-pins
-   (principles, guide-material-format) + Examiner/Exam prose in guides
+4. [x] Guide session (combined with sess-examiner-role item 4): re-pins
+   (principles 0.5.0, guide-material-format 0.2.4) + Examiner/Exam prose
+   in guides; new guide guide-exam-mode 0.1.0 «Как устроен экзамен»
+   (operator-approved)
 5. [ ] Follow-ups: rubric-format spec (verdict enums, per LS/R&S open
    questions); anchor-set design (≥3 gold anchors/dimension, recalibration
    cadence — LS OQ1/OQ2); Examiner skill contract + handoff protocol

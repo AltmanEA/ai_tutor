@@ -1,3 +1,4 @@
+<!-- CHANGES v0.2.4: Re-pin spec_refs to glossary 0.8.0, project-concept 0.13.0 (sess-exam-spec + sess-examiner-role guide session) -->
 <!-- CHANGES v0.2.3: Re-pin spec_refs to project-concept 0.11.0, glossary 0.6.0 (sess-docent-modes) -->
 <!-- CHANGES v0.2.2: spec_refs re-pinned to project-concept 0.10.0 and glossary 0.5.0 (aligns with sess-retention-level) -->
 <!-- CHANGES v0.2.1: spec_refs sync after project-concept split (0.9.0; knowledge-model and learning-process; material-format 0.2.1; glossary 0.4.1) -->
