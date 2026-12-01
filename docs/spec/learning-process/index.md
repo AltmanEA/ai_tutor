@@ -1,6 +1,6 @@
 # Learning Process
 id: learning-process
-Version: 0.2.0
+Version: 0.3.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/learning-process.changes.md
@@ -118,3 +118,70 @@ only within the scope of the student they belong to.
   familiar to the Student under the substitution rules of §1. At the end
   of the step the Docent updates the learning progress and uses the
   Technician to minimize context.
+
+## 3. Docent Working Modes
+
+A **Docent mode** is the envelope of a lesson: the mode is fixed at the
+lesson's start and every step of that lesson runs within it; a Student
+cannot switch modes mid-lesson (the abort of §3 is a restart, not a
+switch). The mode selects the explanation core and the grade policy and
+wraps the per-step choice of §2: the mode registry binds
+{mode, explanation core, step dispatch rules, grade policy}. The four
+study modes:
+
+- **Study** (изучение) — the Docent explains one segment, answers the
+  Student's arising questions, asks control questions and offers
+  assignments for consolidation. Practice is a step class inside this
+  mode (and inside Repetition), not a mode: after ≥N consecutive
+  retrieval failures on a sense (magnitude deferred, `project-concept`
+  OQ-6) the Docent switches the step type to guided practice —
+  retrieval-first, no new explanations, positive framing — instead of
+  re-explaining again.
+- **Repetition** (повторение; guide alias «закрепление», framed
+  positively, never as loss) — the Technician surfaces stale senses by
+  their retention levels; the Docent questions the Student on them,
+  retrieval-first: re-explains only on failure. Each re-explanation
+  after a failure is a discrete step with its own evidence token,
+  earning only the capped explanation increment (§1). Selection is
+  framed as consolidation and individual senses are named neutrally.
+- **Exam** (экзамен) — a summative check over the whole course material,
+  assignments included, without regard to knowledge level (so it is also
+  open to a Student who studied independently); it produces a grade.
+  "Without regard to level" governs the content scope covered, not the
+  grading method.
+- **Consultation** (консультация) — answers questions across the course
+  without regard to knowledge level; each step records one
+  query→response→confirmation cycle and its explanation earns the capped
+  explanation increment.
+
+**Diagnostic** (диагностический срез) is a terminal pre-course session
+type, not a study mode: one pass, no grade, outputting a starting
+retention profile for routing; it never coexists with a study mode.
+
+**Explanation cores.** The standard core enforces the §1 familiarity
+gate. The **open explanation core** (открытый контур объяснения), used
+by Exam and Consultation, suspends that gate only: substitution
+recording, deferred disclosure and the hazardous-term ban apply
+verbatim. One engine dispatches both cores, selected by the envelope.
+Under the open core during Exam question phases a **phase lock** holds:
+no explanatory output between question emission and response capture.
+
+**Exam grading.** Items come from a Professor-approved **exam item
+bank** (банк экзаменационных заданий); the teaching Docent authors no
+exam items live. The grade is the Professor's rubric applied
+deterministically to recorded step evidence (§1), making it
+reproducible; its provenance (grade over N verified interactions
+against the course rubric) is disclosed to the Student.
+
+**Entry, abort, escape.** Before the first interactive step the Docent
+announces the mode and its selection rationale; the Student may confirm
+or request a single alternative before the lesson locks. The Professor
+configures mode availability per course; the Student requests a mode
+and the Docent accepts within policy (`project-concept` OQ-8). Any
+participant may abort and restart the lesson; partial progress earns no
+evidence, and mode selections, rejections and aborts are logged to the
+step audit journal. In every mode the Student may ask one direct
+conceptual question without changing the mode; during an active Exam
+question phase this escape is answered only when the topic does not
+intersect the session's exam-scope senses.
+

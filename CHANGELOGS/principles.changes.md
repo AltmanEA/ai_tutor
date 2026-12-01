@@ -1,3 +1,4 @@
+<!-- CHANGES v0.4.1: Re-pin spec_refs to learning-process 0.3.0, project-concept 0.11.0, glossary 0.6.0 (sess-docent-modes) -->
 <!-- CHANGES v0.4.0: Retention level, familiarity as derived predicate, decay and farming guards, visibility rule; spec_refs re-pinned, learning-process added (aligns with sess-retention-level) -->
 <!-- CHANGES v0.3.1: spec_refs sync after project-concept split (project-concept 0.9.0; glossary 0.4.1) -->
 <!-- CHANGES v0.3.0: sync to project-concept 0.8.0 / glossary 0.4.0; add 'Как Доцент объясняет' section (consensus sess-docent-explanation-grounding) -->

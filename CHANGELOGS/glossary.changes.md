@@ -1,3 +1,4 @@
+<!-- CHANGES v0.6.0: Add Docent mode, diagnostic, open explanation core, exam item bank (sess-docent-modes) -->
 <!-- CHANGES v0.5.0: Terms retention level and familiar added; progress defined via retention level (consensus sess-retention-level) -->
 <!-- CHANGES v0.4.1: Hazardous-term cross-reference retargeted to knowledge-model section 1 and learning-process section 1 after the project-concept split -->
 <!-- CHANGES v0.4.0: Add 'hazardous term' (опасный термин) — term whose everyday sense diverges from term-sense; Docent substitution ban; cross-ref project-concept §4/§8 (consensus sess-docent-explanation-grounding) -->

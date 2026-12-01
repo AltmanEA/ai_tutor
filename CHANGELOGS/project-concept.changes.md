@@ -1,3 +1,4 @@
+<!-- CHANGES v0.11.0: Docent role mode reference; OQ-8 partial answer; new OQ-12 item bank (sess-docent-modes) -->
 <!-- CHANGES v0.10.0: OQ-6 and OQ-11 scoped by the retention-level decision (consensus sess-retention-level) -->
 <!-- CHANGES v0.9.0: Split: sections 4-7 to knowledge-model, 8-9 to learning-process; Derived Documents section; section renumbering 10/11/12 to 5/6/7; reference retargeting (operator-approved split) -->
 <!-- CHANGES v0.8.0: Docent explanation from familiar material: §8 invariants (familiar-building-block criterion, plain substitution with step-record and deferred disclosure, hazardous-term ban, Professor-set level, Technician/Docent boundary); §9 cross-ref; §10 binding invariants + progress-data as data; OQ-11 (consensus sess-docent-explanation-grounding) -->

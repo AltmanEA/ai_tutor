@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.5.0
+Version: 0.6.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -77,6 +77,21 @@ Material hierarchy: lecture → topic → segment → atom.
   of a sequence of steps.
 - **step** (шаг) — The minimal unit of the learning process, within
   which progress events are recorded once.
+- **Docent mode** (режим Доцента) — The envelope of a lesson, fixed at
+  its start and binding every step of it: study, repetition, exam or
+  consultation; the mode selects the explanation core and the grade
+  policy. See: `learning-process` §3.
+- **diagnostic** (диагностический срез) — A terminal pre-course session
+  type, not a study mode: one pass with no grade, outputting a starting
+  retention profile for routing. See: `learning-process` §3.
+- **open explanation core** (открытый контур объяснения) — The
+  explanation dispatch of the Exam and Consultation modes that suspends
+  the familiarity gate only; substitution recording, deferred disclosure
+  and the hazardous-term ban still apply. See: `learning-process` §3.
+- **exam item bank** (банк экзаменационных заданий) — The
+  Professor-approved pool of items from which Exam questions are drawn;
+  the teaching Docent authors no exam items live. See: `learning-process`
+  §3.
 
 ## 5. Roles
 

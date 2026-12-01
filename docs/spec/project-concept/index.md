@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.10.0
+Version: 0.11.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -50,7 +50,10 @@ Project into a Learning Project.
   on the current topic, controls mastery and adjusts the program (what
   to deepen, what to omit). Produces: explanations, tests, assignments
   and progress updates delivered during study sessions. Its pacing and
-  content decisions operate under the Professor's oversight.
+  content decisions operate under the Professor's oversight. The Docent
+  runs each lesson in one of its working modes — study, repetition,
+  exam, consultation — plus the terminal pre-course diagnostic; the
+  mode model lives in `learning-process` §3.
 - **Technician** (software) — helps the Assistant and the Docent
   with well-algorithmizable tasks; example: context minimization during
   a step. Produces: computed results for the agents it serves.
@@ -112,6 +115,9 @@ expected to work with validation-feedback tooling (deferred, §5).
   caps; direction of every channel is decided, magnitudes are not.)
 - OQ-7 Policy for cyclic links.
 - OQ-8 Boundary of the Docent's authority to adjust the program.
+  (Partially answered by sess-docent-modes 2026-12-01: the Professor
+  configures mode availability per course; the Student requests a mode
+  and the Docent accepts within policy — `learning-process` §3.)
 - OQ-9 Version compatibility of installed artifacts; rule precedence
   when the two projects' rules conflict.
 - OQ-10 Should test authoring be separated from grading (the current
@@ -121,6 +127,9 @@ expected to work with validation-feedback tooling (deferred, §5).
   the memory-dynamics model of OQ-6? (Scope fixed by sess-retention-level
   2026-11-30: the threshold value read off the retention level, the
   single quantity of which familiarity is a boolean projection.)
+- OQ-12 Scope of the exam item bank: does it replace or supplement
+  Docent-generated items beyond the Exam mode (raised by
+  sess-docent-modes 2026-12-01).
 
 ## 7. Glossary Note
 

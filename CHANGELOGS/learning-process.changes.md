@@ -1,2 +1,3 @@
+<!-- CHANGES v0.3.0: Add Docent working modes section (sess-docent-modes) -->
 <!-- CHANGES v0.2.0: Retention level named as the per-sense value of progress; factor channels, familiarity as derived predicate, decay and farming guards, visibility rule (consensus sess-retention-level) -->
 <!-- CHANGES v0.1.0: Initial learning process split from project-concept v0.8.0 sections 8-9 (progress with Docent explanation invariants, lesson and step); reference retargeting (operator-approved split, WIP task) -->
