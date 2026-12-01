@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.6.0
+Version: 0.7.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -91,7 +91,15 @@ Material hierarchy: lecture → topic → segment → atom.
 - **exam item bank** (банк экзаменационных заданий) — The
   Professor-approved pool of items from which Exam questions are drawn;
   the teaching Docent authors no exam items live. See: `learning-process`
-  §3.
+  §3, `exam-mode` §2.
+- **Professor's rubric** (рубрика Профессора) — The typed structured
+  Professor artifact mapping each sense to its evaluation criteria,
+  applied deterministically by the rubric engine to recorded evidence.
+  See: `exam-mode` §3.
+- **verbatim capture** (дословная запись ответа) — The immutable recording
+  of a Student's response as a step sub-record before any interpretation;
+  the sole input to Exam grading under the containment contract. See:
+  `exam-mode` §3.
 
 ## 5. Roles
 

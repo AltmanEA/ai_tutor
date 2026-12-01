@@ -1,0 +1,1 @@
+<!-- CHANGES v0.1.0: Initial Exam-mode specification split from learning-process §3 (certification model, item bank, grading containment contract, step phases, session protocol, integrity scope; consensus sess-exam-spec, operator-approved split) -->

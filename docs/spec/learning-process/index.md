@@ -1,6 +1,6 @@
 # Learning Process
 id: learning-process
-Version: 0.3.0
+Version: 0.4.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/learning-process.changes.md
@@ -148,7 +148,7 @@ study modes:
   assignments included, without regard to knowledge level (so it is also
   open to a Student who studied independently); it produces a grade.
   "Without regard to level" governs the content scope covered, not the
-  grading method.
+  grading method. Specified by `exam-mode`.
 - **Consultation** (консультация) — answers questions across the course
   without regard to knowledge level; each step records one
   query→response→confirmation cycle and its explanation earns the capped
@@ -181,7 +181,8 @@ and the Docent accepts within policy (`project-concept` OQ-8). Any
 participant may abort and restart the lesson; partial progress earns no
 evidence, and mode selections, rejections and aborts are logged to the
 step audit journal. In every mode the Student may ask one direct
-conceptual question without changing the mode; during an active Exam
-question phase this escape is answered only when the topic does not
-intersect the session's exam-scope senses.
+conceptual question without changing the mode; during the Exam the escape
+is vacuous — substantive questions are prohibited and only task-wording
+clarification is permitted (`exam-mode` §4, operator amendment to
+sess-docent-modes §6).
 

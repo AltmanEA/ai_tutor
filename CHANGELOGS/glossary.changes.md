@@ -1,3 +1,4 @@
+<!-- CHANGES v0.7.0: Add Professor's rubric and verbatim capture terms; exam item bank cross-ref (consensus sess-exam-spec) -->
 <!-- CHANGES v0.6.0: Add Docent mode, diagnostic, open explanation core, exam item bank (sess-docent-modes) -->
 <!-- CHANGES v0.5.0: Terms retention level and familiar added; progress defined via retention level (consensus sess-retention-level) -->
 <!-- CHANGES v0.4.1: Hazardous-term cross-reference retargeted to knowledge-model section 1 and learning-process section 1 after the project-concept split -->

@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.11.0
+Version: 0.12.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -121,7 +121,12 @@ expected to work with validation-feedback tooling (deferred, §5).
 - OQ-9 Version compatibility of installed artifacts; rule precedence
   when the two projects' rules conflict.
 - OQ-10 Should test authoring be separated from grading (the current
-  model gives both to the Docent)?
+  model gives both to the Docent)? **Answered by sess-exam-spec
+  2026-12-01:** separated for summative assessment — items come from the
+  Professor-approved bank, the Professor's rubric is applied
+  deterministically by the rubric engine, and the Docent only records
+  verbatim evidence (`exam-mode` §3); formative checks inside Study and
+  Repetition stay with the Docent under deterministic verification.
 - OQ-11 Threshold of familiarity: how many confirmed applications and
   what time windows make a sense familiar for use in explanations, given
   the memory-dynamics model of OQ-6? (Scope fixed by sess-retention-level
@@ -129,7 +134,10 @@ expected to work with validation-feedback tooling (deferred, §5).
   single quantity of which familiarity is a boolean projection.)
 - OQ-12 Scope of the exam item bank: does it replace or supplement
   Docent-generated items beyond the Exam mode (raised by
-  sess-docent-modes 2026-12-01).
+  sess-docent-modes 2026-12-01). **Answered by sess-exam-spec
+  2026-12-01:** supplements — the bank is the exclusive item source for
+  the Exam, while Docent-generated formative items remain legitimate
+  inside Study and Repetition (`exam-mode` §2).
 
 ## 7. Glossary Note
 
