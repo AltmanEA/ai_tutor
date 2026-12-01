@@ -26,9 +26,32 @@
    project-concept 0.11.0 (OQ-8 partial answer, OQ-12), glossary 0.6.0
    (4 new terms); guides re-pinned
 3. [x] BLG-sess-doc-1 promoted to backlog (operator APPROVE)
-4. [ ] Docent mode skills: open-explanation-core skill contract with
-   phase lock + escape filter (exam spec session follow-up)
-5. [ ] Exam item bank format and Professor approval workflow (OQ-12)
+4. [x] Docent mode skills: open-explanation-core skill contract with
+   phase lock + escape filter — specified at idea level by sess-exam-spec
+   (escape made vacuous in Exam, phase-lock state machine; exam-mode spec)
+5. [x] Exam item bank format and Professor approval workflow (OQ-12) —
+   answered: bank supplements, exclusive for Exam (exam-mode §2)
+
+## Exam mode specification (sess-exam-spec, 2026-12-01)
+
+1. [x] Council session (fallback, 4 roles, CA-3, 1 round) — consensus:
+   bank-owned content validity; vacuous escape + wording clarification;
+   containment contract (verbatim capture, mechanical rubric engine);
+   phase-lock two-state machine; independent attempts; pre-exam
+   announcement incl. appeal-out-of-scope notice
+2. [x] Approved changeset landed (commit 4009e63): exam-mode 0.1.0 (new
+   spec, operator-approved split from learning-process §3),
+   learning-process 0.4.0, project-concept 0.12.0 (OQ-10/OQ-12 answered),
+   glossary 0.7.0; manifest regenerated
+3. [x] Phase 5 promotion gate (operator): APPROVE P-1, P-2 → BLG-sess-exa-1,
+   BLG-sess-exa-2 (extract_project_findings.py exit 0); DISMISS P-3;
+   BLG-sess-ret-1 → resolved (containment contract)
+4. [ ] Guide session (operator decision): re-pins (principles,
+   guide-material-format → 0.4.0/0.7.0/0.12.0) + Exam prose in principles
+   guide + possible guide for exam-mode — separate session, approve needed
+5. [ ] Follow-up sessions: rubric format spec; bank-selection algorithm
+   (interleaving mechanism, coverage validation); UX phrasing deliverable
+   (pre-exam announcement, repeat framing)
 
 ## Archived
 
