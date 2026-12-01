@@ -89,3 +89,33 @@
 - justification_hash: sha256:1ef8ffe738923548e7b0dae72ae5b883310fd698f78cbcc3709f738437a5ae65
 
 
+## BLG-sess-exa-6
+- summary: Lexical substitution-leak filter missing; required for every Examiner utterance
+- origin: sess-examiner-dialogue/architect
+- related_subjects: SUBJ-001, SUBJ-006
+- severity: critical
+- impact: Latent teaching-channel leak in generative Examiner speech
+- status: open
+- justification_hash: sha256:5e192c7fe351425a174e7369076763ddd08a156c74531a89ed0cf8fa61292f37
+
+
+## BLG-sess-exa-7
+- summary: Chain flat-to-tree migration must be atomic with dialogue-capture rollout
+- origin: sess-examiner-dialogue/reliability-security
+- related_subjects: SUBJ-002
+- severity: high
+- impact: Partial migration breaks appeal evidence reconstruction
+- status: open
+- justification_hash: sha256:09cc684f926dea6065d2b990d21a389abca74d3b87c013ba2417705ff27b62e9
+
+
+## BLG-sess-exa-8
+- summary: Probe-activation-rate fairness monitoring belongs to cross-session telemetry
+- origin: sess-examiner-dialogue/reliability-security
+- related_subjects: SUBJ-004, SUBJ-006
+- severity: medium
+- impact: Detector bias is invisible within a single attempt
+- status: open
+- justification_hash: sha256:e185073f49e26a4c7343f5527bdb69275d644e9360b643307d55337fde63f46d
+
+
