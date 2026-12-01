@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.9.0
+Version: 0.10.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -118,6 +118,31 @@ Material hierarchy: lecture → topic → segment → atom.
   verbatim records, structured assessor output, and the binding hash;
   reproducibility of AI-mediated decisions is auditable derivation, never
   a recomputation promise. See: `exam-mode` §3.
+- **clarification probe** (уточняющий вопрос) — A template-selected
+  metacognitive question the Examiner asks on an incomplete or imprecise
+  answer, slots filled only with the Student's own terms, clamped to the
+  item's probe_scope and scanned by the runtime lexical filter; it probes
+  understanding without teaching. See: `exam-dialogue` §2.
+- **await-clarification** (ожидание уточнения) — The enumerated child
+  state of the Exam examine phase hosting clarification and
+  contradiction-probe rounds under syntactic turn caps; topologically
+  binary with the two-phase rhythm, forensically enumerated in the
+  dispatch log. See: `exam-dialogue` §1.
+- **evidence ledger** (журнал свидетельств, intra-session) — The
+  Technician-maintained, sense-keyed, append-only ledger of senses
+  demonstrated during one attempt, confined to that attempt; assessor
+  input for cross-answer grading and the basis of mechanical rubric
+  deduplication. See: `exam-dialogue` §3.
+- **novel-evidence flag** (признак нового свидетельства) — The per-criterion
+  assessor output stating whether an answer added genuinely new
+  demonstration of a sense already recorded in the evidence ledger; the
+  rubric engine deduplicates mechanically through the frozen formula.
+  See: `exam-dialogue` §3.
+- **contradiction signal** (сигнал противоречия) — The structured output of
+  the deterministic Technician pass comparing overlapping senses across
+  an attempt's verbatim records; the only lawful trigger of a
+  contradiction probe, with confidence thresholds versioned in the
+  Professor's rubric. See: `exam-dialogue` §3.
 
 ## 5. Roles
 

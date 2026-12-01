@@ -1,6 +1,6 @@
 # Exam Mode
 id: exam-mode
-Version: 0.2.0
+Version: 0.3.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/exam-mode.changes.md
@@ -40,9 +40,10 @@ extending `learning-process` §3; the boundaries fixed by
   (question | assignment); expected-answer criteria as **structured
   fields** (required operations, accepted equivalence classes — never free
   prose, so criteria never enter the verifier as natural-language
-  instruction); prerequisite-dependency tags; provenance; and a
+  instruction); prerequisite-dependency tags; provenance; a
   **material-version stamp** taken at Professor approval, pinning the
-  referenced identities against later material evolution.
+  referenced identities against later material evolution; and
+  **`probe_scope`** (`⊆ checked_senses`, `exam-dialogue` §2).
 - **Lifecycle:** the teaching Docent authors no exam items live
   (`learning-process` §3); drafts are prepared by the Assistant under the
   Professor's direction (`project-concept` §3); the Professor approves
@@ -101,9 +102,14 @@ extending `learning-process` §3; the boundaries fixed by
   mechanical aggregation over the verbatim record and the assessor's
   verdicts only — the Examiner interfaces and records, it does not
   adjudicate by free judgment (`project-concept` OQ-10 answered this way).
+- **Intra-session evidence ledger** (consensus `sess-examiner-dialogue`): a
+  Technician sense-keyed ledger drives cross-answer grading —
+  `exam-dialogue` §3.
 - **Reproducibility chain:** reproducibility of an AI-assessed grade means
   **auditable derivation**, not bit-identical recomputation. The chain
-  binds five elements into an atomic evidence unit (hash-linked): (a) the
+  binds five elements into an atomic evidence unit (hash-linked; for
+  dialogue items a per-item hash tree, one aggregate assessor invocation
+  and one config snapshot — `exam-dialogue` §1): (a) the
   frozen rubric version, (b) the locked assessor configuration (model
   version, temperature=0, seed, frozen prompt/skill version, JSON-schema
   constraint), (c) the verbatim records, (d) the structured assessor
@@ -119,13 +125,17 @@ extending `learning-process` §3; the boundaries fixed by
   during the exam: it emits items and receives responses. The teaching
   Docent takes no part in the session.
 - Exam step phases: **item request → emission → await → response
-  captured → post-factum explanation**. The phase lock is a two-state
-  machine {emit | await-explain} enforced at engine dispatch in the Exam
-  session-envelope binding (`learning-process` §3), not a behavioral
-  convention.
-- During `await-explain` the Examiner produces no explanatory output. The
-  escape channel of `learning-process` §3 is **vacuous in the Exam**:
-  substantive conceptual questions are prohibited (operator amendment to
+  captured → post-factum explanation**. The phase lock is enforced at
+  engine dispatch in the Exam session-envelope binding
+  (`learning-process` §3), not a behavioral convention. The rhythm is
+  topologically two-phase {examine | explain}; the dialogue child state
+  **await-clarification** extends examine — human-examiner dialogue
+  (clarifying questions, cross-answer grading, contradiction probing;
+  operator decision `sess-examiner-dialogue`): `exam-dialogue` §1–§3.
+- During `await-explain` and `await-clarification` the Examiner
+  produces no explanatory output. The escape channel of
+  `learning-process` §3 is **vacuous in the Exam**: substantive
+  conceptual questions are prohibited (operator amendment to
   `sess-docent-modes` §6; the active-exam-scope filter is thereby
   unnecessary in this mode).
 - **Task-wording clarification is permitted**: restating the item's own
@@ -142,6 +152,8 @@ extending `learning-process` §3; the boundaries fixed by
   (`learning-process` §3) announces the exam rules in advance: summative
   whole-course scope; sampling from the Professor-approved bank; no
   substantive questions during the exam (wording clarifications allowed);
+  the viva voce dialogue and its observable-experience-only disclosure
+  boundary (`exam-dialogue` §4);
   per-attempt independence; and the appeal posture — grade disputes are
   handled with the Professor outside this system (a constative statement
   that establishes no in-system procedure).
@@ -175,7 +187,10 @@ extending `learning-process` §3; the boundaries fixed by
   whole-course certification claim, per-attempt independence, and the
   **grading method** — mechanical rubric matching for question-type items,
   bounded AI-assisted judgment for constructed responses, per-item verdict
-  records captured and auditable (consensus `sess-examiner-role`). The
+  records captured and auditable (consensus `sess-examiner-role`), with
+  dialogue items graded over the complete `response_history` exchange
+  (probe rounds and contradiction flags per item,
+  `sess-examiner-dialogue`). The
   Student sees criteria references plus one narrative summary line per
   item; the full per-criterion verdict mapping is audit-trail material for
   the Professor, which makes the out-of-system appeal evidence-backed.
@@ -201,3 +216,5 @@ extending `learning-process` §3; the boundaries fixed by
   `material-format` — referenced atom identities.
 - `glossary` — Exam-mode terms (rubric, verbatim capture, item bank,
   examiner, criterion verdict, auditable reproducibility chain).
+- `exam-dialogue` — interactive dialogue layer (clarification probes,
+  await-clarification, evidence ledger, contradiction dialogue).

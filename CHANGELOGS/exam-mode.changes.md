@@ -1,2 +1,3 @@
+<!-- CHANGES v0.3.0: Human-examiner dialogue integration: probe_scope, evidence ledger pointer, await-clarification and disclosure amendments (consensus sess-examiner-dialogue, operator-approved split to exam-dialogue) -->
 <!-- CHANGES v0.2.0: Hybrid two-path grading, assessor containment contract, auditable reproducibility chain, Examiner proctoring (consensus sess-examiner-role, operator-approved) -->
 <!-- CHANGES v0.1.0: Initial Exam-mode specification split from learning-process §3 (certification model, item bank, grading containment contract, step phases, session protocol, integrity scope; consensus sess-exam-spec, operator-approved split) -->

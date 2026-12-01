@@ -14,10 +14,19 @@
 
 # GENERATED — DO NOT EDIT (sole writer: tools/gen_manifest.py; see documentation-rules §2.2)
 documents:
+  - id: exam-dialogue
+    path: docs/spec/exam-dialogue/index.md
+    title: Exam Dialogue
+    version: 0.1.0
+    status: draft
+    abstraction: conceptual
+    type: spec
+    changelog-path: CHANGELOGS/exam-dialogue.changes.md
+
   - id: exam-mode
     path: docs/spec/exam-mode/index.md
     title: Exam Mode
-    version: 0.2.0
+    version: 0.3.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -26,7 +35,7 @@ documents:
   - id: glossary
     path: docs/spec/glossary/index.md
     title: Glossary
-    version: 0.9.0
+    version: 0.10.0
     status: draft
     abstraction: conceptual
     type: spec

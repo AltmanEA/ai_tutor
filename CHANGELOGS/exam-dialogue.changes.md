@@ -1,0 +1,1 @@
+<!-- CHANGES v0.1.0: Initial Exam-dialogue specification split from exam-mode §4 (await-clarification state with syntactic caps, three-layer clarification-probe guard, question-type guards, contradiction dialogue with Technician signal and verdict-correction semantics, dialogue integrity; consensus sess-examiner-dialogue, operator-approved split) -->

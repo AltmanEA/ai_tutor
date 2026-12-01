@@ -77,6 +77,29 @@
    algorithm and pre-exam announcement wording (carried from sess-exam-spec
    item 5)
 
+## Examiner dialogue (sess-examiner-dialogue, 2026-12-01)
+
+1. [x] Council session (fallback, 5 roles incl. Psychometrics, CA-3 n/a,
+   2 rounds + targeted) — consensus: await-clarification child state with
+   syntactic caps; three-layer probe guard (probe_scope/templates/filter);
+   question-type clarification with guards; Technician contradiction signal
+   + verdict corrections; evidence ledger + novel-evidence dedup; operator
+   decision on inclusion not debated
+2. [x] Phase 5 promotion gate (operator): APPROVE P-1, P-2, P-3 →
+   BLG-sess-exa-6, BLG-sess-exa-7, BLG-sess-exa-8 (extract tool exit 0)
+3. [x] Approved changeset landed: exam-mode 0.3.0, new spec exam-dialogue
+   0.1.0 (operator-approved split S1 at Documentation Worker escalation,
+   §7.3 line limit), glossary 0.10.0 (5 terms); manifest regenerated
+4. [ ] Guide pass: guide-exam-mode prose for the viva voce dialogue +
+   spec_refs re-pin (exam-mode 0.3.0, exam-dialogue 0.1.0, glossary 0.10.0)
+5. [ ] Follow-ups (consensus action items): Examiner skill contract —
+   template registry (whitelist, forbidden_signals, closure grammar),
+   filter hooks, caps plumbing (A3); rubric artifact schema upgrade —
+   contradiction thresholds, dedup formula slots, rubric-major versioning
+   (A4); pre-launch simulation validation harness (A5); carry-over:
+   rubric-format spec and bank-selection algorithm (from
+   sess-exam-spec/sess-examiner-role items)
+
 ## Terminology: assessor → оценщик (follow-up to guide session, 2026-12-01)
 
 1. [x] Operator chose RU term «оценщик» over «ассессор» (false-friend risk)
