@@ -1,3 +1,4 @@
+<!-- CHANGES v0.6.0: Sync guide with exam specs: re-pin spec_refs (exam-mode 0.3.0, glossary 0.10.0, add exam-dialogue 0.1.0); add clarification-probe sentences (operator-approved) -->
 <!-- CHANGES v0.5.1: Terminology sync: assessor rendered as glossary term оценщик (glossary 0.9.0 re-pin) -->
 <!-- CHANGES v0.5.0: Re-pin spec_refs to glossary 0.8.0, project-concept 0.13.0, learning-process 0.5.0; add exam-mode 0.2.0; Examiner fifth role, Docent three modes, hybrid two-path grading, auditable reproducibility chain (sess-exam-spec + sess-examiner-role guide session) -->
 <!-- CHANGES v0.4.1: Re-pin spec_refs to learning-process 0.3.0, project-concept 0.11.0, glossary 0.6.0 (sess-docent-modes) -->

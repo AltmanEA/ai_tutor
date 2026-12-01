@@ -1,3 +1,4 @@
+<!-- CHANGES v0.2.6: Re-pin glossary spec_ref to 0.10.0 (exam spec sync session, operator-approved) -->
 <!-- CHANGES v0.2.5: Re-pin spec_refs to glossary 0.9.0 (assessor/оценщик term added) -->
 <!-- CHANGES v0.2.4: Re-pin spec_refs to glossary 0.8.0, project-concept 0.13.0 (sess-exam-spec + sess-examiner-role guide session) -->
 <!-- CHANGES v0.2.3: Re-pin spec_refs to project-concept 0.11.0, glossary 0.6.0 (sess-docent-modes) -->
