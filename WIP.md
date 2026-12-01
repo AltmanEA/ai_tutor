@@ -8,9 +8,12 @@
 2. [x] Approved changeset landed: learning-process 0.2.0, glossary 0.5.0,
      project-concept 0.10.0
 3. [x] BLG-sess-ret-1 promoted to backlog (operator APPROVE)
-4. [ ] Docent skill contract (docent-explain): consolidation-frame phrasing,
+4. [x] Russian guides updated: principles 0.4.0 (retention-level prose,
+     learning-process added to spec_refs), guide-material-format 0.2.2
+     (spec_refs re-pinned); all guide-stale cleared
+5. [ ] Docent skill contract (docent-explain): consolidation-frame phrasing,
      prerequisite pre-check, farming bound (AI-2)
-5. [ ] Technician contracts (OQ-6): retention computation from step evidence,
+6. [ ] Technician contracts (OQ-6): retention computation from step evidence,
      caps/windows, decay curve (AI-3); OQ-11 threshold value
 
 ## Archived
