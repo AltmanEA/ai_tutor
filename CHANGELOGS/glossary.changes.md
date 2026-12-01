@@ -1,3 +1,4 @@
+<!-- CHANGES v0.12.0: Add term Examiner (Экзаменатор): Exam administrator role, re-added at principle level after exam block withdrawal (consensus sess-exam-principles) -->
 <!-- CHANGES v0.11.0: Remove exam/Examiner/rubric/assessor terms with exam block withdrawal (operator decision 2026-12-01) -->
 <!-- CHANGES v0.10.0: Add terms clarification probe, await-clarification, evidence ledger, novel-evidence flag, contradiction signal (consensus sess-examiner-dialogue) -->
 <!-- CHANGES v0.9.0: Add term assessor (оценщик): bounded AI component run by the Examiner for assignment-type grading; canonical RU equivalent for guide prose (operator-approved, guide session sess-exam-spec + sess-examiner-role) -->

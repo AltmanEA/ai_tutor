@@ -1,0 +1,1 @@
+<!-- CHANGES v0.1.0: Initial principle-level Exam spec (consensus sess-exam-principles): restored principles — free-form answers require semantic judgment with verbatim immutable capture, Examiner clarifying dialogue; roles/announcement/items/attempts/appeals; numeric and policy deferrals to OQ-6/OQ-10/OQ-11/OQ-12 (operator-approved 2026-12-01) -->

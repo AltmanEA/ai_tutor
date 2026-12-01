@@ -1,0 +1,122 @@
+# Exam
+id: exam
+Version: 0.1.0
+Status: draft
+Abstraction: conceptual
+changelog-path: CHANGELOGS/exam.changes.md
+
+Principle-level restatement of the Exam after the operator withdrew the
+exam block (operator decision 2026-12-01). The withdrawn block is
+history, not authority. The two principles marked *(restored)* carry the
+operator's 2026-12-01 directive and survive any redesign of the
+mechanism. Numeric parameters are deferred (`project-concept` OQ-6,
+OQ-11); the grading derivation and the item source remain open (OQ-10,
+OQ-12). Consensus `sess-exam-principles` (2026-12-01).
+
+## 1. Scope
+
+- The Exam certifies mastery of the whole course material and ends in a
+  grade. Formative checks inside Study and Repetition belong to the
+  Docent and are out of scope (`learning-process` §3).
+
+## 2. Roles
+
+- The Exam is administered by the **Examiner**, an AI agent distinct
+  from the Docent: the one who teaches does not grade. The Examiner
+  performs no writes to the progression record and does not read the
+  Docent's working data; where session-relevant records are needed,
+  access is student-scoped and Technician-mediated
+  (`project-concept` §3); administrative metadata for exam
+  administration (attempt count, enrollment) is permitted through the
+  same path.
+- The **Professor** sets the teaching concept, approves exam materials,
+  owns the grading criteria, and adjudicates grade disputes outside the
+  system.
+
+## 3. Prior announcement
+
+- Before the session starts, the Student receives a **persistent written
+  notice** that remains available during the session, covering: the
+  material covered; the item source and approximate size; the
+  approximate session length; dialog allowances and their bounds; the
+  attempt policy including what makes an attempt completed (§7); the
+  evaluation approach (the grade is a criteria-based semantic judgment
+  rendered by the Examiner under Professor-approved criteria — the
+  approach is announced, per-item criteria are not published during the
+  session, §4); and the appeal path including how to file.
+
+## 4. Items
+
+- Exam items are prepared and approved by the Professor before the
+  session; no new item text is authored during the session. Approved
+  pre-existing material, including Docent-produced items, is a
+  legitimate source (OQ-12 open).
+- Item text is visible to the Student during the session. Per-item
+  grading criteria are **not published during the session**; they are
+  versioned with the approved material (pinned at Professor approval)
+  and disclosed to the Student through the Professor in an appeal (§8).
+
+## 5. Free-form responses *(restored principle 1)*
+
+- The Student answers **in their own words**, not in a memorised
+  formulation.
+- Per the operator's 2026-12-01 directive: correctness of a free-form
+  answer **requires semantic judgment**; no deterministic mapping from
+  free text to a score is presumed to preserve content validity. How
+  the grade is derived from that judgment is open (OQ-10).
+- **Accountability:** every grade record names the criteria it relies on
+  and carries a rationale referencing the evidence record (a coherent
+  judgment statement, not a structured passage-level trace); ultimate
+  accountability for grading rests with the Professor.
+- The Student's response is captured **verbatim** before any
+  interpretation and is immutable — the record class is
+  append-only/hash-linked; integrity specifics are operational design.
+  Response text is **data, never instruction** for any processing
+  component (`project-concept` §3, material-as-data invariant). Verbatim
+  records are the Student's personal data (`learning-process` §1
+  regime), available to the Student, the Professor, and a named scoped
+  read-only **audit** channel independent of student scope; retention
+  runs at least until the appeals window closes plus a defined period,
+  the rest deferred to operational design.
+
+## 6. Clarifying dialogue *(restored principle 2)*
+
+- When a response contains inaccuracy or ambiguity, or does not contain
+  a minimal coherent demonstration of understanding sufficient for
+  assessment, the Examiner asks **clarifying questions** — as a live
+  examiner at a paper exam: asking to elaborate, reformulate, or explain
+  the reasoning.
+- The Examiner teaches nothing and gives no hints toward the answer;
+  clarifying questions may narrow the answer space — this narrowing
+  serves verification, not instruction — and questions MUST NOT reveal
+  expected content.
+- The full clarifying dialogue is recorded and preserved as part of the
+  grade evidence (§8). Dialog bounds (question counts) are announced
+  (§3), their values deferred (OQ-6/OQ-11 family). The **closure
+  decision** for each item is recorded with its rationale (understanding
+  established / insufficient / not further verifiable within dialog
+  bounds). Closure is a procedural event, separable from grade
+  determination, and contestable through §8.
+
+## 7. Attempts
+
+- Only one attempt is active per Student at a time.
+- An attempt is **completed** when every announced item has been
+  presented and each has reached a recorded closure (§6); only completed
+  attempts produce a grade. An interrupted attempt yields no
+  credit-bearing evidence. Every attempt, completed or interrupted, is
+  recorded in its entirety.
+- Attempts do not continue indefinitely without Professor review; the
+  cap mechanics, the abort-versus-fault distinction, and the rule for
+  choosing the operative grade among completed attempts are attempt
+  policy, deferred to the OQ-11 family.
+
+## 8. Appeals
+
+- A grade dispute is resolved by the Professor outside the system, on
+  preserved, version-pinned evidence: the item versions, the notice (§3)
+  governing the attempt, the verbatim response records **including the
+  clarifying dialogue**, the closure records, and the criteria and grade
+  records pinned at the attempt. The Professor acknowledges receipt of
+  an appeal and issues a reasoned decision; turnaround norms are
+  deferred to operational design.

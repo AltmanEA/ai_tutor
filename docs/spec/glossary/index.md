@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.11.0
+Version: 0.12.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -98,6 +98,10 @@ Material hierarchy: lecture → topic → segment → atom.
 - **Docent** (Доцент) — An AI agent that acts as the teacher during study:
   explains, forms assignments and checks, controls mastery and adjusts
   the program under the Professor's oversight.
+- **Examiner** (Экзаменатор) — An AI agent that administers the Exam:
+  presents items, records responses verbatim, asks clarifying questions
+  and records closures; it does not teach and keeps the teaching/grading
+  separation from the Docent. See: `exam` §2.
 - **Assistant** (Ассистент) — An AI agent that helps the Professor prepare
   materials: drafts of definitions, examples and assignments, an
   approximate study order.

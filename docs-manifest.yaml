@@ -14,10 +14,19 @@
 
 # GENERATED — DO NOT EDIT (sole writer: tools/gen_manifest.py; see documentation-rules §2.2)
 documents:
+  - id: exam
+    path: docs/spec/exam/index.md
+    title: Exam
+    version: 0.1.0
+    status: draft
+    abstraction: conceptual
+    type: spec
+    changelog-path: CHANGELOGS/exam.changes.md
+
   - id: glossary
     path: docs/spec/glossary/index.md
     title: Glossary
-    version: 0.11.0
+    version: 0.12.0
     status: draft
     abstraction: conceptual
     type: spec
