@@ -1,16 +1,18 @@
 # Exam Mode
 id: exam-mode
-Version: 0.1.0
+Version: 0.2.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/exam-mode.changes.md
 
-The Exam mode of the Docent: summative check over the whole course
-material producing a grade. Specified at idea level by Council session
-`sess-exam-spec` (2026-12-01), extending `learning-process` §3; the
-boundaries fixed by `sess-docent-modes` are inherited, not restated.
-Numeric parameters (thresholds, windows, weights, selection magnitudes)
-stay deferred (`project-concept` OQ-6, OQ-11).
+The Exam session: a summative check over the whole course material
+producing a grade, administered by the **Examiner** (a role distinct from
+the Docent, `project-concept` §3). Specified at idea level by Council
+sessions `sess-exam-spec` and `sess-examiner-role` (2026-12-01),
+extending `learning-process` §3; the boundaries fixed by
+`sess-docent-modes` are inherited, not restated. Numeric parameters
+(thresholds, windows, weights, selection magnitudes) stay deferred
+(`project-concept` OQ-6, OQ-11).
 
 ## 1. Certification Model
 
@@ -26,8 +28,8 @@ stay deferred (`project-concept` OQ-6, OQ-11).
 - Interleaving between successive items is a principle; the ordering
   mechanism is deferred to the selection-algorithm specification.
 - An unrepresented sense is a **bank-approval defect** caught at approval,
-  not a runtime condition; the Exam never falls back to Docent judgment
-  for uncovered senses.
+  not a runtime condition; the Exam never falls back to ad hoc Examiner
+  judgment for uncovered senses.
 
 ## 2. Item Bank
 
@@ -58,30 +60,70 @@ stay deferred (`project-concept` OQ-6, OQ-11).
 - **Professor's rubric:** a typed structured artifact mapping each sense
   to its evaluation criteria; machine-readable, versioned in the shared
   name space alongside the bank. A natural-language rubric is excluded:
-  it cannot be applied deterministically.
-- **Containment contract** at each graded step: (i) the Student's response
-  is captured **verbatim** as an immutable step sub-record before any
-  interpretation; (ii) the Docent's interpretation of a practical-task
-  answer, if any, is a separately labeled **audit-only** field and never
-  an input to grading; (iii) the grade is a mechanical criterion lookup by
-  the rubric engine (Technician responsibility) against the verbatim
-  record only. The Docent interfaces and records; it does not adjudicate
-  (`project-concept` OQ-10 answered this way).
-- **Reproducibility chain:** frozen rubric version, item identifiers,
-  verbatim records, and verification records carrying the verifier
-  contract/model version and inputs; the same chain yields the same
-  grade. AI-assisted verification of answer correctness is retained and
-  made auditable rather than eliminated.
-- The AI verifier reads only structured item fields and verbatim Student
-  text (the material-is-data invariant, `project-concept` §3).
+  it cannot be applied mechanically.
+- **Hybrid two-path grading** (consensus `sess-examiner-role`): correctness
+  of a free-form answer is an irreducible semantic judgment; a mechanical
+  mapping from free text to a score cannot preserve content validity. The
+  item type selects the path, and both paths persist one grade-record
+  schema (`score`, `criteria_refs`, `verdicts`, `rationale`) over the
+  verbatim record:
+  - **Question-type items** (recall/recognition) — deterministic path: the
+    rubric engine matches the verbatim record against the structured
+    equivalence classes and scores directly; no AI judgment.
+  - **Assignment-type items** (applied use) — bounded-assessor path: a
+    constrained AI assessor, run by the Examiner, receives only the rubric
+    engine's deterministic **criterion-coverage report** plus the
+    **verbatim response**, and emits **per-criterion verdicts**
+    (`{criteria_id, verdict ∈ {pass, partial, fail}, reference}` where
+    `reference` is a verbatim excerpt or `N/A`) plus a `summary` bounded
+    to ≤200 characters (the brief reasoning note, also the exam-telemetry
+    channel). The assessor does **not** compute the score: the rubric
+    engine aggregates the verdicts into the grade mechanically per the
+    frozen rubric. Judgment is isolated in one bounded, logged step; the
+    rubric's mechanical role is preserved. Scoring is **analytic** per
+    rubric dimension (≤5 dimensions), single-rater with **gold-anchor
+    calibration** (≥3 anchor responses per dimension; anchor drift or a
+    material-version change triggers recalibration or exception routing;
+    magnitudes deferred).
+- **Assessor containment contract** (the assessor that reads raw Student
+  text): (i) the Student's response is captured **verbatim** as an
+  immutable step sub-record before any interpretation; (ii) the assessor
+  runs with strict capability limits — no network, no filesystem writes
+  beyond the append-only audit journal, **no tool-use or function-calling**
+  — and its output is **validated against a JSON schema before persistence**
+  (invalid output is rejected and flagged, never silently accepted); (iii)
+  the assessor's system prompt enforces that Student answer text is
+  **data, never instruction** (the material-as-data invariant of
+  `project-concept` §3 extended across the grading pipeline); the assessor
+  reads only structured rubric fields and verbatim text; (iv) every
+  assessor invocation is logged to the step audit journal with its
+  locked-configuration identifiers; (v) the grade is the rubric engine's
+  mechanical aggregation over the verbatim record and the assessor's
+  verdicts only — the Examiner interfaces and records, it does not
+  adjudicate by free judgment (`project-concept` OQ-10 answered this way).
+- **Reproducibility chain:** reproducibility of an AI-assessed grade means
+  **auditable derivation**, not bit-identical recomputation. The chain
+  binds five elements into an atomic evidence unit (hash-linked): (a) the
+  frozen rubric version, (b) the locked assessor configuration (model
+  version, temperature=0, seed, frozen prompt/skill version, JSON-schema
+  constraint), (c) the verbatim records, (d) the structured assessor
+  output, and (e) the hash linking (a)–(d). The tamper-evidence mechanism
+  for the hash is deferred to operational design (inherit `exam-mode` §5
+  append-only invariant). AI-assisted verification of answer correctness is
+  retained and made auditable rather than eliminated; the same chain yields
+  the same recorded grade, and re-running the model is not the criterion.
 
 ## 4. Step Phases and Questioning
 
+- The **Examiner** proctors the Exam session and speaks to the Student
+  during the exam: it emits items and receives responses. The teaching
+  Docent takes no part in the session.
 - Exam step phases: **item request → emission → await → response
   captured → post-factum explanation**. The phase lock is a two-state
-  machine {emit | await-explain} enforced at engine dispatch in the mode
-  registry binding (`learning-process` §3), not a behavioral convention.
-- During `await-explain` the Docent produces no explanatory output. The
+  machine {emit | await-explain} enforced at engine dispatch in the Exam
+  session-envelope binding (`learning-process` §3), not a behavioral
+  convention.
+- During `await-explain` the Examiner produces no explanatory output. The
   escape channel of `learning-process` §3 is **vacuous in the Exam**:
   substantive conceptual questions are prohibited (operator amendment to
   `sess-docent-modes` §6; the active-exam-scope filter is thereby
@@ -96,7 +138,7 @@ stay deferred (`project-concept` OQ-6, OQ-11).
 
 ## 5. Session Protocol
 
-- **Pre-exam announcement.** Before the lesson locks, the entry consent
+- **Pre-exam announcement.** Before the session locks, the entry consent
   (`learning-process` §3) announces the exam rules in advance: summative
   whole-course scope; sampling from the Professor-approved bank; no
   substantive questions during the exam (wording clarifications allowed);
@@ -118,18 +160,27 @@ stay deferred (`project-concept` OQ-6, OQ-11).
 
 ## 6. Integrity and Certification Scope
 
-- **Grader is not the teacher**: enforced within the session by the §3
-  containment contract — the Docent controls no adjudication input beyond
-  verbatim capture.
+- **Grader is not the teacher**: enforced **structurally** — the Exam is
+  administered by the **Examiner**, a role distinct from the teaching
+  Docent (`project-concept` §3), with its own system prompt and skill, no
+  shared state with the teaching context, and all Exam audit records
+  carrying the `origin_examiner` origin; within the session the §3
+  containment contract further bounds the assessment step.
 - **Consultation between attempts stays open** (operator decision): the
   arbitrage risk (targeted gap-closing against the sampling distribution)
   is accepted at idea level; the step audit journal provides
   detectability.
 - **Provenance disclosure** to the Student: the senses and items
   encountered in this attempt, the count of verified interactions, the
-  whole-course certification claim, and per-attempt independence. Never
-  disclosed: the selection algorithm, weights, cross-attempt coverage
-  guarantees, and answer criteria during the exam.
+  whole-course certification claim, per-attempt independence, and the
+  **grading method** — mechanical rubric matching for question-type items,
+  bounded AI-assisted judgment for constructed responses, per-item verdict
+  records captured and auditable (consensus `sess-examiner-role`). The
+  Student sees criteria references plus one narrative summary line per
+  item; the full per-criterion verdict mapping is audit-trail material for
+  the Professor, which makes the out-of-system appeal evidence-backed.
+  Never disclosed: the selection algorithm, weights, cross-attempt
+  coverage guarantees, and answer criteria during the exam.
 - The Exam is entitled to certify **whole-course mastery of the course
   material**, reproducible from the §3 chain. It is not entitled to serve
   as placement (the role of the Diagnostic), to expose or certify
@@ -142,9 +193,11 @@ stay deferred (`project-concept` OQ-6, OQ-11).
 
 ## Cross-References
 
-- `learning-process` §3 — mode envelope, open explanation core, abort,
-  entry consent; this document specializes the Exam entry.
-- `project-concept` §3 roles and oversight; §6 OQ-6/OQ-10/OQ-11/OQ-12.
+- `learning-process` §3 — Exam session envelope, open explanation core,
+  abort, entry consent; this document specializes the Exam entry.
+- `project-concept` §3 roles and oversight (Examiner); §6
+  OQ-6/OQ-10/OQ-11/OQ-12.
 - `knowledge-model` §1–§4 — senses, atoms, `requires` topology;
   `material-format` — referenced atom identities.
-- `glossary` — Exam-mode terms (rubric, verbatim capture, item bank).
+- `glossary` — Exam-mode terms (rubric, verbatim capture, item bank,
+  examiner, criterion verdict, auditable reproducibility chain).

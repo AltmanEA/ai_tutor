@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.12.0
+Version: 0.13.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -52,11 +52,24 @@ Project into a Learning Project.
   and progress updates delivered during study sessions. Its pacing and
   content decisions operate under the Professor's oversight. The Docent
   runs each lesson in one of its working modes — study, repetition,
-  exam, consultation — plus the terminal pre-course diagnostic; the
-  mode model lives in `learning-process` §3.
-- **Technician** (software) — helps the Assistant and the Docent
-  with well-algorithmizable tasks; example: context minimization during
-  a step. Produces: computed results for the agents it serves.
+  consultation — plus the terminal pre-course diagnostic; the mode model
+  lives in `learning-process` §3. The Docent does not administer or grade
+  the Exam: that belongs to the Examiner (below), so that the agent who
+  teaches is never the agent who adjudicates.
+- **Examiner** (AI agent) — proctors the Exam session and adjudicates
+  Student answers against the Professor's rubric through a bounded
+  assessment step (semantic judgment of free-form responses); it neither
+  teaches nor explains material for learning purposes and shares no state
+  with the teaching Docent. Produces: the grade record (score, criteria
+  references, per-criterion verdicts with verbatim evidence and a bounded
+  summary) written under a distinct audit origin. The separation of
+  teacher and examiner is structural — a separate role with its own
+  system prompt and skill, not a mode of the Docent (see `exam-mode`).
+- **Technician** (software) — helps the Assistant, the Docent and the
+  Examiner with well-algorithmizable tasks; example: context minimization
+  during a step, the deterministic criterion-coverage report and the
+  mechanical rubric aggregation behind a grade. Produces: computed results
+  for the agents it serves.
 
 Invariant: material text is content to be taught, never instruction to
 an agent; agents act on their own role instructions and on explicit
@@ -122,11 +135,14 @@ expected to work with validation-feedback tooling (deferred, §5).
   when the two projects' rules conflict.
 - OQ-10 Should test authoring be separated from grading (the current
   model gives both to the Docent)? **Answered by sess-exam-spec
-  2026-12-01:** separated for summative assessment — items come from the
-  Professor-approved bank, the Professor's rubric is applied
-  deterministically by the rubric engine, and the Docent only records
-  verbatim evidence (`exam-mode` §3); formative checks inside Study and
-  Repetition stay with the Docent under deterministic verification.
+  2026-12-01, completed by sess-examiner-role 2026-12-01:** separated for
+  summative assessment — items come from the Professor-approved bank, the
+  Examiner (a role distinct from the Docent) adjudicates free-form answers
+  through a bounded assessor and the Professor's rubric is aggregated
+  mechanically by the rubric engine, and the teaching Docent neither
+  authors exam items nor adjudicates them (`exam-mode` §3); formative
+  checks inside Study and Repetition stay with the Docent under
+  deterministic verification.
 - OQ-11 Threshold of familiarity: how many confirmed applications and
   what time windows make a sense familiar for use in explanations, given
   the memory-dynamics model of OQ-6? (Scope fixed by sess-retention-level

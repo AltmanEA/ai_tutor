@@ -53,6 +53,27 @@
    (interleaving mechanism, coverage validation); UX phrasing deliverable
    (pre-exam announcement, repeat framing)
 
+## Examiner role and non-deterministic grading (sess-examiner-role, 2026-12-01)
+
+1. [x] Council session (fallback, 4 roles, CA-3, 1 round) — consensus:
+   hybrid two-path grading (question→mechanical; assignment→bounded assessor
+   with per-criterion verdicts + mechanical rubric aggregation), auditable
+   reproducibility chain (5 elements, locked assessor), assessor containment
+   contract, named Examiner role (D1:A), D2 rationale schema
+2. [x] Phase 5 promotion gate (operator): APPROVE P-1, P-2, P-3 →
+   BLG-sess-exa-3, BLG-sess-exa-4, BLG-sess-exa-5 (extract tool exit 0)
+3. [x] Approved changeset landed: exam-mode 0.2.0, learning-process 0.5.0,
+   project-concept 0.13.0 (OQ-10 completed), glossary 0.8.0; manifest
+   regenerated
+4. [ ] Guide session (combined with sess-exam-spec item 4): re-pins
+   (principles, guide-material-format) + Examiner/Exam prose in guides
+5. [ ] Follow-ups: rubric-format spec (verdict enums, per LS/R&S open
+   questions); anchor-set design (≥3 gold anchors/dimension, recalibration
+   cadence — LS OQ1/OQ2); Examiner skill contract + handoff protocol
+   (operational); UX framing of derivation trace (HCD R-2); bank-selection
+   algorithm and pre-exam announcement wording (carried from sess-exam-spec
+   item 5)
+
 ## Archived
 
 - 2026-11-30: Split project-concept (line-count §7.3) — knowledge-model + learning-process

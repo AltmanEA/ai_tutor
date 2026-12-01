@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.7.0
+Version: 0.8.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -78,28 +78,41 @@ Material hierarchy: lecture → topic → segment → atom.
 - **step** (шаг) — The minimal unit of the learning process, within
   which progress events are recorded once.
 - **Docent mode** (режим Доцента) — The envelope of a lesson, fixed at
-  its start and binding every step of it: study, repetition, exam or
+  its start and binding every step of it: study, repetition or
   consultation; the mode selects the explanation core and the grade
-  policy. See: `learning-process` §3.
+  policy. The Exam is not a Docent mode: it is a session type
+  administered by the Examiner. See: `learning-process` §3.
 - **diagnostic** (диагностический срез) — A terminal pre-course session
   type, not a study mode: one pass with no grade, outputting a starting
   retention profile for routing. See: `learning-process` §3.
 - **open explanation core** (открытый контур объяснения) — The
-  explanation dispatch of the Exam and Consultation modes that suspends
-  the familiarity gate only; substitution recording, deferred disclosure
-  and the hazardous-term ban still apply. See: `learning-process` §3.
+  explanation dispatch used by the Examiner during the Exam and by the
+  Docent during Consultation, which suspends the familiarity gate only;
+  substitution recording, deferred disclosure and the hazardous-term ban
+  still apply. See: `learning-process` §3.
 - **exam item bank** (банк экзаменационных заданий) — The
   Professor-approved pool of items from which Exam questions are drawn;
   the teaching Docent authors no exam items live. See: `learning-process`
   §3, `exam-mode` §2.
 - **Professor's rubric** (рубрика Профессора) — The typed structured
-  Professor artifact mapping each sense to its evaluation criteria,
-  applied deterministically by the rubric engine to recorded evidence.
-  See: `exam-mode` §3.
+  Professor artifact mapping each sense to its evaluation criteria; the
+  rubric engine aggregates criterion verdicts into the grade mechanically
+  over the recorded evidence. See: `exam-mode` §3.
 - **verbatim capture** (дословная запись ответа) — The immutable recording
   of a Student's response as a step sub-record before any interpretation;
-  the sole input to Exam grading under the containment contract. See:
-  `exam-mode` §3.
+  the sole answer input to Exam grading under the containment contract.
+  See: `exam-mode` §3.
+- **criterion verdict record** (запись вердикта по критерию) — The
+  structured assessor output per rubric criterion for an assignment-type
+  item: `{criteria_id, verdict ∈ {pass, partial, fail}, reference}`, the
+  reference being a verbatim excerpt of the Student's answer; the rubric
+  engine aggregates verdicts mechanically. See: `exam-mode` §3.
+- **auditable reproducibility chain** (цепочка аудируемой
+  воспроизводимости) — The five-element hash-bound evidence unit for an
+  AI-assessed grade: frozen rubric version, locked assessor configuration,
+  verbatim records, structured assessor output, and the binding hash;
+  reproducibility of AI-mediated decisions is auditable derivation, never
+  a recomputation promise. See: `exam-mode` §3.
 
 ## 5. Roles
 
@@ -108,7 +121,12 @@ Material hierarchy: lecture → topic → segment → atom.
   the curriculum; may intervene at any point.
 - **Docent** (Доцент) — An AI agent that acts as the teacher during study:
   explains, forms assignments and checks, controls mastery and adjusts
-  the program under the Professor's oversight.
+  the program under the Professor's oversight. Does not administer or
+  grade the Exam.
+- **Examiner** (Экзаменатор) — An AI agent that proctors the Exam session
+  and adjudicates Student answers against the Professor's rubric through a
+  bounded assessment step; it does not teach and shares no state with the
+  teaching Docent. See: `project-concept` §3, `exam-mode` §3–§6.
 - **Assistant** (Ассистент) — An AI agent that helps the Professor prepare
   materials: drafts of definitions, examples and assignments, an
   approximate study order.

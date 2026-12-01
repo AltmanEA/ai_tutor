@@ -1,6 +1,6 @@
 # Learning Process
 id: learning-process
-Version: 0.4.0
+Version: 0.5.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/learning-process.changes.md
@@ -126,7 +126,7 @@ lesson's start and every step of that lesson runs within it; a Student
 cannot switch modes mid-lesson (the abort of §3 is a restart, not a
 switch). The mode selects the explanation core and the grade policy and
 wraps the per-step choice of §2: the mode registry binds
-{mode, explanation core, step dispatch rules, grade policy}. The four
+{mode, explanation core, step dispatch rules, grade policy}. The three
 study modes:
 
 - **Study** (изучение) — the Docent explains one segment, answers the
@@ -144,11 +144,6 @@ study modes:
   after a failure is a discrete step with its own evidence token,
   earning only the capped explanation increment (§1). Selection is
   framed as consolidation and individual senses are named neutrally.
-- **Exam** (экзамен) — a summative check over the whole course material,
-  assignments included, without regard to knowledge level (so it is also
-  open to a Student who studied independently); it produces a grade.
-  "Without regard to level" governs the content scope covered, not the
-  grading method. Specified by `exam-mode`.
 - **Consultation** (консультация) — answers questions across the course
   without regard to knowledge level; each step records one
   query→response→confirmation cycle and its explanation earns the capped
@@ -158,20 +153,34 @@ study modes:
 type, not a study mode: one pass, no grade, outputting a starting
 retention profile for routing; it never coexists with a study mode.
 
+**Exam** (экзамен) is a session type administered by the **Examiner**,
+not a Docent study mode (consensus `sess-examiner-role`): a summative
+check over the whole course material, assignments included, without
+regard to knowledge level (so it is also open to a Student who studied
+independently); it produces a grade. "Without regard to level" governs
+the content scope covered, not the grading method. The Examiner runs the
+session envelope, proctors the Student and owns the assessment step; the
+teaching Docent takes no part in it. Specified by `exam-mode`.
+
 **Explanation cores.** The standard core enforces the §1 familiarity
 gate. The **open explanation core** (открытый контур объяснения), used
-by Exam and Consultation, suspends that gate only: substitution
-recording, deferred disclosure and the hazardous-term ban apply
-verbatim. One engine dispatches both cores, selected by the envelope.
-Under the open core during Exam question phases a **phase lock** holds:
-no explanatory output between question emission and response capture.
+by the Examiner during the Exam and by the Docent during Consultation,
+suspends that gate only: substitution recording, deferred disclosure and
+the hazardous-term ban apply verbatim. One engine dispatches both cores,
+selected by the envelope. Under the open core during Exam question
+phases a **phase lock** holds: no explanatory output between question
+emission and response capture.
 
 **Exam grading.** Items come from a Professor-approved **exam item
 bank** (банк экзаменационных заданий); the teaching Docent authors no
-exam items live. The grade is the Professor's rubric applied
-deterministically to recorded step evidence (§1), making it
-reproducible; its provenance (grade over N verified interactions
-against the course rubric) is disclosed to the Student.
+exam items live. Grading is hybrid (consensus `sess-examiner-role`):
+question-type items are scored by mechanical rubric-engine matching;
+assignment-type items are adjudicated by the Examiner through a bounded
+AI assessor that emits per-criterion verdicts with verbatim evidence,
+after which the rubric engine aggregates the final score mechanically
+under the Professor's rubric (`exam-mode` §3). The grade's provenance
+(grade over N verified interactions against the course rubric) is
+disclosed to the Student.
 
 **Entry, abort, escape.** Before the first interactive step the Docent
 announces the mode and its selection rationale; the Student may confirm

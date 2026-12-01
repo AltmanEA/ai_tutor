@@ -1,3 +1,4 @@
+<!-- CHANGES v0.8.0: Add examiner, criterion verdict record, auditable reproducibility chain; amend Docent mode and rubric entries (consensus sess-examiner-role, operator-approved) -->
 <!-- CHANGES v0.7.0: Add Professor's rubric and verbatim capture terms; exam item bank cross-ref (consensus sess-exam-spec) -->
 <!-- CHANGES v0.6.0: Add Docent mode, diagnostic, open explanation core, exam item bank (sess-docent-modes) -->
 <!-- CHANGES v0.5.0: Terms retention level and familiar added; progress defined via retention level (consensus sess-retention-level) -->

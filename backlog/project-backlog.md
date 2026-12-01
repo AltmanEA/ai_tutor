@@ -59,3 +59,33 @@
 - justification_hash: sha256:6e39932e26f0cfc3b06fad10e73b1e9b8e5f918cb3e8c2401bb76624aee6c8d5
 
 
+## BLG-sess-exa-3
+- summary: Isolate judgment steps: bounded input, locked config, schema output, mech agg
+- origin: sess-examiner-role/architect
+- related_subjects: SUBJ-001, SUBJ-004
+- severity: critical
+- impact: contract for every AI-assisted verification pipeline
+- status: open
+- justification_hash: sha256:94d27f07055ae055762ddc95642b1b4561af753434683086cc52a0bab3630222
+
+
+## BLG-sess-exa-4
+- summary: AI reproducibility = auditable-derivation chain, never recomputation promise
+- origin: sess-examiner-role/reliability-security-specialist
+- related_subjects: SUBJ-001
+- severity: high
+- impact: kills false-determinism wording in future AI artifacts
+- status: open
+- justification_hash: sha256:110f1bea1631df1dbce3ea7319c0ad9eb71a85dbae04a719b9a60b8a5a1d9341
+
+
+## BLG-sess-exa-5
+- summary: Fix documented role-identity confusion structurally, not by clarifying prose
+- origin: sess-examiner-role/learning-scientist
+- related_subjects: SUBJ-002, SUBJ-003
+- severity: medium
+- impact: prevents downstream misreading in specs and prompts
+- status: open
+- justification_hash: sha256:1ef8ffe738923548e7b0dae72ae5b883310fd698f78cbcc3709f738437a5ae65
+
+

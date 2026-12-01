@@ -1,3 +1,4 @@
+<!-- CHANGES v0.13.0: Examiner role added to role model; exam removed from Docent modes sentence; OQ-10 completion annotation (consensus sess-examiner-role, operator-approved) -->
 <!-- CHANGES v0.12.0: OQ-10 and OQ-12 answered (grader separation; bank supplements) per consensus sess-exam-spec -->
 <!-- CHANGES v0.11.0: Docent role mode reference; OQ-8 partial answer; new OQ-12 item bank (sess-docent-modes) -->
 <!-- CHANGES v0.10.0: OQ-6 and OQ-11 scoped by the retention-level decision (consensus sess-retention-level) -->

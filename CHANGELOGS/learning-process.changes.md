@@ -1,3 +1,4 @@
+<!-- CHANGES v0.5.0: Exam re-registered as Examiner-administered session type; three Docent modes; hybrid exam grading summary (consensus sess-examiner-role, operator-approved) -->
 <!-- CHANGES v0.4.0: Exam escape rule amended to vacuous-plus-wording-clarification; Exam entry cross-refs exam-mode (consensus sess-exam-spec) -->
 <!-- CHANGES v0.3.0: Add Docent working modes section (sess-docent-modes) -->
 <!-- CHANGES v0.2.0: Retention level named as the per-sense value of progress; factor channels, familiarity as derived predicate, decay and farming guards, visibility rule (consensus sess-retention-level) -->
