@@ -21,15 +21,20 @@
 depends-on: — (replaces the withdrawn sess-exam-spec / sess-examiner-role /
 sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
 
-1. [ ] Council session: model of summative grading — who owns the response
-     standard (no Professor rubric assumed); grading method, reproducibility,
-     and the owner of any thresholds/dedup parameters (reopens project-concept
-     OQ-10)
-2. [ ] Council session: exam structure from scratch — session type vs Docent
-     mode, item source and Professor approval, bank scope (reopens OQ-12),
-     examiner role question, per-attempt independence, appeal posture
-3. [ ] Follow-on sessions as the above two resolve (rubric/if any artifact,
-     selection algorithm, dialogue policy, skill contract, UX wording)
+0. [x] Council session sess-exam-principles (fallback, 4 roles) — exam
+     restated at principle level: exam spec 0.1.0 landed, glossary 0.12.0
+     re-adds Examiner (Экзаменатор); project-wide findings dismissed
+     (operator); guide unblocked — depends on the landed spec only
+1. [ ] Russian guide «Как устроен экзамен» (docs/guide/exam/index.md,
+     spec_refs: exam@0.1.0, glossary@0.12.0, project-concept, learning-process)
+2. [ ] Council session: model of summative grading — how the grade is
+     derived from semantic judgment (OQ-10); owner of thresholds
+3. [ ] Council session: item source and bank scope (reopens OQ-12);
+     attempt policy: cap mechanics, operative-grade rule, abort-vs-fault
+     (OQ-11 family; principle-level guarantee against indefinite attempts
+     already in exam §7)
+4. [ ] Follow-on sessions as the above resolve (selection algorithm,
+     dialogue bounds values, skill contract, UX wording)
 
 ## Guide audit follow-ups (2026-12-01)
 
