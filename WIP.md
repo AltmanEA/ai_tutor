@@ -25,7 +25,7 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      restated at principle level: exam spec 0.1.0 landed, glossary 0.12.0
      re-adds Examiner (Экзаменатор); project-wide findings dismissed
      (operator); guide unblocked — depends on the landed spec only
-1. [ ] Russian guide «Как устроен экзамен» (docs/guide/exam/index.md,
+1. [x] Russian guide «Как устроен экзамен» (docs/guide/exam/index.md,
      spec_refs: exam@0.1.0, glossary@0.12.0, project-concept, learning-process)
 2. [ ] Council session: model of summative grading — how the grade is
      derived from semantic judgment (OQ-10); owner of thresholds
