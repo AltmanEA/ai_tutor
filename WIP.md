@@ -33,7 +33,7 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
 
 ## Guide audit follow-ups (2026-12-01)
 
-1. [ ] check_all.py guide-stale message defect — stale-guide report prints
+1. [x] check_all.py guide-stale message defect — stale-guide report prints
      the wrong spec version (loop-variable leak, `f"spec is now at {ver}"`;
      fix + regression test on the finding message)
 

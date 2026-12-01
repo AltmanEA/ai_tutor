@@ -1526,8 +1526,12 @@ def check_guide_stale(root: str) -> list:
     if not ok:
         return []
 
-    # Index spec entries by id for O(1) lookup.
+    # Index spec entries by id for O(1) lookup. Keep the raw version string
+    # alongside the parsed tuple so the finding message can quote the spec's
+    # actual current version (regression: loop-variable `ver` leak printed
+    # the last-indexed spec's version for every stale guide).
     specs = {}
+    spec_raw = {}
     for e in entries:
         if not isinstance(e, dict):
             continue
@@ -1537,6 +1541,7 @@ def check_guide_stale(root: str) -> list:
             num = _parse_version(ver) if eid else None
             if eid and num:
                 specs[eid] = num
+                spec_raw[eid] = ver
 
     findings = []
     for e in entries:
@@ -1564,7 +1569,7 @@ def check_guide_stale(root: str) -> list:
                 findings.append(_finding(
                     "guide-stale", "low", e.get("path", ""),
                     f"guide {e.get('id')!r} pins spec {spec_id!r} at {pinned_v}; "
-                    f"spec is now at {ver}; update spec_refs.version in "
+                    f"spec is now at {spec_raw[spec_id]}; update spec_refs.version in "
                     f"{e.get('path')}"
                 ))
     return findings
