@@ -1,3 +1,4 @@
+<!-- CHANGES v0.2.7: Re-pin spec_refs after exam block withdrawal (project-concept 0.14.0, glossary 0.11.0) -->
 <!-- CHANGES v0.2.6: Re-pin glossary spec_ref to 0.10.0 (exam spec sync session, operator-approved) -->
 <!-- CHANGES v0.2.5: Re-pin spec_refs to glossary 0.9.0 (assessor/оценщик term added) -->
 <!-- CHANGES v0.2.4: Re-pin spec_refs to glossary 0.8.0, project-concept 0.13.0 (sess-exam-spec + sess-examiner-role guide session) -->

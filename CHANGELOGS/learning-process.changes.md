@@ -1,3 +1,4 @@
+<!-- CHANGES v0.6.0: Remove Exam/Examiner/grading sections with exam block (operator decision 2026-12-01) -->
 <!-- CHANGES v0.5.0: Exam re-registered as Examiner-administered session type; three Docent modes; hybrid exam grading summary (consensus sess-examiner-role, operator-approved) -->
 <!-- CHANGES v0.4.0: Exam escape rule amended to vacuous-plus-wording-clarification; Exam entry cross-refs exam-mode (consensus sess-exam-spec) -->
 <!-- CHANGES v0.3.0: Add Docent working modes section (sess-docent-modes) -->

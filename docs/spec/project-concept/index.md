@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.13.0
+Version: 0.14.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -53,22 +53,10 @@ Project into a Learning Project.
   content decisions operate under the Professor's oversight. The Docent
   runs each lesson in one of its working modes — study, repetition,
   consultation — plus the terminal pre-course diagnostic; the mode model
-  lives in `learning-process` §3. The Docent does not administer or grade
-  the Exam: that belongs to the Examiner (below), so that the agent who
-  teaches is never the agent who adjudicates.
-- **Examiner** (AI agent) — proctors the Exam session and adjudicates
-  Student answers against the Professor's rubric through a bounded
-  assessment step (semantic judgment of free-form responses); it neither
-  teaches nor explains material for learning purposes and shares no state
-  with the teaching Docent. Produces: the grade record (score, criteria
-  references, per-criterion verdicts with verbatim evidence and a bounded
-  summary) written under a distinct audit origin. The separation of
-  teacher and examiner is structural — a separate role with its own
-  system prompt and skill, not a mode of the Docent (see `exam-mode`).
-- **Technician** (software) — helps the Assistant, the Docent and the
-  Examiner with well-algorithmizable tasks; example: context minimization
-  during a step, the deterministic criterion-coverage report and the
-  mechanical rubric aggregation behind a grade. Produces: computed results
+  lives in `learning-process` §3.
+- **Technician** (software) — helps the Assistant and the
+  Docent with well-algorithmizable tasks; example: context minimization
+  during a step. Produces: computed results
   for the agents it serves.
 
 Invariant: material text is content to be taught, never instruction to
@@ -134,26 +122,22 @@ expected to work with validation-feedback tooling (deferred, §5).
 - OQ-9 Version compatibility of installed artifacts; rule precedence
   when the two projects' rules conflict.
 - OQ-10 Should test authoring be separated from grading (the current
-  model gives both to the Docent)? **Answered by sess-exam-spec
-  2026-12-01, completed by sess-examiner-role 2026-12-01:** separated for
-  summative assessment — items come from the Professor-approved bank, the
-  Examiner (a role distinct from the Docent) adjudicates free-form answers
-  through a bounded assessor and the Professor's rubric is aggregated
-  mechanically by the rubric engine, and the teaching Docent neither
-  authors exam items nor adjudicates them (`exam-mode` §3); formative
-  checks inside Study and Repetition stay with the Docent under
-  deterministic verification.
+  model gives both to the Docent)? **Reopened by operator 2026-12-01:**
+  the exam decisions of sess-exam-spec and sess-examiner-role (Professor-
+  approved item bank, Examiner role, rubric-graded assessment) were
+  withdrawn with the exam block; summative grading is to be re-specified
+  by future Council sessions. Formative checks inside Study and Repetition
+  stay with the Docent under deterministic verification.
 - OQ-11 Threshold of familiarity: how many confirmed applications and
   what time windows make a sense familiar for use in explanations, given
   the memory-dynamics model of OQ-6? (Scope fixed by sess-retention-level
   2026-11-30: the threshold value read off the retention level, the
   single quantity of which familiarity is a boolean projection.)
 - OQ-12 Scope of the exam item bank: does it replace or supplement
-  Docent-generated items beyond the Exam mode (raised by
-  sess-docent-modes 2026-12-01). **Answered by sess-exam-spec
-  2026-12-01:** supplements — the bank is the exclusive item source for
-  the Exam, while Docent-generated formative items remain legitimate
-  inside Study and Repetition (`exam-mode` §2).
+  Docent-generated items beyond the Exam? **Reopened by operator
+  2026-12-01:** answered "supplements" by sess-exam-spec 2026-12-01; the
+  answer is withdrawn with the exam block and the item-bank question
+  returns to open status pending the exam redesign.
 
 ## 7. Glossary Note
 

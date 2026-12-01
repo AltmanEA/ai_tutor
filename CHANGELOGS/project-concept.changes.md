@@ -1,3 +1,4 @@
+<!-- CHANGES v0.14.0: Remove Examiner role; reopen OQ-10/OQ-12 with exam block withdrawal (operator decision 2026-12-01) -->
 <!-- CHANGES v0.13.0: Examiner role added to role model; exam removed from Docent modes sentence; OQ-10 completion annotation (consensus sess-examiner-role, operator-approved) -->
 <!-- CHANGES v0.12.0: OQ-10 and OQ-12 answered (grader separation; bank supplements) per consensus sess-exam-spec -->
 <!-- CHANGES v0.11.0: Docent role mode reference; OQ-8 partial answer; new OQ-12 item bank (sess-docent-modes) -->

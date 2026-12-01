@@ -1,6 +1,6 @@
 # Learning Process
 id: learning-process
-Version: 0.5.0
+Version: 0.6.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/learning-process.changes.md
@@ -153,34 +153,11 @@ study modes:
 type, not a study mode: one pass, no grade, outputting a starting
 retention profile for routing; it never coexists with a study mode.
 
-**Exam** (экзамен) is a session type administered by the **Examiner**,
-not a Docent study mode (consensus `sess-examiner-role`): a summative
-check over the whole course material, assignments included, without
-regard to knowledge level (so it is also open to a Student who studied
-independently); it produces a grade. "Without regard to level" governs
-the content scope covered, not the grading method. The Examiner runs the
-session envelope, proctors the Student and owns the assessment step; the
-teaching Docent takes no part in it. Specified by `exam-mode`.
-
 **Explanation cores.** The standard core enforces the §1 familiarity
 gate. The **open explanation core** (открытый контур объяснения), used
-by the Examiner during the Exam and by the Docent during Consultation,
-suspends that gate only: substitution recording, deferred disclosure and
-the hazardous-term ban apply verbatim. One engine dispatches both cores,
-selected by the envelope. Under the open core during Exam question
-phases a **phase lock** holds: no explanatory output between question
-emission and response capture.
-
-**Exam grading.** Items come from a Professor-approved **exam item
-bank** (банк экзаменационных заданий); the teaching Docent authors no
-exam items live. Grading is hybrid (consensus `sess-examiner-role`):
-question-type items are scored by mechanical rubric-engine matching;
-assignment-type items are adjudicated by the Examiner through a bounded
-AI assessor that emits per-criterion verdicts with verbatim evidence,
-after which the rubric engine aggregates the final score mechanically
-under the Professor's rubric (`exam-mode` §3). The grade's provenance
-(grade over N verified interactions against the course rubric) is
-disclosed to the Student.
+by the Docent during Consultation, suspends that gate only: substitution
+recording, deferred disclosure and the hazardous-term ban apply verbatim.
+One engine dispatches both cores, selected by the envelope.
 
 **Entry, abort, escape.** Before the first interactive step the Docent
 announces the mode and its selection rationale; the Student may confirm
@@ -190,8 +167,5 @@ and the Docent accepts within policy (`project-concept` OQ-8). Any
 participant may abort and restart the lesson; partial progress earns no
 evidence, and mode selections, rejections and aborts are logged to the
 step audit journal. In every mode the Student may ask one direct
-conceptual question without changing the mode; during the Exam the escape
-is vacuous — substantive questions are prohibited and only task-wording
-clarification is permitted (`exam-mode` §4, operator amendment to
-sess-docent-modes §6).
+conceptual question without changing the mode.
 

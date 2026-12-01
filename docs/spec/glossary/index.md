@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.10.0
+Version: 0.11.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -80,69 +80,15 @@ Material hierarchy: lecture → topic → segment → atom.
 - **Docent mode** (режим Доцента) — The envelope of a lesson, fixed at
   its start and binding every step of it: study, repetition or
   consultation; the mode selects the explanation core and the grade
-  policy. The Exam is not a Docent mode: it is a session type
-  administered by the Examiner. See: `learning-process` §3.
+  policy. See: `learning-process` §3.
 - **diagnostic** (диагностический срез) — A terminal pre-course session
   type, not a study mode: one pass with no grade, outputting a starting
   retention profile for routing. See: `learning-process` §3.
 - **open explanation core** (открытый контур объяснения) — The
-  explanation dispatch used by the Examiner during the Exam and by the
-  Docent during Consultation, which suspends the familiarity gate only;
-  substitution recording, deferred disclosure and the hazardous-term ban
-  still apply. See: `learning-process` §3.
-- **exam item bank** (банк экзаменационных заданий) — The
-  Professor-approved pool of items from which Exam questions are drawn;
-  the teaching Docent authors no exam items live. See: `learning-process`
-  §3, `exam-mode` §2.
-- **Professor's rubric** (рубрика Профессора) — The typed structured
-  Professor artifact mapping each sense to its evaluation criteria; the
-  rubric engine aggregates criterion verdicts into the grade mechanically
-  over the recorded evidence. See: `exam-mode` §3.
-- **verbatim capture** (дословная запись ответа) — The immutable recording
-  of a Student's response as a step sub-record before any interpretation;
-  the sole answer input to Exam grading under the containment contract.
-  See: `exam-mode` §3.
-- **criterion verdict record** (запись вердикта по критерию) — The
-  structured assessor output per rubric criterion for an assignment-type
-  item: `{criteria_id, verdict ∈ {pass, partial, fail}, reference}`, the
-  reference being a verbatim excerpt of the Student's answer; the rubric
-  engine aggregates verdicts mechanically. See: `exam-mode` §3.
-- **assessor** (оценщик) — The bounded AI component run by the Examiner
-  during assignment-type grading: it receives only the verbatim record
-  and the rubric engine's criterion-coverage report and emits criterion
-  verdict records plus a bounded summary; it does not compute the grade,
-  which the rubric engine aggregates mechanically. See: `exam-mode` §3.
-- **auditable reproducibility chain** (цепочка аудируемой
-  воспроизводимости) — The five-element hash-bound evidence unit for an
-  AI-assessed grade: frozen rubric version, locked assessor configuration,
-  verbatim records, structured assessor output, and the binding hash;
-  reproducibility of AI-mediated decisions is auditable derivation, never
-  a recomputation promise. See: `exam-mode` §3.
-- **clarification probe** (уточняющий вопрос) — A template-selected
-  metacognitive question the Examiner asks on an incomplete or imprecise
-  answer, slots filled only with the Student's own terms, clamped to the
-  item's probe_scope and scanned by the runtime lexical filter; it probes
-  understanding without teaching. See: `exam-dialogue` §2.
-- **await-clarification** (ожидание уточнения) — The enumerated child
-  state of the Exam examine phase hosting clarification and
-  contradiction-probe rounds under syntactic turn caps; topologically
-  binary with the two-phase rhythm, forensically enumerated in the
-  dispatch log. See: `exam-dialogue` §1.
-- **evidence ledger** (журнал свидетельств, intra-session) — The
-  Technician-maintained, sense-keyed, append-only ledger of senses
-  demonstrated during one attempt, confined to that attempt; assessor
-  input for cross-answer grading and the basis of mechanical rubric
-  deduplication. See: `exam-dialogue` §3.
-- **novel-evidence flag** (признак нового свидетельства) — The per-criterion
-  assessor output stating whether an answer added genuinely new
-  demonstration of a sense already recorded in the evidence ledger; the
-  rubric engine deduplicates mechanically through the frozen formula.
-  See: `exam-dialogue` §3.
-- **contradiction signal** (сигнал противоречия) — The structured output of
-  the deterministic Technician pass comparing overlapping senses across
-  an attempt's verbatim records; the only lawful trigger of a
-  contradiction probe, with confidence thresholds versioned in the
-  Professor's rubric. See: `exam-dialogue` §3.
+  explanation dispatch used by the Docent during Consultation, which
+  suspends the familiarity gate only; substitution recording, deferred
+  disclosure and the hazardous-term ban still apply. See:
+  `learning-process` §3.
 
 ## 5. Roles
 
@@ -151,12 +97,7 @@ Material hierarchy: lecture → topic → segment → atom.
   the curriculum; may intervene at any point.
 - **Docent** (Доцент) — An AI agent that acts as the teacher during study:
   explains, forms assignments and checks, controls mastery and adjusts
-  the program under the Professor's oversight. Does not administer or
-  grade the Exam.
-- **Examiner** (Экзаменатор) — An AI agent that proctors the Exam session
-  and adjudicates Student answers against the Professor's rubric through a
-  bounded assessment step; it does not teach and shares no state with the
-  teaching Docent. See: `project-concept` §3, `exam-mode` §3–§6.
+  the program under the Professor's oversight.
 - **Assistant** (Ассистент) — An AI agent that helps the Professor prepare
   materials: drafts of definitions, examples and assignments, an
   approximate study order.
