@@ -77,6 +77,14 @@
    algorithm and pre-exam announcement wording (carried from sess-exam-spec
    item 5)
 
+## Terminology: assessor → оценщик (follow-up to guide session, 2026-12-01)
+
+1. [x] Operator chose RU term «оценщик» over «ассессор» (false-friend risk)
+2. [x] Glossary 0.9.0: new term assessor (оценщик) added (§4, after
+   criterion verdict record); guides principles 0.5.1, guide-exam-mode
+   0.1.1, guide-material-format 0.2.5 synced (assessor → оценщик,
+   glossary pin 0.9.0) — operator-approved Card C
+
 ## Archived
 
 - 2026-11-30: Split project-concept (line-count §7.3) — knowledge-model + learning-process

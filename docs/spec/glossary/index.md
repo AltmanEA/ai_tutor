@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.8.0
+Version: 0.9.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -107,6 +107,11 @@ Material hierarchy: lecture → topic → segment → atom.
   item: `{criteria_id, verdict ∈ {pass, partial, fail}, reference}`, the
   reference being a verbatim excerpt of the Student's answer; the rubric
   engine aggregates verdicts mechanically. See: `exam-mode` §3.
+- **assessor** (оценщик) — The bounded AI component run by the Examiner
+  during assignment-type grading: it receives only the verbatim record
+  and the rubric engine's criterion-coverage report and emits criterion
+  verdict records plus a bounded summary; it does not compute the grade,
+  which the rubric engine aggregates mechanically. See: `exam-mode` §3.
 - **auditable reproducibility chain** (цепочка аудируемой
   воспроизводимости) — The five-element hash-bound evidence unit for an
   AI-assessed grade: frozen rubric version, locked assessor configuration,
