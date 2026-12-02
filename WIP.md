@@ -51,9 +51,23 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      0.16.1 (OQ-10 closed), exam 0.2.1 (pointer); guide pins synced.
      Carries: correction-auth gap → S0/S3 (B5); fairness limitation + SQ4
      → S5 brief (B4); S3 consumes grading-model §9 interface contract
-6. [ ] S2 Council: Item Bank Scope & Selection Algorithm (SUBJ-02+04; OQ-12
+6. [x] S2 Council: Item Bank Scope & Selection Algorithm (SUBJ-02+04; OQ-12
      decided here; knowledge-model coverage matrix as binding requirement;
-     content-alignment deliverable)
+     content-alignment deliverable) — consensus `sess-s2-item-bank` (5 roles;
+     5/5 support/concerns; operator adjudicated SQ1=b SQ2=a SQ3=b SQ4=a),
+     operator approve 2026-12-02: bank = ticket set over covered course
+     material, OQ-12 answer "supplements" (formative checks stay Docent's);
+     admission = structural filter (Professor-annotated only in announced
+     set) + deterministic scope-check + Examiner-ingestion sanitization gate;
+     SQ1=b uniform seeded draw + presentation-layer permutation;
+     `selection_record` audit reconstructibility; bank-version anchor +
+     immutable item versions, grandfathering; three-tier binding coverage
+     matrix, numerics `{value: null, required_before_pilot: true}` (S1 §8
+     precedent). Carries: C1–C3 spec changes pending Documentation Worker
+     (item-bank spec, OQ-12 closure, exam/grading-model pointers); S3 brief
+     inputs (stability predicate, bank anchor); S4 brief inputs (SQ3=b
+     difficulty taxonomy deferred, anti-rehearsal probing); S5 notice lines;
+     S0 seed retention + sanitization classes
 7. [ ] S3 Council: Attempt Policy (SUBJ-03; needs S2 item-set stability;
      operative-grade rule; ceiling-effect check; numerics need X1)
 8. [ ] S4 Council: Dialogue Bounds & Examiner Contract (SUBJ-05+06; pacing
