@@ -1,6 +1,6 @@
 # Evidence Record
 id: evidence-record
-Version: 0.2.0
+Version: 0.3.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/evidence-record.changes.md
@@ -18,9 +18,12 @@ concurrent-write semantics. Domain terms are defined in the glossary and in
 ## 1. Scope
 
 - The container preserves, per attempt (completed or interrupted), the
-  **evidence bundle** of `exam` §5: item versions, the notice governing the
-  attempt, verbatim response records **including the clarifying dialogue**,
-  closure records, and the criteria and grade records pinned at the attempt.
+  **evidence bundle** of `exam` §5: item versions, verbatim response
+  records **including the clarifying dialogue**, closure records, and the
+  criteria and grade records pinned at the attempt. The prior-announcement
+  notice is externally generated (`exam` §3): the chain records no notice
+  artifact, and post-hoc reviewers obtain it from the external informing
+  process (consensus `sess-s5-admin-notification`).
 - In scope: record structure, immutability, correction, concurrent writes,
   sanitization, retention, and the audit channel.
 - Out of scope: grading derivation (OQ-10), item selection, and the external
@@ -32,7 +35,11 @@ concurrent-write semantics. Domain terms are defined in the glossary and in
 - The store is a per-attempt ordered log; each record carries: `seq`
   (monotonic, allocated by the store), `attempt_id`, `record_class`,
   `item_id` (empty for attempt-level records), UTC `timestamp`, `payload`,
-  `prev_hash`, and `record_hash`.
+  `prev_hash`, and `record_hash`. The genesis record carries a text-only
+  **admission provenance annotation** `{admission_source, source_actor_ref,
+  timestamp}` naming the external admission act and who opened the chain
+  (consensus `sess-s5-admin-notification`; no hashes of external notice or
+  checklist content — operator ruling SQ1=b).
 - `record_hash = H(prev_hash || canonical(payload))` over one canonical
   serialization (UTF-8, fixed field order). The first record of an attempt
   is the **genesis record** (attempt opened); its `prev_hash` is the attempt

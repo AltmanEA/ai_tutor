@@ -1,3 +1,4 @@
+<!-- CHANGES v0.3.0: S5 boundary re-expression: notice and enrollment externalized (consensus sess-s5-admin-notification, operator approve 2026-12-02) -->
 <!-- CHANGES v0.2.4: S4 handoff: exam 6 pointer to examiner-contract (depth bound, post-pause protocol, closure record) (consensus sess-s4-dialogue-bounds, operator approve 2026-12-02) -->
 <!-- CHANGES v0.2.3: Attempt-policy pointer: 7 replacement prose (cap external, A4 closure, consensus sess-s3-attempt-policy), 3 attempt-policy fields pointer (operator approve 2026-12-02) -->
 <!-- CHANGES v0.2.2: Pointer to item-bank in 3/4: question list, bank_version_ref, seed-hash notice fields, OQ-12 closed (consensus sess-s2-item-bank, operator approve 2026-12-02) -->

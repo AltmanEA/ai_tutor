@@ -110,8 +110,23 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      (sanitization over-stripping, audit false-negative sign-off,
      idle-vs-expiry, audit-tool ownership); E3 pre-pilot checklist incl. S1
      calibration-statistic flag; E6 boundary note for A4 re-audit
-9. [ ] S5 Council: Administration & Notification (SUBJ-10+08; sole §3 notice
-     drafting point — blocked until S1/S3/S4 land). Notice scope excludes external-process filing instructions (sess-system-boundaries D3): the notice states only the existence of an external dispute path.
+9. [x] S5 Council: Administration & Notification (SUBJ-10+08) — consensus
+     `sess-s5-admin-notification` (4 base roles; 3 agree/1 concerns, no
+     blocks; operator adjudicated CA-3 notice+enrollment EXTERNALIZED,
+     SQ1=b SQ2=a SQ3=a SQ4 dismissed), operator approve 2026-12-02
+     «правки спецификаций S5»: notice & enrollment wholly externalized
+     (informing is not a system task — no system notice/enrollment
+     artifact, carrier, timing, integrity; `exam` §3 → external-informing
+     required-disclosure checklist; evidence bundle drops notice referent
+     w/ explicit externality statement; genesis carries text-only admission
+     provenance annotation {admission_source, source_actor_ref, timestamp},
+     no hashes SQ1=b; `exam` §2 admin-metadata enumeration → general
+     provenance formula SQ2=a; examiner pre-session reminder line;
+     pointer-consistency check binding pre-pilot SQ3=a). Landed 2026-12-02:
+     exam 0.3.0, evidence-record 0.3.0, item-bank 0.1.3, attempt-policy
+     0.1.2, examiner-contract 0.2.0, guide-exam 0.3.0 (pins synced).
+     Carries: F4 chain-open manual SOP (WIP/operational, not spec); F6 A4
+     re-audit input (no residual system notice/enrollment refs).
 10. [~] S6 Council: Appeals Mechanics standalone — **WITHDRAWN** (sess-system-boundaries 2026-12-02): appeals are outside the system boundary (`project-concept` §7), not modeled; replaced by A4 traceability audit over internal evidence guarantees (needs S0, S1, S2, S3).
 11. [ ] A3 Add `visible_to_student:` annotation field to task-brief template
      for S1–S6 sessions

@@ -1,6 +1,6 @@
 # Item Bank
 id: item-bank
-Version: 0.1.2
+Version: 0.1.3
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/item-bank.changes.md
@@ -61,9 +61,9 @@ pattern).
   integrity.
 - Every item version creation/revision emits a `bank_update_record` on the
   evidence chain (parallel to criteria pins, `grading-model` §5); the
-  attempt's §3 notice carries a `bank_version_ref` to the latest such record
-  at attempt open. Downstream sessions MUST NOT assume a static bank across
-  attempts.
+  external informing process references (`bank_version_ref`) the latest
+  such record at attempt open (`exam` §3 checklist). Downstream sessions
+  MUST NOT assume a static bank across attempts.
 - **Retirement** marks an `item_version` retired via a new chain record; a
   retired version can never enter a new announced set.
 - **Grandfathering.** An active attempt keeps its announced set and pinned
@@ -90,8 +90,9 @@ pattern).
   {seed, announced set, algorithm parameters}; an auditor can verify that
   the presented set matches the recorded draw.
 - **Announced set vs drawn subset** are distinct: the announced set is the
-  full bank question list published in the §3 notice; the drawn subset is
-  what the attempt covers.
+  full bank question list published to the Student via the external
+  informing process (`exam` §3); the drawn subset is what the attempt
+  covers.
 
 ## 5. Coverage matrix (binding requirement)
 
@@ -126,11 +127,13 @@ pattern).
 
 ## 7. Student-visible outputs
 
-- `visible_to_student: true`: the full question list of the announced set
-  in the §3 notice (operator ruling); the `seed_hash` line shown at
-  selection time alongside the ticket identity (operator SQ2=a, a trust
-  signal proving the draw was committed before the pick); the date-stamped
-  coverage-confirmed statement in the §3 notice.
+- `visible_to_student: true` (delivered through the external informing
+  process per `exam` §3 — required-disclosure checklist entries, not
+  system-rendered content, consensus `sess-s5-admin-notification`): the
+  full question list of the announced set (operator ruling); the
+  `seed_hash` line shown at selection time alongside the ticket identity
+  (operator SQ2=a, a trust signal proving the draw was committed before
+  the pick); the date-stamped coverage-confirmed statement.
 - `visible_to_student: false`: the raw seed (audit read only post-attempt),
   the coverage matrix itself, the content-alignment study, presentation
   internals.
@@ -146,7 +149,9 @@ Binding outputs consumed without redefinition: S3 — `bank_version_ref`,
 stability predicate, `selection_record` semantics, announced-vs-drawn
 fields, `item_version` pins; S4 — anti-rehearsal inputs, deferred
 difficulty-tier field (operator SQ3=b), presentation-layer arrangement
-safety surface; S5 — §3 notice fields from §7; engineering (S0 layer) —
+safety surface; S5 — §7 disclosure entries, consumed as required-disclosure
+checklist items for the external informing process (`exam` §3, consensus
+`sess-s5-admin-notification`); engineering (S0 layer) —
 seed retention period, Examiner-ingestion sanitization classes.
 - S4 handoffs consumed (consensus `sess-s4-dialogue-bounds`, 2026-12-02):
   anti-rehearsal carried by the depth bound of `examiner-contract` (its

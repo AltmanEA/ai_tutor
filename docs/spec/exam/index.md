@@ -1,6 +1,6 @@
 # Exam
 id: exam
-Version: 0.2.4
+Version: 0.3.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/exam.changes.md
@@ -27,31 +27,45 @@ defined by `grading-model` (OQ-10 closed 2026-12-02, consensus
   performs no writes to the progression record and does not read the
   Docent's working data; where session-relevant records are needed,
   access is student-scoped and Technician-mediated
-  (`project-concept` §3); administrative metadata for exam
-  administration (attempt count, enrollment) is permitted through the
-  same path.
+  (`project-concept` §3). Administrative data of external exam
+  processes (admission, attempt-count governance) enters only as
+  **provenance annotations** of external acts
+  (`project-concept` §7; consensus `sess-s5-admin-notification`) —
+  the system models no enrollment or counter object.
 - The **Professor** (external to the system, `project-concept` §7) sets
   the teaching concept, approves exam materials, and owns the grading
   criteria: the Professor enters the system only as the source of approved
   inputs. The Professor's grade approval and dispute adjudication are
   external acts (`project-concept` §7), not modeled here.
 
-## 3. Prior announcement
+## 3. Prior announcement (external informing process)
 
-- Before the session starts, the Student receives a **persistent written
-  notice** that remains available during the session, covering: the
-  material covered; the item source and approximate size; the
-  approximate session length; dialog allowances and their bounds; the
-  attempt policy including what makes an attempt completed (§7); the
-  evaluation approach (the grade is a criteria-based semantic judgment
-  rendered by the Examiner under Professor-approved criteria — the
-  approach is announced, per-item criteria are not published during the
-  session, §4); and the existence of an external path to dispute a
-  grade (`project-concept` §7). The item-source and size fields read
-  against the bank contract (`item-bank` §7: published question list,
-  `bank_version_ref`, seed-hash trust line); the attempt-policy fields
-  (completion signal in operational terms) are defined by the
-  interface section of `attempt-policy` (wording owned by S5).
+- Informing the Student is **not a system task** (consensus
+  `sess-s5-admin-notification`): the system does not generate, store, or
+  deliver an announcement artifact. An **external process** informs the
+  Student before the attempt starts; this section states the
+  **required-disclosure checklist** binding on that process — a
+  provenance annotation of external workflow (`project-concept` §7),
+  not a modeled workflow. The Examiner's pre-session dialogue block
+  carries one student-visible reminder that the notice was delivered
+  separately and should be kept available (`examiner-contract` §6;
+  point, do not repeat content).
+- The external informing MUST cover: the material covered; the item
+  source and the published question list with `bank_version_ref`
+  (`item-bank` §7); the approximate session length
+  (`{value: null, required_before_pilot: true}`); dialog allowances
+  and their bounds (`examiner-contract`); the attempt policy including
+  what makes an attempt completed (§7; `attempt-policy` §2); the
+  evaluation approach — the grade is a criteria-based semantic
+  judgment rendered by the Examiner under Professor-approved criteria,
+  per-item criteria not published during the session (§4) — tagged
+  **mandatory-disclosure**: omission renders the external informing
+  incomplete (no system enforcement layer); the best-of-N rule in
+  functional terms ("retake allowed; the highest completed attempt
+  counts", `attempt-policy` §4); the anti-rehearsal limitation
+  (`examiner-contract`); and the existence of an external path to
+  dispute a grade (`project-concept` §7; stating existence only — no
+  filing instructions, sess-system-boundaries D3).
 
 ## 4. Items
 
@@ -95,11 +109,14 @@ defined by `grading-model` (OQ-10 closed 2026-12-02, consensus
   the rest is deferred to operational design.
 - The evidence bundle preserved for each completed attempt is the
   **internal** guarantee that makes any external post-hoc review
-  (`project-concept` §7) possible: the item versions, the notice (§3)
-  governing the attempt, the verbatim response records **including the
-  clarifying dialogue**, the closure records (§6), and the criteria and
-  grade records pinned at the attempt. It is justified by auditability
-  and reproducibility, not by any dispute process.
+  (`project-concept` §7) possible: the item versions, the verbatim
+  response records **including the clarifying dialogue**, the closure
+  records (§6), and the criteria and grade records pinned at the
+  attempt. It is justified by auditability and reproducibility, not by
+  any dispute process. The prior-announcement notice is externally
+  generated (§3): the evidence chain records **no notice artifact**;
+  post-hoc reviewers obtain it from the external informing process
+  (consensus `sess-s5-admin-notification`).
 
 ## 6. Clarifying dialogue *(restored principle 2)*
 

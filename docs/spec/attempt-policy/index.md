@@ -1,6 +1,6 @@
 # Attempt Policy
 id: attempt-policy
-Version: 0.1.1
+Version: 0.1.2
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/attempt-policy.changes.md
@@ -135,9 +135,14 @@ values are deferred (`{value: null, required_before_pilot: true}`, the
   `sess-s4-dialogue-bounds` — the Examiner signals, the store writes, and
   the store-side closure-coverage invariant extends §3's consistency
   checks) and S5 (notice fields: attempt-policy description,
-  including what makes an attempt completed — per `exam` §3; HCD framing
-  inputs are advisory for S5): `termination_record` schema, eligibility
+  including what makes an attempt completed — consumed as
+  required-disclosure checklist entries for the external informing
+  process, `exam` §3; HCD framing inputs advisory — consensus
+  `sess-s5-admin-notification`): `termination_record` schema, eligibility
   predicate, anchor record, export schema, deferred parameter names.
+  The genesis record's text-only admission provenance annotation
+  (`evidence-record` §2) is the sole in-system trace of the external
+  admission act.
 - Engineering (S0 layer) inherits: expiry SOP, seed-cryptographic
   parameters (`item-bank` §4 risk note), export format ownership.
 

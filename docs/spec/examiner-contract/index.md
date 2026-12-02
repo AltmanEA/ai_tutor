@@ -1,6 +1,6 @@
 # Examiner Contract
 id: examiner-contract
-Version: 0.1.0
+Version: 0.2.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/examiner-contract.changes.md
@@ -108,6 +108,13 @@ deferred (`{value: null, required_before_pilot: true}`, the X1 family).
   neutral item-complete/next-item marker (`visible_to_student: true`;
   Examiner-channel dialogue, not a third-party widget — consistent with the
   operator ruling that the exam room contains only Student and Examiner).
+- **Pre-session notice reminder** (consensus `sess-s5-admin-notification`):
+  the Examiner's pre-session dialogue block carries one student-visible
+  line stating that the pre-session notice was delivered separately before
+  the exam began and should be kept available during the session
+  (`visible_to_student: true`). It **points, does not repeat**: no notice
+  content is restated, no system notice artifact is implied (informing is
+  an external process, `exam` §3).
 - Restatement-budget counters stay `visible_to_student: false` (visibility
   minimalism precedent, `attempt-policy` §2 / S3 SQ2=a).
 
@@ -145,6 +152,12 @@ deferred (`{value: null, required_before_pilot: true}`, the X1 family).
      spec governance — the spec value stays
      `{value: null, required_before_pilot: true}`, `attempt-policy` §2);
      X1 numerics handled; manual SOP execution logging in force.
+  5. **Pointer-consistency check** (consensus `sess-s5-admin-notification`,
+     operator ruling SQ3=a, binding pre-pilot): the consolidated
+     pointer-amendment changeset has landed — no spec in the tree still
+     references a system-owned notice artifact or enrollment object
+     (`exam` §2/§3/§5, `evidence-record` §1/§2, `item-bank` §3/§7/§8,
+     `attempt-policy` §8).
 - The `grading-model` §8 agreement-statistic commitment is an S1
   deliverable; this contract carries it as a readiness flag only.
 
@@ -159,9 +172,12 @@ deferred (`{value: null, required_before_pilot: true}`, the X1 family).
 ## 10. Interface to downstream sessions
 
 - Consumed without redefinition by S5 (notice: dialogue allowances per
-  `exam` §3, `status_label` wording incl. distinct phrasing for the two
-  negative closure states — binding input — anti-rehearsal limitation
-  paragraph, neutral-check-in framing) and by S0/engineering (sanitization
+  `exam` §3 external-informing checklist, `status_label` wording incl.
+  distinct phrasing for the two negative closure states — binding input —
+  anti-rehearsal limitation paragraph, neutral-check-in framing; consumed
+  by consensus `sess-s5-admin-notification` as required-disclosure
+  checklist entries — informing itself is an external process, `exam` §3)
+  and by S0/engineering (sanitization
   over-stripping classes, audit false-negative/human-sign-off design,
   idle-vs-expiry interaction, audit-tool ownership, SOP logging).
 - Consumed here without redefinition: `exam` §6 (closure taxonomy),
