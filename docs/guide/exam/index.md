@@ -1,13 +1,13 @@
 # Как устроен экзамен
 id: guide-exam
-Version: 0.2.0
+Version: 0.2.1
 Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/guide-exam.changes.md
 spec_refs:
-  - {id: exam, version: 0.2.0}
+  - {id: exam, version: 0.2.1}
   - {id: glossary, version: 0.12.0}
-  - {id: project-concept, version: 0.16.0}
+  - {id: project-concept, version: 0.16.1}
   - {id: learning-process, version: 0.6.0}
 
 Человеческое описание экзамена в ai_tutor: зачем он нужен, кто его

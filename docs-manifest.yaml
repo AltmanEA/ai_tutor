@@ -26,7 +26,7 @@ documents:
   - id: exam
     path: docs/spec/exam/index.md
     title: Exam
-    version: 0.2.0
+    version: 0.2.1
     status: draft
     abstraction: conceptual
     type: spec
@@ -41,20 +41,29 @@ documents:
     type: spec
     changelog-path: CHANGELOGS/glossary.changes.md
 
+  - id: grading-model
+    path: docs/spec/grading-model/index.md
+    title: Grading Model
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/grading-model.changes.md
+
   - id: guide-exam
     path: docs/guide/exam/index.md
     title: Как устроен экзамен
-    version: 0.2.0
+    version: 0.2.1
     status: draft
     abstraction: reference
     type: guide
     spec_refs:
       - id: exam
-        version: 0.2.0
+        version: 0.2.1
       - id: glossary
         version: 0.12.0
       - id: project-concept
-        version: 0.16.0
+        version: 0.16.1
       - id: learning-process
         version: 0.6.0
     changelog-path: CHANGELOGS/guide-exam.changes.md
@@ -62,7 +71,7 @@ documents:
   - id: guide-material-format
     path: docs/guide/material-format/index.md
     title: Формат учебных материалов
-    version: 0.2.8
+    version: 0.2.9
     status: draft
     abstraction: reference
     type: guide
@@ -70,7 +79,7 @@ documents:
       - id: material-format
         version: 0.2.1
       - id: project-concept
-        version: 0.16.0
+        version: 0.16.1
       - id: glossary
         version: 0.12.0
     changelog-path: CHANGELOGS/guide-material-format.changes.md
@@ -105,13 +114,13 @@ documents:
   - id: principles
     path: docs/guide/principles/index.md
     title: 'Как устроен ai_tutor: принципы'
-    version: 0.7.1
+    version: 0.7.2
     status: draft
     abstraction: reference
     type: guide
     spec_refs:
       - id: project-concept
-        version: 0.16.0
+        version: 0.16.1
       - id: glossary
         version: 0.12.0
       - id: learning-process
@@ -121,7 +130,7 @@ documents:
   - id: project-concept
     path: docs/spec/project-concept/index.md
     title: ai_tutor Project Concept
-    version: 0.16.0
+    version: 0.16.1
     status: draft
     abstraction: conceptual
     type: spec

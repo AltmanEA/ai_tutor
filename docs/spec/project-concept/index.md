@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.16.0
+Version: 0.16.1
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -129,9 +129,11 @@ expected to work with validation-feedback tooling (deferred, §5).
   pre-existing material, no new item text authored during the session
   (`exam` §2, §4). Formative checks inside Study and Repetition stay
   with the Docent under deterministic verification (`learning-process` §3).
-  **Open remainder:** how the grade is derived from the Examiner's
-  semantic judgment — deferred to S1 (Grading Model & Criteria
-  Versioning); `exam` §5 keeps it open.
+  **Remainder closed 2026-12-02 (consensus `sess-s1-grading-model`):**
+  how the grade is derived from the Examiner's semantic judgment is
+  defined by the grading model (`grading-model` §2–§4) — rubric arithmetic
+  over Examiner-formulated per-criterion judgments, grade record pinned in
+  the evidence chain.
 - OQ-11 Threshold of familiarity: how many confirmed applications and
   what time windows make a sense familiar for use in explanations, given
   the memory-dynamics model of OQ-6? (Scope fixed by sess-retention-level

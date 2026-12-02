@@ -43,8 +43,14 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      Docent separation fixed by exam §2/§4 at 0.2.0; grade-derivation
      remainder → S1) — closed via Documentation Worker, operator approve
      2026-12-02, project-concept 0.15.0 → 0.16.0
-5. [ ] S1 Council: Grading Model & Criteria Versioning (SUBJ-01+09;
-     proficiency→grade mapping; inter-rater calibration deliverable)
+5. [x] S1 Council: Grading Model & Criteria Versioning (SUBJ-01+09;
+     proficiency→grade mapping; inter-rater calibration deliverable) —
+     consensus `sess-s1-grading-model` (5 roles; conditionally-resolved →
+     operator adjudicated SQ1=b SQ2=b SQ3=c SQ4=b; CA-3 Q1–Q5), operator
+     approve 2026-12-02: `grading-model` 0.1.0 landed; project-concept
+     0.16.1 (OQ-10 closed), exam 0.2.1 (pointer); guide pins synced.
+     Carries: correction-auth gap → S0/S3 (B5); fairness limitation + SQ4
+     → S5 brief (B4); S3 consumes grading-model §9 interface contract
 6. [ ] S2 Council: Item Bank Scope & Selection Algorithm (SUBJ-02+04; OQ-12
      decided here; knowledge-model coverage matrix as binding requirement;
      content-alignment deliverable)

@@ -1,6 +1,6 @@
 # Exam
 id: exam
-Version: 0.2.0
+Version: 0.2.1
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/exam.changes.md
@@ -10,8 +10,9 @@ exam block (operator decision 2026-12-01). The withdrawn block is
 history, not authority. The two principles marked *(restored)* carry the
 operator's 2026-12-01 directive and survive any redesign of the
 mechanism. Numeric parameters are deferred (`project-concept` OQ-6,
-OQ-11); the grading derivation and the item source remain open (OQ-10,
-OQ-12). Consensus `sess-exam-principles` (2026-12-01).
+OQ-11); the item source remains open (OQ-12); the grading derivation is
+defined by `grading-model` (OQ-10 closed 2026-12-02, consensus
+`sess-s1-grading-model`). Consensus `sess-exam-principles` (2026-12-01).
 
 ## 1. Scope
 
@@ -67,7 +68,9 @@ OQ-12). Consensus `sess-exam-principles` (2026-12-01).
 - Per the operator's 2026-12-01 directive: correctness of a free-form
   answer **requires semantic judgment**; no deterministic mapping from
   free text to a score is presumed to preserve content validity. How
-  the grade is derived from that judgment is open (OQ-10).
+  the grade is derived from that judgment is defined by the grading model
+  (`grading-model` §2–§4; OQ-10 remainder closed 2026-12-02, consensus
+  `sess-s1-grading-model`).
 - **Accountability:** every grade record names the criteria it relies on
   and carries a rationale referencing the evidence record (a coherent
   judgment statement, not a structured passage-level trace), so that an

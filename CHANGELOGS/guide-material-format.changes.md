@@ -1,3 +1,4 @@
+<!-- CHANGES v0.2.9: spec_refs re-pinned to project-concept 0.16.1 (grading-model landing, consensus sess-s1-grading-model) -->
 <!-- CHANGES v0.2.8: Re-pin spec_refs after glossary 0.12.0 (Examiner term re-added) -->
 <!-- CHANGES v0.2.7: Re-pin spec_refs after exam block withdrawal (project-concept 0.14.0, glossary 0.11.0) -->
 <!-- CHANGES v0.2.6: Re-pin glossary spec_ref to 0.10.0 (exam spec sync session, operator-approved) -->
