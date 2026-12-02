@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.15.0
+Version: 0.16.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -122,12 +122,16 @@ expected to work with validation-feedback tooling (deferred, §5).
 - OQ-9 Version compatibility of installed artifacts; rule precedence
   when the two projects' rules conflict.
 - OQ-10 Should test authoring be separated from grading (the current
-  model gives both to the Docent)? **Reopened by operator 2026-12-01:**
-  the exam decisions of sess-exam-spec and sess-examiner-role (Professor-
-  approved item bank, Examiner role, rubric-graded assessment) were
-  withdrawn with the exam block; summative grading is to be re-specified
-  by future Council sessions. Formative checks inside Study and Repetition
-  stay with the Docent under deterministic verification.
+  model gives both to the Docent)? **Closed at principle level by
+  operator decision 2026-12-02:** the separation is fixed — the Exam is
+  administered by the Examiner, an agent distinct from the Docent (the
+  one who teaches does not grade), and exam items are Professor-approved
+  pre-existing material, no new item text authored during the session
+  (`exam` §2, §4). Formative checks inside Study and Repetition stay
+  with the Docent under deterministic verification (`learning-process` §3).
+  **Open remainder:** how the grade is derived from the Examiner's
+  semantic judgment — deferred to S1 (Grading Model & Criteria
+  Versioning); `exam` §5 keeps it open.
 - OQ-11 Threshold of familiarity: how many confirmed applications and
   what time windows make a sense familiar for use in explanations, given
   the memory-dynamics model of OQ-6? (Scope fixed by sess-retention-level

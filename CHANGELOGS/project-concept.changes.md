@@ -1,3 +1,4 @@
+<!-- CHANGES v0.16.0: Close OQ-10 at principle level: Examiner/Docent separation fixed by exam section 2/4; grade-derivation remainder deferred to S1 -->
 <!-- CHANGES v0.15.0: Add System Boundary section (project-concept §7): positive scope + exclusion list + provenance-vs-workflow rule; external processes (grade approval, appeals, accountability) out of scope by definition (consensus sess-system-boundaries, operator-approved 2026-12-02) -->
 <!-- CHANGES v0.14.0: Remove Examiner role; reopen OQ-10/OQ-12 with exam block withdrawal (operator decision 2026-12-01) -->
 <!-- CHANGES v0.13.0: Examiner role added to role model; exam removed from Docent modes sentence; OQ-10 completion annotation (consensus sess-examiner-role, operator-approved) -->

@@ -7,7 +7,7 @@ changelog-path: CHANGELOGS/guide-exam.changes.md
 spec_refs:
   - {id: exam, version: 0.2.0}
   - {id: glossary, version: 0.12.0}
-  - {id: project-concept, version: 0.15.0}
+  - {id: project-concept, version: 0.16.0}
   - {id: learning-process, version: 0.6.0}
 
 Человеческое описание экзамена в ai_tutor: зачем он нужен, кто его

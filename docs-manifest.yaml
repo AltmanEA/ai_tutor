@@ -54,7 +54,7 @@ documents:
       - id: glossary
         version: 0.12.0
       - id: project-concept
-        version: 0.15.0
+        version: 0.16.0
       - id: learning-process
         version: 0.6.0
     changelog-path: CHANGELOGS/guide-exam.changes.md
@@ -121,7 +121,7 @@ documents:
   - id: project-concept
     path: docs/spec/project-concept/index.md
     title: ai_tutor Project Concept
-    version: 0.15.0
+    version: 0.16.0
     status: draft
     abstraction: conceptual
     type: spec

@@ -33,14 +33,16 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      parallel to learning-model work; coverage matrix embedded in S2; appeals
      standalone; lottery before attempt policy; ~8 sessions) — consensus-doc
      in sessions/sess-exam-detail-plan/
-3. [ ] S0 Evidence-record integrity engineering spec (no Council; append-only
+3. [x] S0 Evidence-record integrity engineering spec (no Council; append-only
      mechanics, retention, audit-channel scoping, sanitization gate,
      correction-vs-rewrite rule) — Re/S constraint sign-off required (R1)
-     — spec landed as `evidence-record` 0.1.0 (operator approve 2026-12-02);
-     awaiting named Re/S reviewer sign-off on R1 sections 3–5, 7
-4. [ ] A2 Close OQ-10 at principle level in `project-concept` §6 (Examiner/
-     Docent separation fixed by exam 0.1.0 §2/§4) — propose via Documentation
-     Worker after operator Approve
+     — `evidence-record` 0.2.0; R1 sign-off obtained (scoped Re/S review,
+     sessions/sess-s0-res-review/: v0.1.0 constraint-2 FAIL → revocation
+     guardrail (operator approve 2026-12-02) → v0.2.0 all four PASS)
+4. [x] A2 Close OQ-10 at principle level in `project-concept` §6 (Examiner/
+     Docent separation fixed by exam §2/§4 at 0.2.0; grade-derivation
+     remainder → S1) — closed via Documentation Worker, operator approve
+     2026-12-02, project-concept 0.15.0 → 0.16.0
 5. [ ] S1 Council: Grading Model & Criteria Versioning (SUBJ-01+09;
      proficiency→grade mapping; inter-rater calibration deliverable)
 6. [ ] S2 Council: Item Bank Scope & Selection Algorithm (SUBJ-02+04; OQ-12
