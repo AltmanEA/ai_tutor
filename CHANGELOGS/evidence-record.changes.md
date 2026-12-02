@@ -1,0 +1,1 @@
+<!-- CHANGES v0.1.0: Initial engineering spec (S0, Wave 0 of sess-exam-detail-plan, no Council per operator adjudication Q1): append-only/hash-linked evidence container, correction-vs-rewrite rule, concurrent closure-write semantics, sanitization gate, retention, audit channel; four R1 Re/S constraints as named sections; approved by operator 2026-12-02 -->

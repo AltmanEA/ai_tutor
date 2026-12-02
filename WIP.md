@@ -36,6 +36,8 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
 3. [ ] S0 Evidence-record integrity engineering spec (no Council; append-only
      mechanics, retention, audit-channel scoping, sanitization gate,
      correction-vs-rewrite rule) — Re/S constraint sign-off required (R1)
+     — spec landed as `evidence-record` 0.1.0 (operator approve 2026-12-02);
+     awaiting named Re/S reviewer sign-off on R1 sections 3–5, 7
 4. [ ] A2 Close OQ-10 at principle level in `project-concept` §6 (Examiner/
      Docent separation fixed by exam 0.1.0 §2/§4) — propose via Documentation
      Worker after operator Approve

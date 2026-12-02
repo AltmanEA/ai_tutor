@@ -14,6 +14,15 @@
 
 # GENERATED — DO NOT EDIT (sole writer: tools/gen_manifest.py; see documentation-rules §2.2)
 documents:
+  - id: evidence-record
+    path: docs/spec/evidence-record/index.md
+    title: Evidence Record
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/evidence-record.changes.md
+
   - id: exam
     path: docs/spec/exam/index.md
     title: Exam
