@@ -17,7 +17,7 @@ documents:
   - id: attempt-policy
     path: docs/spec/attempt-policy/index.md
     title: Attempt Policy
-    version: 0.1.0
+    version: 0.1.1
     status: draft
     abstraction: format
     type: spec
@@ -35,11 +35,20 @@ documents:
   - id: exam
     path: docs/spec/exam/index.md
     title: Exam
-    version: 0.2.3
+    version: 0.2.4
     status: draft
     abstraction: conceptual
     type: spec
     changelog-path: CHANGELOGS/exam.changes.md
+
+  - id: examiner-contract
+    path: docs/spec/examiner-contract/index.md
+    title: Examiner Contract
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/examiner-contract.changes.md
 
   - id: glossary
     path: docs/spec/glossary/index.md
@@ -68,7 +77,7 @@ documents:
     type: guide
     spec_refs:
       - id: exam
-        version: 0.2.3
+        version: 0.2.4
       - id: glossary
         version: 0.13.0
       - id: project-concept
@@ -78,7 +87,7 @@ documents:
       - id: grading-model
         version: 0.1.1
       - id: item-bank
-        version: 0.1.1
+        version: 0.1.2
     changelog-path: CHANGELOGS/guide-exam.changes.md
 
   - id: guide-material-format
@@ -100,7 +109,7 @@ documents:
   - id: item-bank
     path: docs/spec/item-bank/index.md
     title: Item Bank
-    version: 0.1.1
+    version: 0.1.2
     status: draft
     abstraction: format
     type: spec

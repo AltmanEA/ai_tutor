@@ -1,6 +1,6 @@
 # Attempt Policy
 id: attempt-policy
-Version: 0.1.0
+Version: 0.1.1
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/attempt-policy.changes.md
@@ -131,7 +131,10 @@ values are deferred (`{value: null, required_before_pilot: true}`, the
 ## 8. Interface to downstream sessions
 
 - Consumed without redefinition by S4 (Examiner contract: closure and
-  termination writes) and S5 (notice fields: attempt-policy description,
+  termination writes; landed as `examiner-contract` 0.1.0, consensus
+  `sess-s4-dialogue-bounds` — the Examiner signals, the store writes, and
+  the store-side closure-coverage invariant extends §3's consistency
+  checks) and S5 (notice fields: attempt-policy description,
   including what makes an attempt completed — per `exam` §3; HCD framing
   inputs are advisory for S5): `termination_record` schema, eligibility
   predicate, anchor record, export schema, deferred parameter names.

@@ -1,6 +1,6 @@
 # Exam
 id: exam
-Version: 0.2.3
+Version: 0.2.4
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/exam.changes.md
@@ -114,11 +114,14 @@ defined by `grading-model` (OQ-10 closed 2026-12-02, consensus
   expected content.
 - The full clarifying dialogue is recorded and preserved as part of the
   grade evidence (§5). Dialog bounds (question counts) are announced
-  (§3), their values deferred (OQ-6/OQ-11 family). The **closure
-  decision** for each item is recorded with its rationale (understanding
-  established / insufficient / not further verifiable within dialog
-  bounds). Closure is a procedural event, separable from grade
-  determination, and contestable in an external dispute
+  (§3), their values deferred (OQ-6/OQ-11 family); the dialogue-depth
+  bound (Examiner judgment, 1–3 follow-up levels), the post-pause
+  protocol, and the closure-record contract are defined by
+  `examiner-contract` (consensus `sess-s4-dialogue-bounds`, 2026-12-02).
+  The **closure decision** for each item is recorded with its rationale
+  (understanding established / insufficient / not further verifiable
+  within dialog bounds). Closure is a procedural event, separable from
+  grade determination, and contestable in an external dispute
   (`project-concept` §7).
 
 ## 7. Attempts

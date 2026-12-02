@@ -90,8 +90,26 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      closure; §3 fields), item-bank 0.1.1, guide-exam pins synced.
      Carries: D4–D6 S4/S5/S0 brief inputs + S1 calibration
      readiness flag (inter-rater variance before pilot)
-8. [ ] S4 Council: Dialogue Bounds & Examiner Contract (SUBJ-05+06; pacing
-     clause; side-channel inference checklist; numerics need X1)
+8. [x] S4 Council: Dialogue Bounds & Examiner Contract (SUBJ-05+06; pacing
+     clause; side-channel inference checklist; numerics need X1) —
+     consensus `sess-s4-dialogue-bounds` (6 roles; analyzer variant A;
+     4 agree / 2 concerns, no blocks; operator adjudicated SQ1=three-level
+     Examiner discretion SQ2=b SQ3=a SQ4=a), operator approve 2026-12-02:
+     `examiner-contract` 0.1.0 landed (prompt contract + depth bound 1-3
+     Examiner judgment, level-3 hard ceiling; post-pause check-in + verbatim
+     restatement full reset SQ3=a; closure_record 3 states + structured
+     rationale_type SQ2=b; single-writer Examiner-signals/store-writes +
+     store-side closure-coverage invariant; A5 checklist enumerated incl.
+     LLM-native vectors; pre-pilot audit package - hint-leak corpus,
+     sanitization red-team, depth-audit proportion, expiry config default
+     1h SQ4=a; difficulty-tier placeholder). Pointer amendments: exam 0.2.4
+     (6 pointer), item-bank 0.1.2 (8 S4-handoff closure), attempt-policy
+     0.1.1 (8 consumed-by); guide-exam pins synced. Carries: E4 S5 brief
+     inputs (status_label distinctness binding, anti-rehearsal limitation
+     paragraph, dialogue-allowance fields); E5 S0 brief inputs
+     (sanitization over-stripping, audit false-negative sign-off,
+     idle-vs-expiry, audit-tool ownership); E3 pre-pilot checklist incl. S1
+     calibration-statistic flag; E6 boundary note for A4 re-audit
 9. [ ] S5 Council: Administration & Notification (SUBJ-10+08; sole §3 notice
      drafting point — blocked until S1/S3/S4 land). Notice scope excludes external-process filing instructions (sess-system-boundaries D3): the notice states only the existence of an external dispute path.
 10. [~] S6 Council: Appeals Mechanics standalone — **WITHDRAWN** (sess-system-boundaries 2026-12-02): appeals are outside the system boundary (`project-concept` §7), not modeled; replaced by A4 traceability audit over internal evidence guarantees (needs S0, S1, S2, S3).

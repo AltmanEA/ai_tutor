@@ -5,12 +5,12 @@ Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/guide-exam.changes.md
 spec_refs:
-  - {id: exam, version: 0.2.3}
+  - {id: exam, version: 0.2.4}
   - {id: glossary, version: 0.13.0}
   - {id: project-concept, version: 0.16.2}
   - {id: learning-process, version: 0.6.0}
   - {id: grading-model, version: 0.1.1}
-  - {id: item-bank, version: 0.1.1}
+  - {id: item-bank, version: 0.1.2}
 
 Человеческое описание экзамена в ai_tutor: зачем он нужен, кто его
 проводит и какие правила держат его честным. Это guide — производный

@@ -1,6 +1,6 @@
 # Item Bank
 id: item-bank
-Version: 0.1.1
+Version: 0.1.2
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/item-bank.changes.md
@@ -148,6 +148,12 @@ fields, `item_version` pins; S4 — anti-rehearsal inputs, deferred
 difficulty-tier field (operator SQ3=b), presentation-layer arrangement
 safety surface; S5 — §3 notice fields from §7; engineering (S0 layer) —
 seed retention period, Examiner-ingestion sanitization classes.
+- S4 handoffs consumed (consensus `sess-s4-dialogue-bounds`, 2026-12-02):
+  anti-rehearsal carried by the depth bound of `examiner-contract` (its
+  "Dialogue depth bound"); difficulty-tier placeholder reserved
+  (`examiner-contract`, "Difficulty-tier placeholder");
+  presentation-arrangement safety bound within the Examiner-channel
+  surface (`examiner-contract`, "Examiner signals and in-session surface").
 
 ## Cross-References
 

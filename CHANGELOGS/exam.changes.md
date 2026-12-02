@@ -1,3 +1,4 @@
+<!-- CHANGES v0.2.4: S4 handoff: exam 6 pointer to examiner-contract (depth bound, post-pause protocol, closure record) (consensus sess-s4-dialogue-bounds, operator approve 2026-12-02) -->
 <!-- CHANGES v0.2.3: Attempt-policy pointer: 7 replacement prose (cap external, A4 closure, consensus sess-s3-attempt-policy), 3 attempt-policy fields pointer (operator approve 2026-12-02) -->
 <!-- CHANGES v0.2.2: Pointer to item-bank in 3/4: question list, bank_version_ref, seed-hash notice fields, OQ-12 closed (consensus sess-s2-item-bank, operator approve 2026-12-02) -->
 <!-- CHANGES v0.2.1: Pointer update: OQ-10 grading-derivation remainder closed by grading-model sections 2-4 (consensus sess-s1-grading-model, operator approve 2026-12-02) -->
