@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.14.0
+Version: 0.15.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -139,7 +139,33 @@ expected to work with validation-feedback tooling (deferred, §5).
   answer is withdrawn with the exam block and the item-bank question
   returns to open status pending the exam redesign.
 
-## 7. Glossary Note
+## 7. System Boundary
+
+The system automates the learning cycle — study, repetition, and
+examination — for a course; the human roles of §3 interact with it only
+through defined interfaces. Anything that is not an automated step the
+system performs is outside the system. In particular, the Professor's
+approval of a grade, the filing and adjudication of grade disputes
+(appeals), and accountability for the final grade are made outside the
+system: the system neither routes, tracks, nor resolves them.
+
+Excluded from the system by definition: grade approval, appeals
+workflows, dispute resolution, and any process not modeled as an
+automated step. This list is not exhaustive — the rule is the test, not
+the list.
+
+A specification MUST NOT model a process whose execution occurs outside
+this boundary. A **provenance annotation** about an external actor is
+permitted — a single clause naming what happens outside, e.g. "grade
+disputes are resolved by the Professor outside the system" or "criteria
+were approved by the Professor". A **workflow** of an external actor is
+not — e.g. "the Professor acknowledges receipt of an appeal and issues a
+reasoned decision" models an external process and is prohibited. The
+system's obligation toward an external dispute is limited to the
+internal guarantees that make post-hoc review possible: preserved,
+version-pinned evidence (the binding invariants of §5; `exam` §5).
+
+## 8. Glossary Note
 
 Domain terms used here are defined in the project glossary
 (`docs/spec/glossary/index.md`); the glossary is authoritative for term

@@ -6,7 +6,7 @@ Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/principles.changes.md
 spec_refs:
-  - {id: project-concept, version: 0.14.0}
+  - {id: project-concept, version: 0.15.0}
   - {id: glossary, version: 0.12.0}
   - {id: learning-process, version: 0.6.0}
 

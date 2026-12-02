@@ -7,7 +7,7 @@ Abstraction: reference
 changelog-path: CHANGELOGS/guide-material-format.changes.md
 spec_refs:
   - {id: material-format, version: 0.2.1}
-  - {id: project-concept, version: 0.14.0}
+  - {id: project-concept, version: 0.15.0}
   - {id: glossary, version: 0.12.0}
 
 Русское описание того, как записывать учебный материал так, чтобы его

@@ -49,11 +49,19 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
 8. [ ] S4 Council: Dialogue Bounds & Examiner Contract (SUBJ-05+06; pacing
      clause; side-channel inference checklist; numerics need X1)
 9. [ ] S5 Council: Administration & Notification (SUBJ-10+08; sole §3 notice
-     drafting point — blocked until S1/S3/S4 land)
-10. [ ] S6 Council: Appeals Mechanics standalone + final traceability audit
-     (evidence → grading → grade → appeals; needs S0, S1, S2, S3)
+     drafting point — blocked until S1/S3/S4 land). Notice scope excludes external-process filing instructions (sess-system-boundaries D3): the notice states only the existence of an external dispute path.
+10. [~] S6 Council: Appeals Mechanics standalone — **WITHDRAWN** (sess-system-boundaries 2026-12-02): appeals are outside the system boundary (`project-concept` §7), not modeled; replaced by A4 traceability audit over internal evidence guarantees (needs S0, S1, S2, S3).
 11. [ ] A3 Add `visible_to_student:` annotation field to task-brief template
      for S1–S6 sessions
+ 12. [ ] A4 Boundary conformance (sess-system-boundaries D5): re-audit existing
+     specs (learning-process notification wording; project-concept OQ-11
+     "Professor review" attempt cap) against the `project-concept` §7 boundary
+     clause and documentation-rules §8 Boundary rule. Final traceability audit:
+     evidence → grading → grade (no appeals node).
+ - Boundary litmus (every task brief, sess-system-boundaries D5): *does this
+   feature require a system component (state, UI, API, storage, alerting) to
+   function?* No → outside scope, do not model. Provenance annotations of
+   external actors are permitted; external workflows are not.
 - X1 (external, learning-process track): OQ-6 + OQ-11 resolution — blocks
   numeric values in S3/S4 only; see Retention-level task item 6
 

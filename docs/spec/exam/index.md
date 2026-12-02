@@ -1,6 +1,6 @@
 # Exam
 id: exam
-Version: 0.1.0
+Version: 0.2.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/exam.changes.md
@@ -29,9 +29,11 @@ OQ-12). Consensus `sess-exam-principles` (2026-12-01).
   (`project-concept` §3); administrative metadata for exam
   administration (attempt count, enrollment) is permitted through the
   same path.
-- The **Professor** sets the teaching concept, approves exam materials,
-  owns the grading criteria, and adjudicates grade disputes outside the
-  system.
+- The **Professor** (external to the system, `project-concept` §7) sets
+  the teaching concept, approves exam materials, and owns the grading
+  criteria: the Professor enters the system only as the source of approved
+  inputs. The Professor's grade approval and dispute adjudication are
+  external acts (`project-concept` §7), not modeled here.
 
 ## 3. Prior announcement
 
@@ -43,7 +45,8 @@ OQ-12). Consensus `sess-exam-principles` (2026-12-01).
   evaluation approach (the grade is a criteria-based semantic judgment
   rendered by the Examiner under Professor-approved criteria — the
   approach is announced, per-item criteria are not published during the
-  session, §4); and the appeal path including how to file.
+  session, §4); and the existence of an external path to dispute a
+  grade (`project-concept` §7).
 
 ## 4. Items
 
@@ -54,7 +57,8 @@ OQ-12). Consensus `sess-exam-principles` (2026-12-01).
 - Item text is visible to the Student during the session. Per-item
   grading criteria are **not published during the session**; they are
   versioned with the approved material (pinned at Professor approval)
-  and disclosed to the Student through the Professor in an appeal (§8).
+  and disclosed to the Student by the Professor in an external dispute
+  (`project-concept` §7).
 
 ## 5. Free-form responses *(restored principle 1)*
 
@@ -66,8 +70,9 @@ OQ-12). Consensus `sess-exam-principles` (2026-12-01).
   the grade is derived from that judgment is open (OQ-10).
 - **Accountability:** every grade record names the criteria it relies on
   and carries a rationale referencing the evidence record (a coherent
-  judgment statement, not a structured passage-level trace); ultimate
-  accountability for grading rests with the Professor.
+  judgment statement, not a structured passage-level trace), so that an
+  external review of the Examiner's judgment is possible
+  (`project-concept` §7).
 - The Student's response is captured **verbatim** before any
   interpretation and is immutable — the record class is
   append-only/hash-linked; integrity specifics are operational design.
@@ -76,8 +81,16 @@ OQ-12). Consensus `sess-exam-principles` (2026-12-01).
   records are the Student's personal data (`learning-process` §1
   regime), available to the Student, the Professor, and a named scoped
   read-only **audit** channel independent of student scope; retention
-  runs at least until the appeals window closes plus a defined period,
-  the rest deferred to operational design.
+  runs a fixed period after the attempt is completed (§7) — the period is
+  an operational parameter and does not depend on any external process;
+  the rest is deferred to operational design.
+- The evidence bundle preserved for each completed attempt is the
+  **internal** guarantee that makes any external post-hoc review
+  (`project-concept` §7) possible: the item versions, the notice (§3)
+  governing the attempt, the verbatim response records **including the
+  clarifying dialogue**, the closure records (§6), and the criteria and
+  grade records pinned at the attempt. It is justified by auditability
+  and reproducibility, not by any dispute process.
 
 ## 6. Clarifying dialogue *(restored principle 2)*
 
@@ -91,12 +104,13 @@ OQ-12). Consensus `sess-exam-principles` (2026-12-01).
   serves verification, not instruction — and questions MUST NOT reveal
   expected content.
 - The full clarifying dialogue is recorded and preserved as part of the
-  grade evidence (§8). Dialog bounds (question counts) are announced
+  grade evidence (§5). Dialog bounds (question counts) are announced
   (§3), their values deferred (OQ-6/OQ-11 family). The **closure
   decision** for each item is recorded with its rationale (understanding
   established / insufficient / not further verifiable within dialog
   bounds). Closure is a procedural event, separable from grade
-  determination, and contestable through §8.
+  determination, and contestable in an external dispute
+  (`project-concept` §7).
 
 ## 7. Attempts
 
@@ -110,13 +124,3 @@ OQ-12). Consensus `sess-exam-principles` (2026-12-01).
   cap mechanics, the abort-versus-fault distinction, and the rule for
   choosing the operative grade among completed attempts are attempt
   policy, deferred to the OQ-11 family.
-
-## 8. Appeals
-
-- A grade dispute is resolved by the Professor outside the system, on
-  preserved, version-pinned evidence: the item versions, the notice (§3)
-  governing the attempt, the verbatim response records **including the
-  clarifying dialogue**, the closure records, and the criteria and grade
-  records pinned at the attempt. The Professor acknowledges receipt of
-  an appeal and issues a reasoned decision; turnaround norms are
-  deferred to operational design.

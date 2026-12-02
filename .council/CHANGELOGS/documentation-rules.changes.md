@@ -1,3 +1,4 @@
+<!-- CHANGES v0.13.0: Add Boundary rule to §8 Compliance Verification: specs MUST NOT model out-of-boundary processes; provenance annotation permitted, external workflow prohibited; litmus test for sessions (consensus sess-system-boundaries, operator-approved 2026-12-02) -->
 <!-- CHANGES v0.12.0: S5.1 doctrine restatement reduced to canonical-name citation + pointer (consensus sess-fix-doctrine-duplication) -->
 <!-- CHANGES v0.11.0: Add §7.9 Engine Artifact Link Conventions (sibling form + repo-root-absolute spec refs, forbidden ../docs/ and draft/ forms, advisory engine-links coverage) per consensus sess-fix-engine-links -->
 <!-- CHANGES v0.10.1: sess-fix-silent-routing: §2.2 capability note — manifest-source-drift advisory verify-and-signal (BLG-sess-doc-6) -->

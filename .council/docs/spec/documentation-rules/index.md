@@ -1,6 +1,6 @@
 # Documentation Rules
 id: documentation-rules
-Version: 0.12.0
+Version: 0.13.0
 Status: active
 Abstraction: protocol
 changelog-path: CHANGELOGS/documentation-rules.changes.md
@@ -185,6 +185,8 @@ Each engine source file carries a one-line pointer to this section beneath its M
 ## 8. Compliance Verification
 
 At the end of any session that modifies documentation files, perform a final compliance check: manifest up-to-date, guide `spec_refs` freshness surfaced (advisory `guide-stale`), all terms exist in glossary, all cross-references resolve, changelog entries appended. The Documentation Worker skill runs these checks automatically per its compliance checklist (/.agents/skills/documentation/SKILL.md); the primary agent reviews the result before reporting completion. Run `tools/check_all.py` (deterministic rule suite) as part of the end-of-session compliance check. The audit rules "glossary terms" and "abstraction consistency" (documentation-rules §8 / Documentation Worker skill, AI-reserved rules 3 and 5) remain skill/AI-reserved; the tool MUST NOT claim to implement "audit rules 1–6".
+
+**Boundary rule.** A specification MUST NOT model a process whose execution occurs outside the project's stated system boundary; a provenance annotation about an external actor (a single clause naming what happens outside) is permitted, a step-wise workflow of an external actor is not. The project's system boundary is the anchor document's boundary section (for ai_tutor: `project-concept` §7). A session reviewing a spec checks every actor/flow against that boundary and against the litmus test: *does this require a system component (state, UI, API, storage, alerting) to function?* If no — it is outside scope and MUST NOT be modeled.
 
 ---
 

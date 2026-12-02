@@ -17,7 +17,7 @@ documents:
   - id: exam
     path: docs/spec/exam/index.md
     title: Exam
-    version: 0.1.0
+    version: 0.2.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -35,17 +35,17 @@ documents:
   - id: guide-exam
     path: docs/guide/exam/index.md
     title: Как устроен экзамен
-    version: 0.1.0
+    version: 0.2.0
     status: draft
     abstraction: reference
     type: guide
     spec_refs:
       - id: exam
-        version: 0.1.0
+        version: 0.2.0
       - id: glossary
         version: 0.12.0
       - id: project-concept
-        version: 0.14.0
+        version: 0.15.0
       - id: learning-process
         version: 0.6.0
     changelog-path: CHANGELOGS/guide-exam.changes.md
@@ -61,7 +61,7 @@ documents:
       - id: material-format
         version: 0.2.1
       - id: project-concept
-        version: 0.14.0
+        version: 0.15.0
       - id: glossary
         version: 0.12.0
     changelog-path: CHANGELOGS/guide-material-format.changes.md
@@ -102,7 +102,7 @@ documents:
     type: guide
     spec_refs:
       - id: project-concept
-        version: 0.14.0
+        version: 0.15.0
       - id: glossary
         version: 0.12.0
       - id: learning-process
@@ -112,7 +112,7 @@ documents:
   - id: project-concept
     path: docs/spec/project-concept/index.md
     title: ai_tutor Project Concept
-    version: 0.14.0
+    version: 0.15.0
     status: draft
     abstraction: conceptual
     type: spec
