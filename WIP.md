@@ -70,8 +70,24 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      (stability predicate, bank anchor, selection_record semantics); S4
      brief inputs (SQ3=b difficulty taxonomy deferred, anti-rehearsal
      probing); S5 notice lines; S0 seed retention + sanitization classes
-7. [ ] S3 Council: Attempt Policy (SUBJ-03; needs S2 item-set stability;
-     operative-grade rule; ceiling-effect check; numerics need X1)
+7. [x] S3 Council: Attempt Policy (SUBJ-03; needs S2 item-set stability;
+     operative-grade rule; ceiling-effect check; numerics need X1) —
+     consensus `sess-s3-attempt-policy` (5 roles; Ops agree, 4 support/
+     concerns; operator adjudicated SQ1=a SQ2=a SQ3=a), operator approve
+     2026-12-02: attempt counting/cap/reset EXTERNAL (exam §7 Professor-
+     review wording → provenance annotation, closes A4 flag);
+     `termination_record` event (completed/student_abort/technical_fault/
+     expiry + server-side corroboration, client telemetry rejected);
+     one-active-attempt enforced at store via genesis predicate; best-of-N
+     operative grade derived by chain scan (no status fields, S1 SQ1=b
+     kept) + anchor record (SQ3=a); cross-version comparison permitted,
+     drift log stays qualitative (SQ1=a); jaccard/overlap + ceiling
+     predicate bind item-bank §5 open slot (observational, X1 numerics);
+     audit-channel export for external cap process; retention/expiry
+     X1-deferred + manual SOP. Carries: D1–D3 spec changes pending
+     Documentation Worker (attempt-policy spec, exam §7 replacement prose,
+     item-bank pointer); D4–D6 S4/S5/S0 brief inputs + S1 calibration
+     readiness flag (inter-rater variance before pilot)
 8. [ ] S4 Council: Dialogue Bounds & Examiner Contract (SUBJ-05+06; pacing
      clause; side-channel inference checklist; numerics need X1)
 9. [ ] S5 Council: Administration & Notification (SUBJ-10+08; sole §3 notice
