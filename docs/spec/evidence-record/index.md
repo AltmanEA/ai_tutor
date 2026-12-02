@@ -1,6 +1,6 @@
 # Evidence Record
 id: evidence-record
-Version: 0.1.0
+Version: 0.2.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/evidence-record.changes.md
@@ -93,6 +93,10 @@ concurrent-write semantics. Domain terms are defined in the glossary and in
   student scope (`exam` §5), reaching the Student and the Professor.
 - Audit read keys are held by the operator and are separate from any writer
   or operational credential; a reader may neither append nor correct.
+- Audit read keys are individually named and revocable; the operator revokes
+  a key on any suspicion of compromise. A key whose validity is not confirmed
+  at read time MUST NOT be served (fail-closed), bounding the exposure of a
+  leaked key to the interval until revocation.
 - Every audit-channel read is logged (who, when, which attempt). The audit
   channel therefore cannot be the path through which the immutable record is
   subverted.

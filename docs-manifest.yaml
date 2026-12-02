@@ -17,7 +17,7 @@ documents:
   - id: evidence-record
     path: docs/spec/evidence-record/index.md
     title: Evidence Record
-    version: 0.1.0
+    version: 0.2.0
     status: draft
     abstraction: format
     type: spec
