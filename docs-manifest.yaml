@@ -14,6 +14,15 @@
 
 # GENERATED — DO NOT EDIT (sole writer: tools/gen_manifest.py; see documentation-rules §2.2)
 documents:
+  - id: attempt-policy
+    path: docs/spec/attempt-policy/index.md
+    title: Attempt Policy
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/attempt-policy.changes.md
+
   - id: evidence-record
     path: docs/spec/evidence-record/index.md
     title: Evidence Record
@@ -26,7 +35,7 @@ documents:
   - id: exam
     path: docs/spec/exam/index.md
     title: Exam
-    version: 0.2.2
+    version: 0.2.3
     status: draft
     abstraction: conceptual
     type: spec
@@ -53,13 +62,13 @@ documents:
   - id: guide-exam
     path: docs/guide/exam/index.md
     title: Как устроен экзамен
-    version: 0.2.2
+    version: 0.2.3
     status: draft
     abstraction: reference
     type: guide
     spec_refs:
       - id: exam
-        version: 0.2.2
+        version: 0.2.3
       - id: glossary
         version: 0.13.0
       - id: project-concept
@@ -69,7 +78,7 @@ documents:
       - id: grading-model
         version: 0.1.1
       - id: item-bank
-        version: 0.1.0
+        version: 0.1.1
     changelog-path: CHANGELOGS/guide-exam.changes.md
 
   - id: guide-material-format
@@ -91,7 +100,7 @@ documents:
   - id: item-bank
     path: docs/spec/item-bank/index.md
     title: Item Bank
-    version: 0.1.0
+    version: 0.1.1
     status: draft
     abstraction: format
     type: spec

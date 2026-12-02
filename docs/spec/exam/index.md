@@ -1,6 +1,6 @@
 # Exam
 id: exam
-Version: 0.2.2
+Version: 0.2.3
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/exam.changes.md
@@ -49,7 +49,9 @@ defined by `grading-model` (OQ-10 closed 2026-12-02, consensus
   session, §4); and the existence of an external path to dispute a
   grade (`project-concept` §7). The item-source and size fields read
   against the bank contract (`item-bank` §7: published question list,
-  `bank_version_ref`, seed-hash trust line; wording owned by S5).
+  `bank_version_ref`, seed-hash trust line); the attempt-policy fields
+  (completion signal in operational terms) are defined by the
+  interface section of `attempt-policy` (wording owned by S5).
 
 ## 4. Items
 
@@ -127,7 +129,11 @@ defined by `grading-model` (OQ-10 closed 2026-12-02, consensus
   attempts produce a grade. An interrupted attempt yields no
   credit-bearing evidence. Every attempt, completed or interrupted, is
   recorded in its entirety.
-- Attempts do not continue indefinitely without Professor review; the
-  cap mechanics, the abort-versus-fault distinction, and the rule for
-  choosing the operative grade among completed attempts are attempt
-  policy, deferred to the OQ-11 family.
+- Termination classes (completed / Student-abort / technical fault /
+  expiry) and the rule for choosing the operative grade among completed
+  attempts (best-of-N) are defined by `attempt-policy` (consensus
+  `sess-s3-attempt-policy`, 2026-12-02). Attempt-count governance —
+  counting attempts, any cap and its resets — occurs **outside the
+  system** (`project-concept` §7): the system records every attempt and
+  renders grades, and neither counts nor caps (provenance annotation,
+  not a modeled workflow; closes the A4 boundary flag).

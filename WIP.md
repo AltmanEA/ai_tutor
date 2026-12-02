@@ -84,9 +84,11 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      drift log stays qualitative (SQ1=a); jaccard/overlap + ceiling
      predicate bind item-bank §5 open slot (observational, X1 numerics);
      audit-channel export for external cap process; retention/expiry
-     X1-deferred + manual SOP. Carries: D1–D3 spec changes pending
-     Documentation Worker (attempt-policy spec, exam §7 replacement prose,
-     item-bank pointer); D4–D6 S4/S5/S0 brief inputs + S1 calibration
+     X1-deferred + manual SOP. D1–D3 landed 2026-12-02 (operator approve
+     «спецификация attempt-policy и правки exam/item-bank»):
+     `attempt-policy` 0.1.0, exam 0.2.3 (§7 cap-external prose, A4
+     closure; §3 fields), item-bank 0.1.1, guide-exam pins synced.
+     Carries: D4–D6 S4/S5/S0 brief inputs + S1 calibration
      readiness flag (inter-rater variance before pilot)
 8. [ ] S4 Council: Dialogue Bounds & Examiner Contract (SUBJ-05+06; pacing
      clause; side-channel inference checklist; numerics need X1)

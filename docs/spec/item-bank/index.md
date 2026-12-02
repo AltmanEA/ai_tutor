@@ -1,6 +1,6 @@
 # Item Bank
 id: item-bank
-Version: 0.1.0
+Version: 0.1.1
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/item-bank.changes.md
@@ -110,8 +110,10 @@ pattern).
   floor blocks readiness, not the chain append.
 - Item-set **stability predicate** (S3 input, operator SQ4=a): given bank
   version, size N and draw size K, at least two distinguishable draws are
-  possible for the re-attempt scenario. Comparison-formula fields stay open
-  in the S3 interface.
+  possible for the re-attempt scenario. Comparison-formula fields are
+  bound by `attempt-policy` §5 (`jaccard_similarity`,
+  `ticket_overlap_set`, ceiling predicate) — consumed, not redefined
+  here.
 
 ## 6. Content-alignment study
 
