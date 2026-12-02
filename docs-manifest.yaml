@@ -26,7 +26,7 @@ documents:
   - id: exam
     path: docs/spec/exam/index.md
     title: Exam
-    version: 0.2.1
+    version: 0.2.2
     status: draft
     abstraction: conceptual
     type: spec
@@ -35,7 +35,7 @@ documents:
   - id: glossary
     path: docs/spec/glossary/index.md
     title: Glossary
-    version: 0.12.0
+    version: 0.13.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -44,7 +44,7 @@ documents:
   - id: grading-model
     path: docs/spec/grading-model/index.md
     title: Grading Model
-    version: 0.1.0
+    version: 0.1.1
     status: draft
     abstraction: format
     type: spec
@@ -53,25 +53,29 @@ documents:
   - id: guide-exam
     path: docs/guide/exam/index.md
     title: Как устроен экзамен
-    version: 0.2.1
+    version: 0.2.2
     status: draft
     abstraction: reference
     type: guide
     spec_refs:
       - id: exam
-        version: 0.2.1
+        version: 0.2.2
       - id: glossary
-        version: 0.12.0
+        version: 0.13.0
       - id: project-concept
-        version: 0.16.1
+        version: 0.16.2
       - id: learning-process
         version: 0.6.0
+      - id: grading-model
+        version: 0.1.1
+      - id: item-bank
+        version: 0.1.0
     changelog-path: CHANGELOGS/guide-exam.changes.md
 
   - id: guide-material-format
     path: docs/guide/material-format/index.md
     title: Формат учебных материалов
-    version: 0.2.9
+    version: 0.2.10
     status: draft
     abstraction: reference
     type: guide
@@ -79,10 +83,19 @@ documents:
       - id: material-format
         version: 0.2.1
       - id: project-concept
-        version: 0.16.1
+        version: 0.16.2
       - id: glossary
-        version: 0.12.0
+        version: 0.13.0
     changelog-path: CHANGELOGS/guide-material-format.changes.md
+
+  - id: item-bank
+    path: docs/spec/item-bank/index.md
+    title: Item Bank
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/item-bank.changes.md
 
   - id: knowledge-model
     path: docs/spec/knowledge-model/index.md
@@ -114,15 +127,15 @@ documents:
   - id: principles
     path: docs/guide/principles/index.md
     title: 'Как устроен ai_tutor: принципы'
-    version: 0.7.2
+    version: 0.7.3
     status: draft
     abstraction: reference
     type: guide
     spec_refs:
       - id: project-concept
-        version: 0.16.1
+        version: 0.16.2
       - id: glossary
-        version: 0.12.0
+        version: 0.13.0
       - id: learning-process
         version: 0.6.0
     changelog-path: CHANGELOGS/principles.changes.md
@@ -130,7 +143,7 @@ documents:
   - id: project-concept
     path: docs/spec/project-concept/index.md
     title: ai_tutor Project Concept
-    version: 0.16.1
+    version: 0.16.2
     status: draft
     abstraction: conceptual
     type: spec

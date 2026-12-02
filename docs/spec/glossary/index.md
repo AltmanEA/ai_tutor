@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.12.0
+Version: 0.13.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -40,6 +40,14 @@ Management). The retired RU mirror lives at `docs/archive/ru-legacy/`
   portion of new material at an explanation step.
 - **lecture** (лекция) — A file of learning material; the top level of
   the material hierarchy, consisting of topics.
+- **item bank** (банк заданий) — The curated set of exam tickets whose
+  content was covered in the main course; supplements Docent-generated
+  items beyond the Exam. See: `item-bank` §2.
+- **ticket** (билет) — One exam question (or question cluster) in the item
+  bank; the unit drawn into an attempt. See: `item-bank` §2, §4.
+- **announced set** (анонсированный набор) — The full bank question list
+  published in the pre-session notice (`exam` §3); distinct from the drawn
+  subset an attempt actually covers. See: `item-bank` §4.
 
 Material hierarchy: lecture → topic → segment → atom.
 

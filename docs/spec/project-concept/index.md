@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.16.1
+Version: 0.16.2
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -140,10 +140,13 @@ expected to work with validation-feedback tooling (deferred, §5).
   2026-11-30: the threshold value read off the retention level, the
   single quantity of which familiarity is a boolean projection.)
 - OQ-12 Scope of the exam item bank: does it replace or supplement
-  Docent-generated items beyond the Exam? **Reopened by operator
-  2026-12-01:** answered "supplements" by sess-exam-spec 2026-12-01; the
-  answer is withdrawn with the exam block and the item-bank question
-  returns to open status pending the exam redesign.
+  Docent-generated items beyond the Exam? **Closed by operator decision
+  2026-12-02 (consensus `sess-s2-item-bank`):** the bank **supplements** —
+  exam items are a ticket set over covered course material admitted by
+  structural filter (Professor-annotated only in the announced set), while
+  Docent-generated items remain the source for formative checks
+  (`learning-process` §3); bank composition, versioning and selection are
+  defined by `item-bank` §2–§5.
 
 ## 7. System Boundary
 

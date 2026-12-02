@@ -1,3 +1,4 @@
+<!-- CHANGES v0.7.3: spec_refs re-pinned to glossary 0.13.0 / project-concept 0.16.2 (consensus sess-s2-item-bank landing, guide-stale cleared) -->
 <!-- CHANGES v0.7.2: spec_refs re-pinned to project-concept 0.16.1 (grading-model landing, consensus sess-s1-grading-model) -->
 <!-- CHANGES v0.7.1: Re-pin spec_refs after glossary 0.12.0 (Examiner term re-added) -->
 <!-- CHANGES v0.7.0: Remove Examiner role and 'Режимы и экзамен' exam sections with exam block withdrawal (operator decision 2026-12-01) -->

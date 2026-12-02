@@ -1,21 +1,23 @@
 # Как устроен экзамен
 id: guide-exam
-Version: 0.2.1
+Version: 0.2.2
 Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/guide-exam.changes.md
 spec_refs:
-  - {id: exam, version: 0.2.1}
-  - {id: glossary, version: 0.12.0}
-  - {id: project-concept, version: 0.16.1}
+  - {id: exam, version: 0.2.2}
+  - {id: glossary, version: 0.13.0}
+  - {id: project-concept, version: 0.16.2}
   - {id: learning-process, version: 0.6.0}
+  - {id: grading-model, version: 0.1.1}
+  - {id: item-bank, version: 0.1.0}
 
 Человеческое описание экзамена в ai_tutor: зачем он нужен, кто его
 проводит и какие правила держат его честным. Это guide — производный
-рассказ; авторитетом обладает спек `exam`, на который он ссылается.
-Механизм вывода оценки и источник заданий ещё переопределяются
-(открытые вопросы `project-concept` OQ-10, OQ-12); здесь записаны
-основные принципы.
+рассказ; авторитетом обладают спеки, на которые он ссылается. Модель
+вывода оценки определена (`grading-model`), источник заданий закрыт: банк
+дополняет Доцентские задания и собирается из билетов по пройденному
+материалу (`item-bank`).
 
 ## Для чего экзамен
 

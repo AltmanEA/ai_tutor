@@ -63,11 +63,13 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      `selection_record` audit reconstructibility; bank-version anchor +
      immutable item versions, grandfathering; three-tier binding coverage
      matrix, numerics `{value: null, required_before_pilot: true}` (S1 §8
-     precedent). Carries: C1–C3 spec changes pending Documentation Worker
-     (item-bank spec, OQ-12 closure, exam/grading-model pointers); S3 brief
-     inputs (stability predicate, bank anchor); S4 brief inputs (SQ3=b
-     difficulty taxonomy deferred, anti-rehearsal probing); S5 notice lines;
-     S0 seed retention + sanitization classes
+     precedent). C1–C3 landed 2026-12-02 (operator approve «спецификация
+     item-bank и закрытие OQ-12», commit 230edce): `item-bank` 0.1.0,
+     glossary 0.13.0, project-concept 0.16.2 (OQ-12 closed), exam 0.2.2,
+     grading-model 0.1.1, guide pins synced. Carries: S3 brief inputs
+     (stability predicate, bank anchor, selection_record semantics); S4
+     brief inputs (SQ3=b difficulty taxonomy deferred, anti-rehearsal
+     probing); S5 notice lines; S0 seed retention + sanitization classes
 7. [ ] S3 Council: Attempt Policy (SUBJ-03; needs S2 item-set stability;
      operative-grade rule; ceiling-effect check; numerics need X1)
 8. [ ] S4 Council: Dialogue Bounds & Examiner Contract (SUBJ-05+06; pacing

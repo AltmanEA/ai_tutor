@@ -1,6 +1,6 @@
 # Exam
 id: exam
-Version: 0.2.1
+Version: 0.2.2
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/exam.changes.md
@@ -47,14 +47,18 @@ defined by `grading-model` (OQ-10 closed 2026-12-02, consensus
   rendered by the Examiner under Professor-approved criteria — the
   approach is announced, per-item criteria are not published during the
   session, §4); and the existence of an external path to dispute a
-  grade (`project-concept` §7).
+  grade (`project-concept` §7). The item-source and size fields read
+  against the bank contract (`item-bank` §7: published question list,
+  `bank_version_ref`, seed-hash trust line; wording owned by S5).
 
 ## 4. Items
 
 - Exam items are prepared and approved by the Professor before the
   session; no new item text is authored during the session. Approved
   pre-existing material, including Docent-produced items, is a
-  legitimate source (OQ-12 open).
+  legitimate source (OQ-12 closed 2026-12-02: the bank supplements
+  Docent items; bank composition, admission and selection are defined by
+  `item-bank` §2–§5).
 - Item text is visible to the Student during the session. Per-item
   grading criteria are **not published during the session**; they are
   versioned with the approved material (pinned at Professor approval)

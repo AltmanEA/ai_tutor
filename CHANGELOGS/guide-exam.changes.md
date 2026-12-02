@@ -1,3 +1,4 @@
+<!-- CHANGES v0.2.2: Sync: OQ-10/OQ-12 resolved prose, spec_refs re-pinned incl grading-model and item-bank (consensus sess-s2-item-bank, operator approve 2026-12-02) -->
 <!-- CHANGES v0.2.1: spec_refs re-pinned to exam 0.2.1 / project-concept 0.16.1 (grading-model landing, consensus sess-s1-grading-model) -->
 <!-- CHANGES v0.2.0: Sync to exam 0.2.0 + boundary: Professor external (approved-inputs only); disputes handled by Professor outside system, not routed by system; notice states existence of external dispute path; accountability prose removed, evidence preservation stated in human language (consensus sess-system-boundaries, operator-assigned version per §7.8) -->
 <!-- CHANGES v0.1.0: Initial Russian guide «Как устроен экзамен» — derivative of spec exam 0.1.0 (principle-level exam: Examiner, prior notice, free-form responses, clarifying dialogue, attempts, appeals) (operator-approved 2026-12-01) -->

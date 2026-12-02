@@ -1,6 +1,6 @@
 # Grading Model
 id: grading-model
-Version: 0.1.0
+Version: 0.1.1
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/grading-model.changes.md
@@ -164,7 +164,9 @@ and band; criteria version identifier + hash; `criteria_version_changed`;
 attempted-item list with closure outcomes; `closure_handling`;
 `attempt_completeness`; `item_refs`; `criteria_dependencies`; the
 calibration readiness gate. Downstream sessions consume these and do not
-redefine them.
+redefine them. S3 additionally consumes the `item-bank` outputs
+(`bank_version_ref`, stability predicate, `selection_record` semantics,
+announced-vs-drawn fields, `item_version` pins) alongside these.
 
 ## Cross-References
 
