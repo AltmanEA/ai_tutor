@@ -70,7 +70,7 @@ documents:
       - id: material-format
         version: 0.2.1
       - id: project-concept
-        version: 0.15.0
+        version: 0.16.0
       - id: glossary
         version: 0.12.0
     changelog-path: CHANGELOGS/guide-material-format.changes.md
@@ -111,7 +111,7 @@ documents:
     type: guide
     spec_refs:
       - id: project-concept
-        version: 0.15.0
+        version: 0.16.0
       - id: glossary
         version: 0.12.0
       - id: learning-process
