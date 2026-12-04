@@ -130,11 +130,23 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
 10. [~] S6 Council: Appeals Mechanics standalone — **WITHDRAWN** (sess-system-boundaries 2026-12-02): appeals are outside the system boundary (`project-concept` §7), not modeled; replaced by A4 traceability audit over internal evidence guarantees (needs S0, S1, S2, S3).
 11. [ ] A3 Add `visible_to_student:` annotation field to task-brief template
      for S1–S6 sessions
- 12. [ ] A4 Boundary conformance (sess-system-boundaries D5): re-audit existing
+ 12. [x] A4 Boundary conformance (sess-system-boundaries D5): re-audit existing
      specs (learning-process notification wording; project-concept OQ-11
      "Professor review" attempt cap) against the `project-concept` §7 boundary
      clause and documentation-rules §8 Boundary rule. Final traceability audit:
-     evidence → grading → grade (no appeals node).
+     evidence → grading → grade (no appeals node). — **PASS 2026-12-04**
+     (read-only audit, no defects): both named candidates clean (learning-
+     process Professor mentions are provenance annotations; the OQ-11
+     "Professor review" cap wording no longer exists — the flagged text lived
+     in exam §7, already re-expressed at 0.2.3); no modeled external process
+     across docs/spec/**; traceability chain complete, appeals node absent
+     (attempt-policy "no dispute state", exam §5 "not by any dispute
+     process"). Carried out (operator-level, not A4 blockers): BLG-sess-sb-1
+     disposition (audit found no violations beyond exam line — grounds for
+     dismiss); sess-system-boundaries Q2 (audit-channel standalone vs reduced
+     export, operational design); 2 low wording notes (unspecified "human
+     judgment" actor at item-bank §6 / grading-model §8 readiness gates —
+     optional propose via Documentation Worker if operator wants them named).
  - Boundary litmus (every task brief, sess-system-boundaries D5): *does this
    feature require a system component (state, UI, API, storage, alerting) to
    function?* No → outside scope, do not model. Provenance annotations of
