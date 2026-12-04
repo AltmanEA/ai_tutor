@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.13.0
+Version: 0.14.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -85,6 +85,19 @@ Material hierarchy: lecture → topic → segment → atom.
   of a sequence of steps.
 - **step** (шаг) — The minimal unit of the learning process, within
   which progress events are recorded once.
+- **step evidence token** (доказательство шага) — The atomic
+  progress-bearing record counted once per step: `{step_id, sense_id,
+  item_id, outcome, feedback_delivered}` plus the deterministic verifier. The
+  sole stored unit of learning-process evidence; the Technician recomputes
+  the retention level from tokens. See: `learning-process` §4.
+- **error category** (категория ошибки) — A nullable field on a step evidence
+  token naming the kind of a failed attempt from a finite Professor-owned
+  behavioural vocabulary; no free text, no cognitive-state labels. See:
+  `learning-process` §4.
+- **retention class** (класс хранения) — A mandatory write-time annotation on
+  each learning-process record driving its purge lifecycle, enforced at the
+  write boundary so formative records never inherit exam retention. See:
+  `learning-process` §4.
 - **Docent mode** (режим Доцента) — The envelope of a lesson, fixed at
   its start and binding every step of it: study, repetition or
   consultation; the mode selects the explanation core and the grade

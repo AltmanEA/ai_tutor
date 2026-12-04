@@ -1,6 +1,6 @@
 # Learning Process
 id: learning-process
-Version: 0.6.0
+Version: 0.7.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/learning-process.changes.md
@@ -168,4 +168,34 @@ participant may abort and restart the lesson; partial progress earns no
 evidence, and mode selections, rejections and aborts are logged to the
 step audit journal. In every mode the Student may ask one direct
 conceptual question without changing the mode.
+
+## 4. Stored Learning-Process Data
+
+Decided by `sess-progress-storage-v2` at concept level; the primary purpose is
+the Docent's mastery picture (repetition selection, problem-area detection),
+audit and grade reproducibility secondary. The canonical store holds only the
+per-sense **retention level** (§1, the sole stored numeric, carrying an
+evidence-version checksum the Technician recomputes per query so drift is
+caught and recomputed from evidence, never a second truth), **step evidence
+tokens**, and §1's substitution records. Operational views (repetition queue,
+staleness, weak-item clusters) are not stored — pure functions of (levels,
+evidence, knowledge model) computed per query, cacheable only behind
+input-hash invalidation atomic with each append and knowledge-model edit.
+A **step evidence token** is counted once per §2 step: `{step_id, sense_id,
+item_id, outcome, feedback_delivered}` plus the deterministic verifier.
+`item_id` is the atom's immutable identity anchor; `feedback_delivered` is
+mandatory or §1's failure contingency silently over-penalises a corrected
+failure. A nullable **error category** names a failure's kind from a finite
+Professor-owned behavioural vocabulary (no free text, no cognitive-state
+labels): the Technician derives structure-visible kinds mechanically, the
+Docent annotates observational kinds. Raw formative text is never stored
+(§3 material-as-data). Retention keys to the purpose: step evidence
+and substitution records live to course end or sense retirement, whichever
+first; every write carries a **retention class** the store enforces at the
+write boundary, so formative records never inherit exam retention on the
+shared substrate; a `{student, item, sense}` re-offer counter with a
+Professor-set ceiling forces item diversity. The formative read path carries
+a proportionate floor, not the exam's hash chain: monotonic step ordering, a
+`version_token` the Docent validates before acting, and a per-step count-once
+checksum.
 

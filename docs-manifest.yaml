@@ -53,7 +53,7 @@ documents:
   - id: glossary
     path: docs/spec/glossary/index.md
     title: Glossary
-    version: 0.13.0
+    version: 0.14.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -133,7 +133,7 @@ documents:
   - id: learning-process
     path: docs/spec/learning-process/index.md
     title: Learning Process
-    version: 0.6.0
+    version: 0.7.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -167,7 +167,7 @@ documents:
   - id: project-concept
     path: docs/spec/project-concept/index.md
     title: ai_tutor Project Concept
-    version: 0.16.2
+    version: 0.16.3
     status: draft
     abstraction: conceptual
     type: spec

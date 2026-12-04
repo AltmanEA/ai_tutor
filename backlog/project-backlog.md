@@ -50,3 +50,33 @@
 - justification_hash: sha256:3489e91f5bf8552a8262e00beedb43875cf39abb92535195b22ce3ee2559b0eb
 
 
+## BLG-sess-pro-1
+- summary: No step policy when version_token cannot be resolved (abort/degrade/defer)
+- origin: sess-progress-storage-v2/reliability-security-specialist
+- related_subjects: SUBJ-005
+- severity: medium
+- impact: Layer-1 integrity floor unenforceable on token failure
+- status: open
+- justification_hash: sha256:715e9321a4c6fa70e811e7c4a7023cced02aad06fae39bd2fb9174a30c9900e1
+
+
+## BLG-sess-pro-2
+- summary: Error-enum governance: extension beyond 6 and behavioral-cert undefined
+- origin: sess-progress-storage-v2/data-stewardship-compliance-specialist
+- related_subjects: SUBJ-002
+- severity: medium
+- impact: Unowned enum reopens cognitive-profiling vector
+- status: open
+- justification_hash: sha256:99503de0a780eb5ccda15ce8e6781d71e3fe47300ef1429bceb02468bbf3b94e
+
+
+## BLG-sess-pro-3
+- summary: Horizon for resolving retired atom_id in Technician namespace map unset
+- origin: sess-progress-storage-v2/data-stewardship-compliance-specialist
+- related_subjects: SUBJ-003
+- severity: low
+- impact: Course-end purge and audit reads lack defined horizon
+- status: open
+- justification_hash: sha256:4103026c59f068589dff1221afb10b37bde5288fe974da124016aa1b8ea10882
+
+

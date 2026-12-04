@@ -1,3 +1,4 @@
+<!-- CHANGES v0.14.0: Add step evidence token, error category, retention class terms per sess-progress-storage-v2 -->
 <!-- CHANGES v0.13.0: Add item bank, ticket, announced set terms (consensus sess-s2-item-bank, operator approve 2026-12-02) -->
 <!-- CHANGES v0.12.0: Add term Examiner (Экзаменатор): Exam administrator role, re-added at principle level after exam block withdrawal (consensus sess-exam-principles) -->
 <!-- CHANGES v0.11.0: Remove exam/Examiner/rubric/assessor terms with exam block withdrawal (operator decision 2026-12-01) -->

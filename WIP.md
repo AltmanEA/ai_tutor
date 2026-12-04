@@ -14,7 +14,15 @@
 5. [ ] Docent skill contract (docent-explain): consolidation-frame phrasing,
      prerequisite pre-check, farming bound (AI-2)
 6. [ ] Technician contracts (OQ-6): retention computation from step evidence,
-     caps/windows, decay curve (AI-3); OQ-11 threshold value
+     caps/windows, decay curve (AI-3); OQ-11 threshold value; per sess-
+     progress-storage-v2: f(levels,evidence,km), drift-check, version_token,
+     count-once checksum, retention_class write enforcement, course-end purge,
+     re-offer counter
+7. [ ] Professor vocabulary workflow (AI-4): initial ≤6-value behavioural
+     error enum + extension/certification path (ties BLG-sess-pro-2)
+8. [ ] Guide pin sync: guide-exam / guide-material-format / principles
+     re-pin to learning-process 0.7.0, glossary 0.14.0, project-concept
+     0.16.3 (guide-stale advisory currently 8 findings)
 
 ## Session conventions
 
@@ -24,6 +32,14 @@
   external actors are permitted; external workflows are not.
 
 ## Archived
+
+- 2026-12-04: Stored learning-process data (sess-progress-storage-v2, re-run
+  under clarified primary purpose = Docent mastery picture) — consensus
+  Resolved; landed learning-process 0.7.0 (§4), glossary 0.14.0 (step evidence
+  token, error category, retention class), project-concept 0.16.3 (OQ-4/OQ-6
+  notes); operator APPROVE 1 2 3 → BLG-sess-pro-1/2/3; AI-2/3/4 (Technician
+  + Docent + Professor-vocabulary contracts) carried to items 5/6. Guide pins
+  now stale (guide-stale advisory) — sync pending.
 
 - 2026-12-04: Exam redesign (operator decision 2026-12-01 withdrawal → rebuild) — principle spec `exam` 0.3.0 + guide 0.3.0; S0–S5 detailization landed (evidence-record 0.3.0, grading-model 0.1.1, item-bank 0.1.3, attempt-policy 0.1.2, examiner-contract 0.2.0; OQ-10/OQ-12 closed); S6 appeals WITHDRAWN (boundary); A3 closed ad hoc; A4 boundary conformance PASS; F4 chain-open SOP shipped (ops/exam-chain-open-sop.md); pre-pilot readiness carried to BLG-sess-exp-1
 - 2026-12-01: Guide audit follow-ups — check_all.py guide-stale message defect (loop-variable leak; stale-guide report printed wrong spec version) fixed with regression test

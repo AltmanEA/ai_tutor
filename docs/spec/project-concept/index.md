@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.16.2
+Version: 0.16.3
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -106,14 +106,20 @@ expected to work with validation-feedback tooling (deferred, §5).
   separately stored?
 - OQ-3 Is a sense name unique per concept or across the course?
 - OQ-4 Rename/retire lifecycle of names and its effect on links and
-  progress.
+  progress. (Partially answered by sess-progress-storage-v2 2026-12-04:
+  learning-side evidence stores the atom's immutable identity anchor, not
+  its name, so rename/retire never rewrites evidence; the residual — the
+  Technician's historical id→name horizon — is carried as BLG-sess-pro-3.)
 - OQ-5 Cross-course identity: per-course namespace for a student taking
   several courses.
 - OQ-6 Memory-dynamics model: time base (wall-clock vs study time);
   does it drive automatic re-presentation? (Scope fixed by
   sess-retention-level 2026-11-30: decay curve shape and time base,
   windows for explanation-refresh caps, failure clustering and re-take
-  caps; direction of every channel is decided, magnitudes are not.)
+  caps; direction of every channel is decided, magnitudes are not.
+  Extended by sess-progress-storage-v2 2026-12-04: strength of the
+  step-evidence drift checksum, re-offer-counter cap, and the diagnostic
+  payload window join the deferred-parameter set.)
 - OQ-7 Policy for cyclic links.
 - OQ-8 Boundary of the Docent's authority to adjust the program.
   (Partially answered by sess-docent-modes 2026-12-01: the Professor
