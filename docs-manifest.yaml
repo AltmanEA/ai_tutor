@@ -71,7 +71,7 @@ documents:
   - id: guide-exam
     path: docs/guide/exam/index.md
     title: Как устроен экзамен
-    version: 0.3.0
+    version: 0.4.0
     status: draft
     abstraction: reference
     type: guide
@@ -88,6 +88,12 @@ documents:
         version: 0.1.1
       - id: item-bank
         version: 0.1.3
+      - id: evidence-record
+        version: 0.3.0
+      - id: attempt-policy
+        version: 0.1.2
+      - id: examiner-contract
+        version: 0.2.0
     changelog-path: CHANGELOGS/guide-exam.changes.md
 
   - id: guide-material-format

@@ -1,3 +1,4 @@
+<!-- CHANGES v0.4.0: add evidence-record/attempt-policy/examiner-contract spec_refs pins; new section on evidence immutability (append-only hash chain, correction records, sanitization gate, audit channel) -->
 <!-- CHANGES v0.3.0: S5 sync: informing externalized, evidence bundle and attempt-policy prose realigned (consensus sess-s5-admin-notification) -->
 <!-- CHANGES v0.2.3: spec_refs re-pinned to exam 0.2.3 / item-bank 0.1.1 (attempt-policy landing, consensus sess-s3-attempt-policy, guide-stale cleared) -->
 <!-- CHANGES v0.2.2: Sync: OQ-10/OQ-12 resolved prose, spec_refs re-pinned incl grading-model and item-bank (consensus sess-s2-item-bank, operator approve 2026-12-02) -->
