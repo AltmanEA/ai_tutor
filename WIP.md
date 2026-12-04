@@ -158,9 +158,6 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
    feature require a system component (state, UI, API, storage, alerting) to
    function?* No → outside scope, do not model. Provenance annotations of
    external actors are permitted; external workflows are not.
-- X1 (external, learning-process track): OQ-6 + OQ-11 resolution — blocks
-  numeric values in S3/S4 only; see Retention-level task item 6
-
 ## Archived
 
 - 2026-12-01: Guide audit follow-ups — check_all.py guide-stale message defect (loop-variable leak; stale-guide report printed wrong spec version) fixed with regression test
