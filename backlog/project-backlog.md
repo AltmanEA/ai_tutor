@@ -39,3 +39,14 @@
 - justification_hash: sha256:1d04e3283a4bf54b79c6a3a89743c9b5dc029418b9814773f6f820f285696bfd
 
 
+## BLG-sess-exp-1
+- summary: Pre-pilot readiness gate for the first live exam (S3/S4/S5 carried items)
+- origin: sess-s3-attempt-policy / sess-s4-dialogue-bounds / sess-s5-admin-notification (carried)
+- related_subjects: SUBJ-003, SUBJ-005, SUBJ-010
+- severity: medium
+- impact: First live exam runs unverified — pilot-blocking
+- status: open
+- note: scope — (1) S1 §8 calibration statistic (kappa-family/ICC) with inter-rater variance before pilot (S3 Assessment flag); (2) hint-leak corpus + sanitization red-team + depth-audit proportion (S4 pre-pilot audit package); (3) expiry config default 1h verified (S4 SQ4=a); (4) pointer-consistency check across exam family (S5 SQ3=a); (5) difficulty-tier placeholder resolved or deferred with reason (S4); (6) X1 numerics (OQ-6/OQ-11) bound into attempt-policy/item-bank {value:null, required_before_pilot:true} slots; (7) Q2 (sess-system-boundaries): audit-channel standalone vs student-scoped export — operational design decision. Chain-open SOP (F4) already shipped: ops/exam-chain-open-sop.md. Raised 2026-12-04 on Exam redesign archival (operator approve).
+- justification_hash: sha256:3489e91f5bf8552a8262e00beedb43875cf39abb92535195b22ce3ee2559b0eb
+
+

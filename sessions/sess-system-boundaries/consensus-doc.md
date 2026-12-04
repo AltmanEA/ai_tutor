@@ -121,10 +121,14 @@ line OK; step-by-step filing instructions not OK).
 
 ## Project-Wide Findings
 
-- [ ] BLG-sess-sb-1 · [high] · Specs across the project import external
+- [x] BLG-sess-sb-1 · [high] · Specs across the project import external
   processes (accountability/attribution clauses) absent a boundary clause;
   boundary section now exists in project-concept only · why: other specs
-  may carry similar imports unchecked · approve/dismiss/defer?
+  may carry similar imports unchecked · DISMISS 2026-12-04 (operator): A4
+  audit (WIP 2026-12-04, commit fa9be29) swept docs/spec/** — no modeled
+  external process found; all external-actor mentions are permitted
+  provenance annotations; boundary rule institutionalized
+  (documentation-rules §8).
 
 ## Backlog visibility
 
