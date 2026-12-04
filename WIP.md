@@ -128,8 +128,15 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      Carries: F4 chain-open manual SOP (WIP/operational, not spec); F6 A4
      re-audit input (no residual system notice/enrollment refs).
 10. [~] S6 Council: Appeals Mechanics standalone — **WITHDRAWN** (sess-system-boundaries 2026-12-02): appeals are outside the system boundary (`project-concept` §7), not modeled; replaced by A4 traceability audit over internal evidence guarantees (needs S0, S1, S2, S3).
-11. [ ] A3 Add `visible_to_student:` annotation field to task-brief template
-     for S1–S6 sessions
+11. [x] A3 Add `visible_to_student:` annotation field to task-brief template
+     for S1–S6 sessions — **CLOSED 2026-12-04, purpose achieved ad hoc**: rule
+     6 of sess-exam-detail-plan applied across all S1–S6 (every consensus-doc
+     carries the annotation; bindings landed in examiner-contract,
+     attempt-policy, item-bank, grading-model); template unchanged — the field
+     is project-domain (ai_tutor Student/Examiner ontology) and does not belong
+     in the generic council-dist engine template (`fallback/` is a vendored
+     framework artifact, AGENTS.md §1.5); no upstream request (operator
+     decision 2026-12-04).
  12. [x] A4 Boundary conformance (sess-system-boundaries D5): re-audit existing
      specs (learning-process notification wording; project-concept OQ-11
      "Professor review" attempt cap) against the `project-concept` §7 boundary
