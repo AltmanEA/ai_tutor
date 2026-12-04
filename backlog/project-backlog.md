@@ -80,3 +80,13 @@
 - justification_hash: sha256:4103026c59f068589dff1221afb10b37bde5288fe974da124016aa1b8ea10882
 
 
+## BLG-sess-doc-2
+- summary: Base senses may exhaust refresh cap before structural-delta engages
+- origin: sess-docent-explain-contract/learning-scientist
+- related_subjects: SUBJ-003
+- severity: medium
+- impact: Legit building-block senses starve; repetition misdirected
+- status: open
+- justification_hash: sha256:d7b2a3578dc4e644f7f6c27a4169c4b1fd7075821079607022bdae22b033758c
+
+

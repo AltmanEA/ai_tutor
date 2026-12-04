@@ -116,19 +116,28 @@ failure branch remains carried (BLG-sess-pro-1).
   RelSec conceded Student-invisibility of the purpose classification.
 
 ## Project-Wide Findings
-(cap ≤3, severity-first; operator gate pending)
-- [ ] BLG-cand-1 · [medium] · Generic base senses ("function", "variable")
+Operator gate (2026-12-04): APPROVE 1 · DISMISS 2 3 (3 marks received,
+1 retained; cap ≤3, severity-first satisfied). Cand-1 promoted to an Action
+Item with `scope: project` (see AI-4 below). Cand-2 dismissed as
+substantively closed — the documented-limit clause and the auditable-vs-
+promise enumeration shipped in `docent-explain` 0.1.0 §4/§7; the finding's
+requirement is met in the contract text. Cand-3 dismissed as provisionally
+closed — Technician-side ownership is stated in `docent-explain` §3/§6 and
+carried as an explicit WIP item-6 contract term; re-raise if the storage
+review reopens it.
+- [x] BLG-cand-1 · [medium] · Generic base senses ("function", "variable")
   may exhaust the diminishing-refresh cap before structural-delta engages;
   exception path or cap floor undefined · why: legitimate building-block
-  senses starve, misdirecting repetition · approve/dismiss/defer?
-- [ ] BLG-cand-2 · [medium] · Farm-detection limits (subtle substantive
+  senses starve, misdirecting repetition · APPROVE
+- [x] BLG-cand-2 · [medium] · Farm-detection limits (subtle substantive
   re-expression is promise-bound) required to be documented; no named owner
   or location yet · why: an undocumented mechanical limit invites over-trust
-  in audit · approve/dismiss/defer?
-- [ ] BLG-cand-3 · [low] · `computable_exhausted` ownership (skill-side check
+  in audit · DISMISS (closed in docent-explain §4/§7)
+- [x] BLG-cand-3 · [low] · `computable_exhausted` ownership (skill-side check
   vs stored field on the evidence substrate) unsettled · why: silent
   promotion to stored category would breach the storage-v2 inventory
-  (learning-process §4) · approve/dismiss/defer?
+  (learning-process §4) · DISMISS (ownership in docent-explain §3/§6,
+  carried in WIP item 6)
 
 ## Reservations (tied to subjects)
 - Reliability (SUBJ-003): farm-detection-limits documentation must actually
@@ -150,22 +159,22 @@ failure branch remains carried (BLG-sess-pro-1).
   Docent-skill framing risk (HCD, carried from storage-v2).
 
 ## Action Items
-- AI-1 `scope: task` — Documentation changeset via Documentation Worker
-  (after operator approve): normative Docent explanation contract surface —
-  D-1…D-6 — in `learning-process` (subject to the §7.3 line-ceiling
-  placement decision, see below); `glossary` §4 — brief review, purpose
-  flag (audit-secrecy), consolidation frame if not already present.
-  **Operator escalation embedded**: `learning-process` sits exactly at the
-  200-line ceiling; placement (compact new section vs annex document) is an
-  operator decision, not a session one.
+- AI-1 `scope: task` — DONE 2026-12-04: Documentation changeset via
+  Documentation Worker — the normative Docent explanation contract
+  (D-1…D-6) landed as a standalone **annex spec `docent-explain` 0.1.0**
+  (operator resolved the embedded escalation: annex over growing
+  `learning-process` past the §7.3 200-line ceiling); `glossary` 0.15.0 —
+  brief review, purpose flag, explain-farming bound; `learning-process`
+  0.7.1 — pointer to the annex.
 - AI-2 `scope: task` — Technician contracts (extends WIP item 6): review
   purpose-flag token rejection gate, zero-token audit signature for reviews,
   alias-resolved activation-trace query, step-count spacing measure,
   diminishing-refresh invariant implementation, `computable_exhausted`
   check ownership.
-- AI-3 `scope: task` — Contract-text authoring note: auditable-vs-promise
-  obligation enumeration and farm-detection-limits paragraph (D-6, D-3) are
-  mandatory parts of the contract body.
+- AI-3 `scope: task` — DONE 2026-12-04: the auditable-vs-promise obligation
+  enumeration (§7) and the documented farm-detection-limits clause (§4) are
+  shipped in `docent-explain` 0.1.0.
+- AI-4 - `scope: project · origin: sess-docent-explain-contract/learning-scientist · review: review-learning-scientist · subjects: SUBJ-003 · severity: medium · summary: Base senses may exhaust refresh cap before structural-delta engages · impact: Legit building-block senses starve; repetition misdirected · hash: sha256:d7b2a3578dc4e644f7f6c27a4169c4b1fd7075821079607022bdae22b033758c`
 
 ## Downgraded Critical Findings (transparency)
 - None. (Round-1 high findings carried valid justification; none self-declared
@@ -174,3 +183,5 @@ failure branch remains carried (BLG-sess-pro-1).
 ## Cross-Session Backlog Footer
 - BLG-sess-ret-1 · open · BLG-sess-tec-1 · open · BLG-sess-tec-2 · open ·
   BLG-sess-pro-1/2/3 · open (BLG-sess-pro-1 cited in D-6, not re-raised).
+- Promoted this session: BLG-sess-doc-2 (open) — operator APPROVE 1,
+  DISMISS 2 3, 2026-12-04.

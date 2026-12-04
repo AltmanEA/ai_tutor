@@ -23,7 +23,8 @@
      re-offer counter; per sess-docent-explain-contract (docent-explain AI-2):
      review purpose-flag token rejection gate, zero-token audit signature,
      alias-resolved activation-trace query, step-count spacing measure,
-     diminishing-refresh invariant, computable_exhausted check ownership
+     diminishing-refresh invariant, diminishing-refresh generic-term cap
+     floor (BLG-sess-doc-2), computable_exhausted check ownership
 7. [ ] Professor vocabulary workflow (AI-4): initial ≤6-value behavioural
      error enum + extension/certification path (ties BLG-sess-pro-2)
 8. [ ] Guide pin sync: guide-exam / guide-material-format / principles
