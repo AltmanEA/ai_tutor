@@ -125,7 +125,8 @@ sess-examiner-dialogue / rubric-format tracks; all exam artifacts deleted)
      pointer-consistency check binding pre-pilot SQ3=a). Landed 2026-12-02:
      exam 0.3.0, evidence-record 0.3.0, item-bank 0.1.3, attempt-policy
      0.1.2, examiner-contract 0.2.0, guide-exam 0.3.0 (pins synced).
-     Carries: F4 chain-open manual SOP (WIP/operational, not spec); F6 A4
+     Carries: F4 chain-open manual SOP — **SHIPPED 2026-12-04**
+     (`ops/exam-chain-open-sop.md`, operational guidance per Ops rec 4); F6 A4
      re-audit input (no residual system notice/enrollment refs).
 10. [~] S6 Council: Appeals Mechanics standalone — **WITHDRAWN** (sess-system-boundaries 2026-12-02): appeals are outside the system boundary (`project-concept` §7), not modeled; replaced by A4 traceability audit over internal evidence guarantees (needs S0, S1, S2, S3).
 11. [x] A3 Add `visible_to_student:` annotation field to task-brief template
