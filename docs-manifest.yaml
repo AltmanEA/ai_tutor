@@ -23,6 +23,15 @@ documents:
     type: spec
     changelog-path: CHANGELOGS/attempt-policy.changes.md
 
+  - id: docent-explain
+    path: docs/spec/docent-explain/index.md
+    title: Docent Explanation Contract
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/docent-explain.changes.md
+
   - id: evidence-record
     path: docs/spec/evidence-record/index.md
     title: Evidence Record
@@ -53,7 +62,7 @@ documents:
   - id: glossary
     path: docs/spec/glossary/index.md
     title: Glossary
-    version: 0.14.0
+    version: 0.15.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -133,7 +142,7 @@ documents:
   - id: learning-process
     path: docs/spec/learning-process/index.md
     title: Learning Process
-    version: 0.7.0
+    version: 0.7.1
     status: draft
     abstraction: conceptual
     type: spec

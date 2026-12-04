@@ -1,6 +1,6 @@
 # Learning Process
 id: learning-process
-Version: 0.7.0
+Version: 0.7.1
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/learning-process.changes.md
@@ -113,7 +113,8 @@ only within the scope of the student they belong to.
   for repetition and point requests individual atoms; or the need for a
   knowledge check (a test or a practical task).
 - After choosing the step type the Docent loads the matching skill
-  (explanation — `docent-explain`; control — to be described later).
+  (explanation — `docent-explain`, its behavioral contract in the
+  `docent-explain` specification; control — to be described later).
   At an explanation step the Docent builds the explanation from senses
   familiar to the Student under the substitution rules of §1. At the end
   of the step the Docent updates the learning progress and uses the

@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.14.0
+Version: 0.15.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -98,6 +98,19 @@ Material hierarchy: lecture → topic → segment → atom.
   each learning-process record driving its purge lifecycle, enforced at the
   write boundary so formative records never inherit exam retention. See:
   `learning-process` §4.
+- **brief review** (краткое повторение) — A mandatory non-punitive
+  re-presentation of a decayed prerequisite before forward progress, executed
+  as an internal sub-step of the enclosing step and mechanically excluded
+  from step evidence. See: `learning-process` §1, `docent-explain` §3.
+- **purpose flag** (флаг назначения) — Ephemeral announcement-time
+  classification marking a brief-review sub-step inside the enclosing step's
+  step_id space, so the Technician rejects its evidence tokens; never
+  Student-visible. See: `docent-explain` §3.
+- **explain-farming bound** (ограничение накрутки объяснений) — The rule
+  that an explanation step earns the refresh increment only when it advances
+  understanding, enforced as a conjunction of activation-trace novelty,
+  structural delta and the diminishing-refresh invariant. See:
+  `learning-process` §1, `docent-explain` §4.
 - **Docent mode** (режим Доцента) — The envelope of a lesson, fixed at
   its start and binding every step of it: study, repetition or
   consultation; the mode selects the explanation core and the grade

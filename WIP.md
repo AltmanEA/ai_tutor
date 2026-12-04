@@ -11,13 +11,19 @@
 4. [x] Russian guides updated: principles 0.4.0 (retention-level prose,
      learning-process added to spec_refs), guide-material-format 0.2.2
      (spec_refs re-pinned); all guide-stale cleared
-5. [ ] Docent skill contract (docent-explain): consolidation-frame phrasing,
-     prerequisite pre-check, farming bound (AI-2)
+5. [x] Docent skill contract (docent-explain): consolidation-frame phrasing,
+     prerequisite pre-check, farming bound (AI-2) — landed 2026-12-04 as
+     annex spec `docent-explain` 0.1.0 (operator decision: annex over
+     §7.3-ceiling growth); contract-text items (auditable-vs-promise
+     enumeration, farm-detection-limits paragraph) shipped in it
 6. [ ] Technician contracts (OQ-6): retention computation from step evidence,
      caps/windows, decay curve (AI-3); OQ-11 threshold value; per sess-
      progress-storage-v2: f(levels,evidence,km), drift-check, version_token,
      count-once checksum, retention_class write enforcement, course-end purge,
-     re-offer counter
+     re-offer counter; per sess-docent-explain-contract (docent-explain AI-2):
+     review purpose-flag token rejection gate, zero-token audit signature,
+     alias-resolved activation-trace query, step-count spacing measure,
+     diminishing-refresh invariant, computable_exhausted check ownership
 7. [ ] Professor vocabulary workflow (AI-4): initial ≤6-value behavioural
      error enum + extension/certification path (ties BLG-sess-pro-2)
 8. [ ] Guide pin sync: guide-exam / guide-material-format / principles
