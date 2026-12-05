@@ -16,20 +16,67 @@
      annex spec `docent-explain` 0.1.0 (operator decision: annex over
      §7.3-ceiling growth); contract-text items (auditable-vs-promise
      enumeration, farm-detection-limits paragraph) shipped in it
-6. [ ] Technician contracts (OQ-6): retention computation from step evidence,
-     caps/windows, decay curve (AI-3); OQ-11 threshold value; per sess-
-     progress-storage-v2: f(levels,evidence,km), drift-check, version_token,
-     count-once checksum, retention_class write enforcement, course-end purge,
-     re-offer counter; per sess-docent-explain-contract (docent-explain AI-2):
-     review purpose-flag token rejection gate, zero-token audit signature,
-     alias-resolved activation-trace query, step-count spacing measure,
-     diminishing-refresh invariant, diminishing-refresh generic-term cap
-     floor (BLG-sess-doc-2), computable_exhausted check ownership
+6. [ ] Technician contracts (OQ-6) — decomposed 2026-12-05 into three
+     Council sessions: **S-A write-gates → S-B read-path → S-C dynamics**
+     (task blocks below); carried: AI-3 of sess-retention-level, AI-2 of
+     sess-progress-storage-v2 and sess-docent-explain-contract, BLG-sess-doc-2,
+     BLG-sess-pro-1/3, OQ-11
 7. [ ] Professor vocabulary workflow (AI-4): initial ≤6-value behavioural
      error enum + extension/certification path (ties BLG-sess-pro-2)
 8. [ ] Guide pin sync: guide-exam / guide-material-format / principles
-     re-pin to learning-process 0.7.0, glossary 0.14.0, project-concept
+     re-pin to learning-process 0.7.1, glossary 0.15.0, project-concept
      0.16.3 (guide-stale advisory currently 8 findings)
+
+## Technician write-gates (S-A, 2026-12-05)
+
+depends-on: (none; run first of the Technician trio)
+
+1. [ ] Council session — write-boundary integrity floor: count-once step
+     checksum, monotonic step ordering, purpose-flag review token rejection +
+     zero-token audit signature (docent-explain §3), retention_class write
+     enforcement (no exam-retention inheritance on shared substrate),
+     re-offer counter {student, item, sense} with Professor-set ceiling
+2. [ ] Decide BLG-sess-tec-1 / BLG-sess-tec-2 disposition (technician-track
+     findings) or explicitly defer — boundary litmus check first
+3. [ ] Operator placement decision pre-brief: annex structure for Technician
+     contracts (precedent docent-explain / examiner-contract, Abstraction:
+     format) — learning-process is at the 200-line ceiling; one annex vs
+     one-per-session
+4. [ ] Approved changeset landed via Documentation Worker
+
+## Technician read-path (S-B, 2026-12-05)
+
+depends-on: Technician write-gates
+
+1. [ ] Council session — mastery picture as pure function: contract
+     f(levels, evidence, km) (repetition queue, staleness, weak-item clusters;
+     no new stored categories), drift-check on query (checksum recompute,
+     never second truth), version_token issuance + validation, cache
+     invalidation (input-hash, atomic with append and KM structural edits),
+     alias-resolved activation-trace query, step-count spacing measure,
+     computable_exhausted ownership
+2. [ ] Resolve BLG-sess-pro-1 (version_token unresolvable policy:
+     abort/degrade/defer) — layer-1 floor unenforceable without it
+3. [ ] Coordinate WIP item 7 boundary: which error kinds are mechanically
+     derivable is the Technician contract; the enum itself is Professor-owned
+4. [ ] Approved changeset landed via Documentation Worker
+
+## Technician retention dynamics & lifecycle (S-C, 2026-12-05)
+
+depends-on: Technician read-path
+
+1. [ ] Council session — retention level computation from step evidence:
+     refresh increment, capped explanation increment, diminishing-refresh
+     invariant implementation (docent-explain §4), course-end purge vs sense
+     retirement lifecycle
+2. [ ] Resolve BLG-sess-doc-2 (diminishing-refresh cap floor for generic
+     base senses)
+3. [ ] Resolve BLG-sess-pro-3 (horizon for retired atom_id in the Technician
+     namespace map)
+4. [ ] OQ-6 magnitude decisions (decay curve shape, caps/windows,
+     consecutive-substitution farm threshold, practice-switch N) + OQ-11
+     familiarity threshold — per magnitude: fix now vs operational-config
+5. [ ] Approved changeset landed via Documentation Worker
 
 ## Session conventions
 
