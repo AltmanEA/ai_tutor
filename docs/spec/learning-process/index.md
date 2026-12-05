@@ -1,6 +1,6 @@
 # Learning Process
 id: learning-process
-Version: 0.7.1
+Version: 0.8.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/learning-process.changes.md
@@ -198,5 +198,7 @@ shared substrate; a `{student, item, sense}` re-offer counter with a
 Professor-set ceiling forces item diversity. The formative read path carries
 a proportionate floor, not the exam's hash chain: monotonic step ordering, a
 `version_token` the Docent validates before acting, and a per-step count-once
-checksum.
+checksum. The write-boundary acceptance contract for these records is the
+`technician-write-gates` annex; read-path (`version_token`) and retention
+dynamics are separate Technician contracts (planned).
 

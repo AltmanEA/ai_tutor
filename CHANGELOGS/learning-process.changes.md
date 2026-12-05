@@ -1,3 +1,4 @@
+<!-- CHANGES v0.8.0: Pointer to technician-write-gates annex in §4 (consensus sess-technician-write-gates) -->
 <!-- CHANGES v0.7.1: Pointer to the docent-explain annex contract (consensus sess-docent-explain-contract) -->
 <!-- CHANGES v0.7.0: Add §4 Stored Learning-Process Data per consensus sess-progress-storage-v2 -->
 <!-- CHANGES v0.6.0: Remove Exam/Examiner/grading sections with exam block (operator decision 2026-12-01) -->

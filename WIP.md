@@ -24,31 +24,15 @@
 7. [ ] Professor vocabulary workflow (AI-4): initial ≤6-value behavioural
      error enum + extension/certification path (ties BLG-sess-pro-2)
 8. [ ] Guide pin sync: guide-exam / guide-material-format / principles
-     re-pin to learning-process 0.7.1, glossary 0.15.0, project-concept
+     re-pin to learning-process 0.8.0, glossary 0.15.0, project-concept
      0.16.3 (guide-stale advisory currently 8 findings)
-
-## Technician write-gates (S-A, 2026-12-05)
-
-depends-on: (none; run first of the Technician trio)
-
-1. [ ] Council session — write-boundary integrity floor: count-once step
-     checksum, monotonic step ordering, purpose-flag review token rejection +
-     zero-token audit signature (docent-explain §3), retention_class write
-     enforcement (no exam-retention inheritance on shared substrate),
-     re-offer counter {student, item, sense} with Professor-set ceiling
-2. [ ] Decide BLG-sess-tec-1 / BLG-sess-tec-2 disposition (technician-track
-     findings) or explicitly defer — boundary litmus check first
-3. [x] Placement decided 2026-12-05 (operator): **three annexes, one per
-     session** (precedents examiner-contract / docent-explain, Abstraction:
-     format). Anti-stub rule: no annex below ~40 content lines — a thin S-A
-     lands inside the S-B document at that same approve. `learning-process`
-     keeps §4 stored-inventory ownership + pointers only (175/200 content
-     lines, 25 headroom)
-4. [ ] Approved changeset landed via Documentation Worker
 
 ## Technician read-path (S-B, 2026-12-05)
 
-depends-on: Technician write-gates
+depends-on: Technician write-gates (done 2026-12-05 — annex
+`technician-write-gates` 0.1.0 landed; its §2 gate chain, §7 derived counter
+and §8 journal are the S-B write-side givens; carried: AI-4 confirm no S-A
+decision assumed a read-path token field)
 
 1. [ ] Council session — mastery picture as pure function: contract
      f(levels, evidence, km) (repetition queue, staleness, weak-item clusters;
@@ -88,6 +72,12 @@ depends-on: Technician read-path
   external actors are permitted; external workflows are not.
 
 ## Archived
+
+- 2026-12-05: Technician write-gates S-A (sess-technician-write-gates) —
+  consensus Resolved; landed annex `technician-write-gates` 0.1.0 +
+  `learning-process` 0.8.0 pointer; BLG-sess-tec-1/2 deferred, BLG-new-1
+  dismissed; operator rulings per-token gate / step_ids never reused /
+  journal-scope left to drafting; read-path given carried to S-B
 
 - 2026-12-04: Stored learning-process data (sess-progress-storage-v2, re-run
   under clarified primary purpose = Docent mastery picture) — consensus
