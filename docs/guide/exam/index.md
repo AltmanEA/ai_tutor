@@ -1,14 +1,14 @@
 # Как устроен экзамен
 id: guide-exam
-Version: 0.4.0
+Version: 0.4.1
 Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/guide-exam.changes.md
 spec_refs:
   - {id: exam, version: 0.3.0}
-  - {id: glossary, version: 0.13.0}
-  - {id: project-concept, version: 0.16.2}
-  - {id: learning-process, version: 0.6.0}
+  - {id: glossary, version: 0.15.1}
+  - {id: project-concept, version: 0.16.3}
+  - {id: learning-process, version: 0.11.0}
   - {id: grading-model, version: 0.1.1}
   - {id: item-bank, version: 0.1.3}
   - {id: evidence-record, version: 0.3.0}

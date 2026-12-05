@@ -1,3 +1,4 @@
+<!-- CHANGES v0.7.4: Re-pin spec_refs to learning-process 0.11.0, glossary 0.15.1, project-concept 0.16.3 (guide pin sync, WIP item 8) -->
 <!-- CHANGES v0.7.3: spec_refs re-pinned to glossary 0.13.0 / project-concept 0.16.2 (consensus sess-s2-item-bank landing, guide-stale cleared) -->
 <!-- CHANGES v0.7.2: spec_refs re-pinned to project-concept 0.16.1 (grading-model landing, consensus sess-s1-grading-model) -->
 <!-- CHANGES v0.7.1: Re-pin spec_refs after glossary 0.12.0 (Examiner term re-added) -->

@@ -30,9 +30,10 @@
      lexicon (per-value gate); derivation-input exclusion (category inert for
      delivery); active-run append-only + between-run re-certified revision;
      lifecycle = course purge, ledger on journal horizon
-8. [ ] Guide pin sync: guide-exam / guide-material-format / principles
-     re-pin to learning-process 0.11.0, glossary 0.15.1, project-concept
-     0.16.3 (guide-stale advisory currently 8 findings)
+8. [x] Guide pin sync — landed 2026-12-05: guide-exam 0.4.1,
+     guide-material-format 0.2.11, principles 0.7.4 re-pinned to
+     learning-process 0.11.0, glossary 0.15.1, project-concept 0.16.3;
+     all 8 guide-stale findings cleared
 
 ## Calibration telemetry (planned work, 2026-12-05)
 
@@ -58,6 +59,11 @@ consumer-of-derived-state, adaptation boundary, parameter provenance)
   external actors are permitted; external workflows are not.
 
 ## Archived
+
+- 2026-12-05: Guide pin sync (WIP item 8) — routine re-pin of three guides'
+  spec_refs (learning-process 0.11.0, glossary 0.15.1, project-concept
+  0.16.3); patch bumps guide-exam 0.4.1, guide-material-format 0.2.11,
+  principles 0.7.4; no body changes; guide-stale findings 8 -> 0
 
 - 2026-12-05: Professor vocabulary workflow (sess-professor-vocabulary) —
   consensus Resolved (5 roles, 1 round + operator clarification round);
