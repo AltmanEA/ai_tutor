@@ -1,6 +1,6 @@
 # Learning Process
 id: learning-process
-Version: 0.10.0
+Version: 0.11.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/learning-process.changes.md
@@ -202,5 +202,7 @@ checksum. The write-boundary acceptance contract for these records is the
 `technician-write-gates` annex; the read-path (`version_token`) contract is the
 `technician-read-path` annex; the retention-dynamics and lifecycle contract
 (computation, purge, retired-identifier horizon, calibration boundaries) is the
-`technician-retention-dynamics` annex.
+`technician-retention-dynamics` annex; the behavioural-error vocabulary
+governance (certification criterion, cap, inertness, lifecycle) is the
+`professor-vocabulary` annex.
 

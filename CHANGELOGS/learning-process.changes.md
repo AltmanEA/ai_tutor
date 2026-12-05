@@ -1,3 +1,4 @@
+<!-- CHANGES v0.11.0: Pointer to professor-vocabulary annex in section 4 (consensus sess-professor-vocabulary) -->
 <!-- CHANGES v0.10.0: Pointer to technician-retention-dynamics annex in section 4 (consensus sess-technician-retention-dynamics) -->
 <!-- CHANGES v0.9.0: Pointer to technician-read-path annex in section 4 (consensus sess-technician-read-path) -->
 <!-- CHANGES v0.8.0: Pointer to technician-write-gates annex in §4 (consensus sess-technician-write-gates) -->

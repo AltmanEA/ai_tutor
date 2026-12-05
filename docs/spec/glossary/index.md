@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.15.0
+Version: 0.15.1
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -93,7 +93,8 @@ Material hierarchy: lecture → topic → segment → atom.
 - **error category** (категория ошибки) — A nullable field on a step evidence
   token naming the kind of a failed attempt from a finite Professor-owned
   behavioural vocabulary; no free text, no cognitive-state labels. See:
-  `learning-process` §4.
+  `learning-process` §4; vocabulary governance (certification, cap, inertness,
+  lifecycle): `professor-vocabulary`.
 - **retention class** (класс хранения) — A mandatory write-time annotation on
   each learning-process record driving its purge lifecycle, enforced at the
   write boundary so formative records never inherit exam retention. See:

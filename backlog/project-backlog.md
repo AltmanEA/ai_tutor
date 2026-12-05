@@ -67,7 +67,8 @@
 - related_subjects: SUBJ-002
 - severity: medium
 - impact: Unowned enum reopens cognitive-profiling vector
-- status: open
+- status: resolved
+- note: Resolved 2026-12-05 by consensus sess-professor-vocabulary (per-course hard cap 6 no override; combined certification criterion structure-visible-reference plus banned-term lexicon with per-value load gate; derivation-input exclusion makes category inert for delivery; active-run append-only with between-run re-certified revision; lifecycle bound to course purge, ledger on journal horizon; landed annex professor-vocabulary 0.1.0, operator approve 2026-12-05).
 - justification_hash: sha256:99503de0a780eb5ccda15ce8e6781d71e3fe47300ef1429bceb02468bbf3b94e
 
 

@@ -62,7 +62,7 @@ documents:
   - id: glossary
     path: docs/spec/glossary/index.md
     title: Glossary
-    version: 0.15.0
+    version: 0.15.1
     status: draft
     abstraction: conceptual
     type: spec
@@ -142,7 +142,7 @@ documents:
   - id: learning-process
     path: docs/spec/learning-process/index.md
     title: Learning Process
-    version: 0.10.0
+    version: 0.11.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -172,6 +172,15 @@ documents:
       - id: learning-process
         version: 0.6.0
     changelog-path: CHANGELOGS/principles.changes.md
+
+  - id: professor-vocabulary
+    path: docs/spec/professor-vocabulary/index.md
+    title: Professor Vocabulary
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/professor-vocabulary.changes.md
 
   - id: project-concept
     path: docs/spec/project-concept/index.md

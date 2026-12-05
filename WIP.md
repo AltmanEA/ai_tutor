@@ -23,10 +23,15 @@
       sess-progress-storage-v2 / sess-docent-explain-contract,
       BLG-sess-doc-2, BLG-sess-pro-1/3 resolved; OQ-11 disposed via
       technician-retention-dynamics 0.1.0 §7 (consensus initial values)
-7. [ ] Professor vocabulary workflow (AI-4): initial ≤6-value behavioural
-     error enum + extension/certification path (ties BLG-sess-pro-2)
+7. [x] Professor vocabulary workflow (AI-4) — landed 2026-12-05 as annex
+     `professor-vocabulary` 0.1.0 (pointer from learning-process 0.11.0 §4,
+     glossary 0.15.1 clause); BLG-sess-pro-2 resolved. Hard cap 6 per-course
+     no override; certification = structure-visible-reference + banned-term
+     lexicon (per-value gate); derivation-input exclusion (category inert for
+     delivery); active-run append-only + between-run re-certified revision;
+     lifecycle = course purge, ledger on journal horizon
 8. [ ] Guide pin sync: guide-exam / guide-material-format / principles
-     re-pin to learning-process 0.10.0, glossary 0.15.0, project-concept
+     re-pin to learning-process 0.11.0, glossary 0.15.1, project-concept
      0.16.3 (guide-stale advisory currently 8 findings)
 
 ## Calibration telemetry (planned work, 2026-12-05)
@@ -53,6 +58,20 @@ consumer-of-derived-state, adaptation boundary, parameter provenance)
   external actors are permitted; external workflows are not.
 
 ## Archived
+
+- 2026-12-05: Professor vocabulary workflow (sess-professor-vocabulary) —
+  consensus Resolved (5 roles, 1 round + operator clarification round);
+  landed annex `professor-vocabulary` 0.1.0 + `learning-process` 0.11.0
+  pointer + `glossary` 0.15.1 clause; BLG-sess-pro-2 resolved. Operator
+  rulings in clarification round: ledger shares the journal audit horizon
+  (no independent clock, 90-day figure removed); active-run enum append-only
+  with no mid-run retirement at all (dwell-time floor deleted, retired-value
+  reject code deleted, null-vs-retired moot by construction); no external
+  regulatory retention assumed. Consensus: per-course hard cap 6 uniform
+  across modes, no override; combined certification criterion with per-value
+  load gate and dual-empty whole-enum reject; provenance {value,
+  criterion_ref, timestamp} bound by location; drift monitor advisory-only;
+  templates non-normative; no project-wide findings survived adjudication
 
 - 2026-12-05: Technician retention dynamics S-C (sess-technician-retention-
   dynamics) — consensus Resolved (5 roles, 1 round + operator clarification

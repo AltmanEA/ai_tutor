@@ -1,3 +1,4 @@
+<!-- CHANGES v0.15.1: Error category entry gains professor-vocabulary governance cross-reference (consensus sess-professor-vocabulary) -->
 <!-- CHANGES v0.15.0: Add brief review, purpose flag, explain-farming bound terms (consensus sess-docent-explain-contract) -->
 <!-- CHANGES v0.14.0: Add step evidence token, error category, retention class terms per sess-progress-storage-v2 -->
 <!-- CHANGES v0.13.0: Add item bank, ticket, announced set terms (consensus sess-s2-item-bank, operator approve 2026-12-02) -->
