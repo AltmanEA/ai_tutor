@@ -1,6 +1,6 @@
 # Learning Process
 id: learning-process
-Version: 0.9.0
+Version: 0.10.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/learning-process.changes.md
@@ -200,6 +200,7 @@ a proportionate floor, not the exam's hash chain: monotonic step ordering, a
 `version_token` the Docent validates before acting, and a per-step count-once
 checksum. The write-boundary acceptance contract for these records is the
 `technician-write-gates` annex; the read-path (`version_token`) contract is the
-`technician-read-path` annex; retention dynamics remain a separate Technician
-contract (planned).
+`technician-read-path` annex; the retention-dynamics and lifecycle contract
+(computation, purge, retired-identifier horizon, calibration boundaries) is the
+`technician-retention-dynamics` annex.
 

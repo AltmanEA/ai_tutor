@@ -77,7 +77,8 @@
 - related_subjects: SUBJ-003
 - severity: low
 - impact: Course-end purge and audit reads lack defined horizon
-- status: open
+- status: resolved
+- note: Resolved 2026-12-05 by consensus sess-technician-retention-dynamics (map decoupled from purge — no personal data; horizon = later of post-purge audit-window close and course end plus one post-course audit-review term, length operational config non-null before pilot; four-phase lookup, self-contained reject codes; KM rename ids share horizon; landed annex technician-retention-dynamics 0.1.0 §6, operator approve 2026-12-05).
 - justification_hash: sha256:4103026c59f068589dff1221afb10b37bde5288fe974da124016aa1b8ea10882
 
 
@@ -87,7 +88,8 @@
 - related_subjects: SUBJ-003
 - severity: medium
 - impact: Legit building-block senses starve; repetition misdirected
-- status: open
+- status: resolved
+- note: Resolved 2026-12-05 by consensus sess-technician-retention-dynamics (per-sense diminishing counter resets on verified successful retrieval with cross-item independence guard; no floor, no retroactive propagation; landed annex technician-retention-dynamics 0.1.0 §3, operator approve 2026-12-05).
 - justification_hash: sha256:d7b2a3578dc4e644f7f6c27a4169c4b1fd7075821079607022bdae22b033758c
 
 

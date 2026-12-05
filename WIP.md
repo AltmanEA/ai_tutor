@@ -16,34 +16,34 @@
      annex spec `docent-explain` 0.1.0 (operator decision: annex over
      §7.3-ceiling growth); contract-text items (auditable-vs-promise
      enumeration, farm-detection-limits paragraph) shipped in it
-6. [ ] Technician contracts (OQ-6) — decomposed 2026-12-05 into three
-     Council sessions: **S-A write-gates → S-B read-path → S-C dynamics**
-     (S-A done 2026-12-05, S-B done 2026-12-05; task block S-C below);
-     carried: AI-3 of sess-retention-level, AI-2 of
-     sess-progress-storage-v2 and sess-docent-explain-contract, BLG-sess-doc-2,
-     BLG-sess-pro-3, OQ-11 (BLG-sess-pro-1 resolved by S-B 2026-12-05)
+6. [x] Technician contracts (OQ-6) — trio complete 2026-12-05:
+      **S-A write-gates, S-B read-path, S-C retention-dynamics** all landed
+      as annexes 0.1.0 with pointers from learning-process (now 0.10.0);
+      carried items all closed: AI-3 sess-retention-level, AI-2
+      sess-progress-storage-v2 / sess-docent-explain-contract,
+      BLG-sess-doc-2, BLG-sess-pro-1/3 resolved; OQ-11 disposed via
+      technician-retention-dynamics 0.1.0 §7 (consensus initial values)
 7. [ ] Professor vocabulary workflow (AI-4): initial ≤6-value behavioural
      error enum + extension/certification path (ties BLG-sess-pro-2)
 8. [ ] Guide pin sync: guide-exam / guide-material-format / principles
-     re-pin to learning-process 0.8.0, glossary 0.15.0, project-concept
+     re-pin to learning-process 0.10.0, glossary 0.15.0, project-concept
      0.16.3 (guide-stale advisory currently 8 findings)
 
-## Technician retention dynamics & lifecycle (S-C, 2026-12-05)
+## Calibration telemetry (planned work, 2026-12-05)
 
-depends-on: Technician read-path
+depends-on: technician-retention-dynamics (done 2026-12-05 — annex 0.1.0 §8
+fixes the concept boundaries: new purpose, aggregate-only k>=5, firewall,
+consumer-of-derived-state, adaptation boundary, parameter provenance)
 
-1. [ ] Council session — retention level computation from step evidence:
-     refresh increment, capped explanation increment, diminishing-refresh
-     invariant implementation (docent-explain §4), course-end purge vs sense
-     retirement lifecycle
-2. [ ] Resolve BLG-sess-doc-2 (diminishing-refresh cap floor for generic
-     base senses)
-3. [ ] Resolve BLG-sess-pro-3 (horizon for retired atom_id in the Technician
-     namespace map)
-4. [ ] OQ-6 magnitude decisions (decay curve shape, caps/windows,
-     consecutive-substitution farm threshold, practice-switch N) + OQ-11
-     familiarity threshold — per magnitude: fix now vs operational-config
-5. [ ] Approved changeset landed via Documentation Worker
+1. [ ] Design session — telemetry mechanism: per-student calibration
+     signals (time-to-familiarity, decay-crossing rate, failure-run length,
+     base-sense review frequency) and cross-student aggregate pipeline
+     within the annex §8 boundaries
+2. [ ] Define pilot-entry validation: baseline values (threshold 0.7,
+     practice-switch N 3, spacing 2) checked against first-test telemetry;
+     Professor-default credibility audit (D-6 framing indistinguishability)
+3. [ ] Decide aggregation retention basis for surviving course-end purge
+     (annex §8 permits; payload form to confirm)
 
 ## Session conventions
 
@@ -53,6 +53,21 @@ depends-on: Technician read-path
   external actors are permitted; external workflows are not.
 
 ## Archived
+
+- 2026-12-05: Technician retention dynamics S-C (sess-technician-retention-
+  dynamics) — consensus Resolved (5 roles, 1 round + operator clarification
+  round); landed annex `technician-retention-dynamics` 0.1.0 +
+  `learning-process` 0.10.0 pointer; BLG-sess-doc-2 resolved (verified-
+  success diminishing-counter reset with cross-item independence guard, no
+  floor, no retroactive propagation); BLG-sess-pro-3 resolved (namespace map
+  decoupled from purge, horizon = later of audit-window close and course end
+  + post-course audit term); level = fold with lazy decay + pinned-instant
+  auditor replay; purge atomic-effective-at-horizon, Professor-authenticated
+  only, journaled, level destroyed with evidence, honest loss; operator
+  rulings: consensus initial values 0.7 / N=3 / spacing 2 + telemetry
+  validation from first tests (mechanism -> WIP), term notion in annex /
+  length config, exam self-contained, purge open-step accepted residual;
+  telemetry boundaries concept-fixed (annex section 8); BLG-new-1/2 dismissed
 
 - 2026-12-05: Technician read-path S-B (sess-technician-read-path) —
   consensus Resolved; landed annex `technician-read-path` 0.1.0 +
