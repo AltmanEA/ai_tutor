@@ -18,34 +18,15 @@
      enumeration, farm-detection-limits paragraph) shipped in it
 6. [ ] Technician contracts (OQ-6) — decomposed 2026-12-05 into three
      Council sessions: **S-A write-gates → S-B read-path → S-C dynamics**
-     (task blocks below); carried: AI-3 of sess-retention-level, AI-2 of
+     (S-A done 2026-12-05, S-B done 2026-12-05; task block S-C below);
+     carried: AI-3 of sess-retention-level, AI-2 of
      sess-progress-storage-v2 and sess-docent-explain-contract, BLG-sess-doc-2,
-     BLG-sess-pro-1/3, OQ-11
+     BLG-sess-pro-3, OQ-11 (BLG-sess-pro-1 resolved by S-B 2026-12-05)
 7. [ ] Professor vocabulary workflow (AI-4): initial ≤6-value behavioural
      error enum + extension/certification path (ties BLG-sess-pro-2)
 8. [ ] Guide pin sync: guide-exam / guide-material-format / principles
      re-pin to learning-process 0.8.0, glossary 0.15.0, project-concept
      0.16.3 (guide-stale advisory currently 8 findings)
-
-## Technician read-path (S-B, 2026-12-05)
-
-depends-on: Technician write-gates (done 2026-12-05 — annex
-`technician-write-gates` 0.1.0 landed; its §2 gate chain, §7 derived counter
-and §8 journal are the S-B write-side givens; carried: AI-4 confirm no S-A
-decision assumed a read-path token field)
-
-1. [ ] Council session — mastery picture as pure function: contract
-     f(levels, evidence, km) (repetition queue, staleness, weak-item clusters;
-     no new stored categories), drift-check on query (checksum recompute,
-     never second truth), version_token issuance + validation, cache
-     invalidation (input-hash, atomic with append and KM structural edits),
-     alias-resolved activation-trace query, step-count spacing measure,
-     computable_exhausted ownership
-2. [ ] Resolve BLG-sess-pro-1 (version_token unresolvable policy:
-     abort/degrade/defer) — layer-1 floor unenforceable without it
-3. [ ] Coordinate WIP item 7 boundary: which error kinds are mechanically
-     derivable is the Technician contract; the enum itself is Professor-owned
-4. [ ] Approved changeset landed via Documentation Worker
 
 ## Technician retention dynamics & lifecycle (S-C, 2026-12-05)
 
@@ -72,6 +53,18 @@ depends-on: Technician read-path
   external actors are permitted; external workflows are not.
 
 ## Archived
+
+- 2026-12-05: Technician read-path S-B (sess-technician-read-path) —
+  consensus Resolved; landed annex `technician-read-path` 0.1.0 +
+  `learning-process` 0.9.0 pointer; BLG-sess-pro-1 resolved (layered
+  failed-validation: stale act forbidden + single silent fresh re-read,
+  second failure = ordinary step abort); three derivations kept distinct
+  (checksum / input-hash / version_token={hash, last step_id}); journal
+  carries validation events, both attempts, consistency-not-authentication
+  bound; alias edits never retro-edit stored records; promise-bound
+  read-side uniformity; operator rulings: one re-read / both entries /
+  fix retro-edit ban in contract; BLG-new-1 dismissed (carrier + bound ship
+  in annex §7)
 
 - 2026-12-05: Technician write-gates S-A (sess-technician-write-gates) —
   consensus Resolved; landed annex `technician-write-gates` 0.1.0 +

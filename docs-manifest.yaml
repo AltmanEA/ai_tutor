@@ -142,7 +142,7 @@ documents:
   - id: learning-process
     path: docs/spec/learning-process/index.md
     title: Learning Process
-    version: 0.8.0
+    version: 0.9.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -181,6 +181,15 @@ documents:
     abstraction: conceptual
     type: spec
     changelog-path: CHANGELOGS/project-concept.changes.md
+
+  - id: technician-read-path
+    path: docs/spec/technician-read-path/index.md
+    title: Technician Read-Path
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/technician-read-path.changes.md
 
   - id: technician-write-gates
     path: docs/spec/technician-write-gates/index.md

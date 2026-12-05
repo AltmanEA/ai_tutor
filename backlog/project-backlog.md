@@ -56,7 +56,8 @@
 - related_subjects: SUBJ-005
 - severity: medium
 - impact: Layer-1 integrity floor unenforceable on token failure
-- status: open
+- status: resolved
+- note: Resolved 2026-12-05 by consensus sess-technician-read-path (layered failed-validation policy: stale act forbidden, single silent fresh re-read, second failure = ordinary step abort; landed annex technician-read-path 0.1.0 §3, operator approve 2026-12-05).
 - justification_hash: sha256:715e9321a4c6fa70e811e7c4a7023cced02aad06fae39bd2fb9174a30c9900e1
 
 
