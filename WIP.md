@@ -38,10 +38,12 @@ depends-on: (none; run first of the Technician trio)
      re-offer counter {student, item, sense} with Professor-set ceiling
 2. [ ] Decide BLG-sess-tec-1 / BLG-sess-tec-2 disposition (technician-track
      findings) or explicitly defer — boundary litmus check first
-3. [ ] Operator placement decision pre-brief: annex structure for Technician
-     contracts (precedent docent-explain / examiner-contract, Abstraction:
-     format) — learning-process is at the 200-line ceiling; one annex vs
-     one-per-session
+3. [x] Placement decided 2026-12-05 (operator): **three annexes, one per
+     session** (precedents examiner-contract / docent-explain, Abstraction:
+     format). Anti-stub rule: no annex below ~40 content lines — a thin S-A
+     lands inside the S-B document at that same approve. `learning-process`
+     keeps §4 stored-inventory ownership + pointers only (175/200 content
+     lines, 25 headroom)
 4. [ ] Approved changeset landed via Documentation Worker
 
 ## Technician read-path (S-B, 2026-12-05)
