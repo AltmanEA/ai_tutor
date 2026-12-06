@@ -1,3 +1,4 @@
+<!-- CHANGES v0.16.4: Pointer to material-authoring for deferred authoring tools (consensus sess-material-authoring-principles) -->
 <!-- CHANGES v0.16.3: Annotate OQ-4 (identity anchor immunity) and OQ-6 (deferred storage parameters) per sess-progress-storage-v2 -->
 <!-- CHANGES v0.16.2: Close OQ-12: bank supplements Docent items, pointer to item-bank (consensus sess-s2-item-bank, operator approve 2026-12-02) -->
 <!-- CHANGES v0.16.1: OQ-10 remainder closed 2026-12-02: grade derivation defined by grading-model sections 2-4 (consensus sess-s1-grading-model, operator approve 2026-12-02) -->

@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.16.0
+Version: 0.17.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -145,9 +145,17 @@ Material hierarchy: lecture → topic → segment → atom.
   separation from the Docent. See: `exam` §2.
 - **Assistant** (Ассистент) — An AI agent that helps the Professor prepare
   materials: drafts of definitions, examples and assignments, an
-  approximate study order.
+  approximate study order. In authoring it performs all non-algorithmizable
+  work and never writes material files directly. See: `material-authoring`.
 - **Technician** (Лаборант) — Software that performs well-algorithmizable
-  tasks in aid of the Assistant and the Docent.
+  tasks in aid of the Assistant and the Docent; in authoring it is the sole
+  writer of material files. See: `material-authoring`.
+- **authoring mode** (режим создания материалов) — The provenance class of
+  a material-authoring run: mode A, from scratch step by step with the
+  Professor; mode B, derived from the materials of an already existing
+  course, requiring pre-merge link closure and namespace clash detection.
+  Both share the invariants of `material-authoring` §4; each is
+  detailized in its own Council session. See: `material-authoring`.
 
 ## 6. Projects and participants
 

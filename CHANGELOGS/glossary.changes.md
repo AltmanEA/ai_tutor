@@ -1,3 +1,4 @@
+<!-- CHANGES v0.17.0: Add authoring mode term; Assistant/Technician authoring-role clauses (consensus sess-material-authoring-principles) -->
 <!-- CHANGES v0.16.0: consensus sess-calibration-telemetry: calibration-telemetry annex landing -->
 <!-- CHANGES v0.15.1: Error category entry gains professor-vocabulary governance cross-reference (consensus sess-professor-vocabulary) -->
 <!-- CHANGES v0.15.0: Add brief review, purpose flag, explain-farming bound terms (consensus sess-docent-explain-contract) -->

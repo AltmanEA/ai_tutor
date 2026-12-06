@@ -33,6 +33,23 @@ implementation exists yet — re-evaluate at the next session
       explainability (why a knob moved); deferred by operator directive 3,
       `calibration-telemetry` annex §4
 
+## Material authoring mode detailization (opened 2026-12-06)
+
+depends-on: consensus `sess-material-authoring-principles` (Resolved
+2026-12-06 — spec `material-authoring` 0.1.0 landed)
+
+1. [ ] AI-2: separate Council session — authoring mode A (from scratch,
+       step by step), brief cites `material-authoring` and its §6 deferred
+       items; declare deferred items it resolves
+2. [ ] AI-3: separate Council session — authoring mode B (derived from an
+       existing course); must resolve OQ-C (reject-vs-rename namespace
+       clash) and the inline-sanitization/Docent-view statement
+       (BLG-sess-mat-1)
+3. [ ] AI-4: reconciliation session fixes the Assistant↔Technician contract
+       shape + mechanisms AFTER items 1 and 2 conclude (operator ruling)
+4. [ ] Guide (RU) for material-authoring after spec matures (Spec+Guide
+       model; not shipped with 0.1.0 — awaiting mode detailization)
+
 ## Session conventions
 
 - Boundary litmus (every task brief, sess-system-boundaries D5): *does this

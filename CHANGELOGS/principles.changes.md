@@ -1,3 +1,4 @@
+<!-- CHANGES v0.7.6: Guide pin re-sync: glossary 0.17.0, project-concept 0.16.4 (sess-material-authoring-principles landing) -->
 <!-- CHANGES v0.7.5: consensus sess-calibration-telemetry: calibration-telemetry annex landing -->
 <!-- CHANGES v0.7.4: Re-pin spec_refs to learning-process 0.11.0, glossary 0.15.1, project-concept 0.16.3 (guide pin sync, WIP item 8) -->
 <!-- CHANGES v0.7.3: spec_refs re-pinned to glossary 0.13.0 / project-concept 0.16.2 (consensus sess-s2-item-bank landing, guide-stale cleared) -->

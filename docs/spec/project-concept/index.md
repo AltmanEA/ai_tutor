@@ -1,6 +1,6 @@
 # ai_tutor Project Concept
 id: project-concept
-Version: 0.16.3
+Version: 0.16.4
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/project-concept.changes.md
@@ -76,7 +76,9 @@ open questions (§6).
 
 Deferred to later Council sessions: material format and marker
 specification; role prompts and skill specifications; the progress and
-control-step specification; material authoring and validation tools;
+control-step specification; material authoring and validation tools
+(principle model landed in `material-authoring`; the Assistant↔Technician
+contract deferred to its reconciliation session);
 the Technician's subcommand contracts, audit-journal format, and memory-
 dynamics parameters (the form itself is decided: a deterministic CLI
 tooling package, §3 and `learning-process` §2; an MCP transport stays an optional future
