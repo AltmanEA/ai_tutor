@@ -1,6 +1,6 @@
 # Glossary
 id: glossary
-Version: 0.15.1
+Version: 0.16.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/glossary.changes.md
@@ -124,6 +124,12 @@ Material hierarchy: lecture → topic → segment → atom.
   suspends the familiarity gate only; substitution recording, deferred
   disclosure and the hazardous-term ban still apply. See:
   `learning-process` §3.
+- **calibration telemetry** (калибровочная телеметрия) — A read-only
+  consumer of derived learning-process state serving per-student adaptation
+  (spacing and practice-switch only) and cross-student aggregate statistics;
+  it never writes the canonical inventory, and its aggregates live and die
+  with the course. See `technician-retention-dynamics`
+  (Calibration telemetry boundaries); mechanism: `calibration-telemetry`.
 
 ## 5. Roles
 

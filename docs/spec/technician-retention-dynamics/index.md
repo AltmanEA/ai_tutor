@@ -1,6 +1,6 @@
 # Technician Retention Dynamics
 id: technician-retention-dynamics
-Version: 0.1.0
+Version: 0.2.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/technician-retention-dynamics.changes.md
@@ -178,20 +178,22 @@ category, and leaves the behavioral error enum Professor-owned (planned).
   adaptation** and **cross-student aggregate statistics**. Cross-student
   analytics is a **new data purpose**, not derivable from the primary purpose
   of `learning-process` §4; it rests on its own purpose-limitation basis.
-- **Form**: aggregate-only (distributions, quantiles, modal frequencies)
-  with at least five bins per quantity and **k-anonymity k ≥ 5 per bin**,
-  failing bins dropped; no individual-level cross-student linkage; per-
-  student raw records discarded after aggregation; anonymization before
-  telemetry crosses the course boundary. Properly aggregated statistics are
-  no longer personal data and may survive purge on their own basis. An
-  explicit **firewall between the formative store and the telemetry
-  pipeline** binds both implementations.
+- **Form**: aggregate-only (distributions, quantiles, modal frequencies);
+  no individual-level cross-student linkage; per-student raw records
+  discarded after aggregation. **No numeric cohort or bin-count regulation is
+  fixed here** (operator directive 2026-12-05): anonymization is a
+  conditional non-personal status under human-operator judgement
+  (`calibration-telemetry` §5). Aggregates carry **no independent retention
+  basis** — they live and die with the course at course-end purge; there is
+  no survive-on-own-basis clause. An explicit **firewall between the
+  formative store and the telemetry layer** binds both implementations.
 - **Placement**: telemetry is a **consumer of derived state** — query-time
   recomputations and existing journal events — with provenance annotations,
   **never a source**; it never writes the canonical inventory
-  (`learning-process` §4). Its own logs live outside the canonical store
-  (implementation). Collection is fire-and-forget, zero Student-visible
-  latency.
+  (`learning-process` §4); its own logs live outside the canonical store
+  (implementation). The collection mode, firewall surface, signal set,
+  validation slice and telemetry auditable-vs-promise split are the
+  `calibration-telemetry` annex.
 - **Anti-profiling**: parameter-fit aggregates permissible; any metric
   enabling reconstruction of an individual cognitive profile, behavioral
   clustering, or proxy labels is prohibited (`learning-process` §1 ban).
@@ -200,7 +202,9 @@ category, and leaves the behavioral error enum Professor-owned (planned).
   are monotonic, bounded by the §7 floors, interpolated gradually across
   sessions, read from configuration. Mode availability and all else
   Professor-configured stay Professor-set (`learning-process` §3): the
-  Technician computes, the Docent decides, the Professor configures.
+  Technician computes, the Docent decides, the Professor configures. The
+  gradualness ceiling and Professor-facing explainability are deferred to a
+  separate contract (`calibration-telemetry` §4).
 - **Parameter provenance**: recomputational replay uses the parameters in
   force at the pinned instant, not current values; the reference rule is
   concept, versioning mechanics are implementation.
@@ -210,8 +214,7 @@ category, and leaves the behavioral error enum Professor-owned (planned).
 - Mechanically auditable from stored records: deterministic replay (recompute
   at pinned `t_ref` and in-force parameters reproduces levels); the
   purge-journal entry as positive proof of intentional destruction; the reset
-  rule and cross-item guard (from token `item_id` history); k-anonymity of
-  published telemetry bins.
+  rule and cross-item guard (from token `item_id` history).
 - Promise-bound (self-enforced, no forensic trace; same split as the
   write-gates and read-path uniformity rules): phased-removal invisibility —
   purge produces no Student-visible transition when retirement horizons

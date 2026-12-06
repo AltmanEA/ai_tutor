@@ -23,6 +23,15 @@ documents:
     type: spec
     changelog-path: CHANGELOGS/attempt-policy.changes.md
 
+  - id: calibration-telemetry
+    path: docs/spec/calibration-telemetry/index.md
+    title: Calibration Telemetry
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/calibration-telemetry.changes.md
+
   - id: docent-explain
     path: docs/spec/docent-explain/index.md
     title: Docent Explanation Contract
@@ -62,7 +71,7 @@ documents:
   - id: glossary
     path: docs/spec/glossary/index.md
     title: Glossary
-    version: 0.15.1
+    version: 0.16.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -80,7 +89,7 @@ documents:
   - id: guide-exam
     path: docs/guide/exam/index.md
     title: Как устроен экзамен
-    version: 0.4.1
+    version: 0.4.2
     status: draft
     abstraction: reference
     type: guide
@@ -88,11 +97,11 @@ documents:
       - id: exam
         version: 0.3.0
       - id: glossary
-        version: 0.15.1
+        version: 0.16.0
       - id: project-concept
         version: 0.16.3
       - id: learning-process
-        version: 0.11.0
+        version: 0.12.0
       - id: grading-model
         version: 0.1.1
       - id: item-bank
@@ -108,7 +117,7 @@ documents:
   - id: guide-material-format
     path: docs/guide/material-format/index.md
     title: Формат учебных материалов
-    version: 0.2.11
+    version: 0.2.12
     status: draft
     abstraction: reference
     type: guide
@@ -118,7 +127,7 @@ documents:
       - id: project-concept
         version: 0.16.3
       - id: glossary
-        version: 0.15.1
+        version: 0.16.0
     changelog-path: CHANGELOGS/guide-material-format.changes.md
 
   - id: item-bank
@@ -142,7 +151,7 @@ documents:
   - id: learning-process
     path: docs/spec/learning-process/index.md
     title: Learning Process
-    version: 0.11.0
+    version: 0.12.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -160,7 +169,7 @@ documents:
   - id: principles
     path: docs/guide/principles/index.md
     title: 'Как устроен ai_tutor: принципы'
-    version: 0.7.4
+    version: 0.7.5
     status: draft
     abstraction: reference
     type: guide
@@ -168,15 +177,15 @@ documents:
       - id: project-concept
         version: 0.16.3
       - id: glossary
-        version: 0.15.1
+        version: 0.16.0
       - id: learning-process
-        version: 0.11.0
+        version: 0.12.0
     changelog-path: CHANGELOGS/principles.changes.md
 
   - id: professor-vocabulary
     path: docs/spec/professor-vocabulary/index.md
     title: Professor Vocabulary
-    version: 0.1.0
+    version: 0.1.1
     status: draft
     abstraction: format
     type: spec
@@ -203,7 +212,7 @@ documents:
   - id: technician-retention-dynamics
     path: docs/spec/technician-retention-dynamics/index.md
     title: Technician Retention Dynamics
-    version: 0.1.0
+    version: 0.2.0
     status: draft
     abstraction: format
     type: spec

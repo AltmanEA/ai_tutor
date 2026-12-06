@@ -1,6 +1,6 @@
 # Professor Vocabulary
 id: professor-vocabulary
-Version: 0.1.0
+Version: 0.1.1
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/professor-vocabulary.changes.md
@@ -32,7 +32,8 @@ models no Professor-internal workflow (external-actor boundary,
   and no-surface phrasing obligations (`docent-explain` §6); the write gate
   chain (`technician-write-gates`); read-path derivations
   (`technician-read-path` §3); telemetry pipeline mechanics
-  (`technician-retention-dynamics` §8); the Professor's authoring process
+  (`technician-retention-dynamics` §8, `calibration-telemetry`); the
+  Professor's authoring process
   (external workflow, not modelled); config formats and authoring UI
   (implementation).
 
@@ -169,12 +170,13 @@ models no Professor-internal workflow (external-actor boundary,
   (stated at the contract, not only in prose, per the shared-substrate
   risk), alongside `learning-process` §4's formative-only inventory.
 - **Telemetry**: error-kind distributions are consumer-side aggregates
-  under `technician-retention-dynamics` §8 — aggregate-only, k-anonymity
-  floor applies to category bins (bins below the floor are dropped, so
-  vocabulary revisions cannot leak through bin sizes). The **drift
-  monitor** for the §3 residual is a human-reviewed advisory report over
-  those aggregates producing alerts, never automatic adaptation (§8
-  adaptation remains restricted to spacing and practice-switch).
+  under `technician-retention-dynamics` §8 and `calibration-telemetry` §5 —
+  aggregate-only; bin granularity and leak-prevention (vocabulary revisions
+  must not be inferable from bin sizes) rest on the conditional non-personal
+  clause and human-operator judgement of `calibration-telemetry` §5, not on a
+  numeric floor. The **drift monitor** for the §3 residual is a human-reviewed
+  advisory report over those aggregates producing alerts, never automatic
+  adaptation (§8 adaptation remains restricted to spacing and practice-switch).
 - **Template libraries** (pre-approved illustrative value sets by domain)
   are **non-normative guidance**: copying a template value exempts
   nothing — every value passes §3 at load. There is no
@@ -191,8 +193,7 @@ three-field provenance record per loaded value, with `criterion_ref`
 verifiable against the spec clause index; the derivation-input exclusion of
 §4 (enumeration check against the read-path derivation list); the
 append-only invariant within a run (journal shows additions only, no
-removals); the single reject code `out_of_enum`; k-anonymity of published
-category bins.
+removals); the single reject code `out_of_enum`.
 
 Promise-bound (self-enforced, no forensic trace; same split as
 `docent-explain` §7 and the read-path uniformity rules): the Professor's

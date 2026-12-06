@@ -1,3 +1,4 @@
+<!-- CHANGES v0.16.0: consensus sess-calibration-telemetry: calibration-telemetry annex landing -->
 <!-- CHANGES v0.15.1: Error category entry gains professor-vocabulary governance cross-reference (consensus sess-professor-vocabulary) -->
 <!-- CHANGES v0.15.0: Add brief review, purpose flag, explain-farming bound terms (consensus sess-docent-explain-contract) -->
 <!-- CHANGES v0.14.0: Add step evidence token, error category, retention class terms per sess-progress-storage-v2 -->

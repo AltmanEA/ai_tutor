@@ -1,3 +1,4 @@
+<!-- CHANGES v0.2.12: consensus sess-calibration-telemetry: calibration-telemetry annex landing -->
 <!-- CHANGES v0.2.11: Re-pin spec_refs to glossary 0.15.1, project-concept 0.16.3 (guide pin sync, WIP item 8) -->
 <!-- CHANGES v0.2.10: spec_refs re-pinned to glossary 0.13.0 / project-concept 0.16.2 (consensus sess-s2-item-bank landing, guide-stale cleared) -->
 <!-- CHANGES v0.2.9: spec_refs re-pinned to project-concept 0.16.1 (grading-model landing, consensus sess-s1-grading-model) -->

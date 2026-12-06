@@ -35,21 +35,41 @@
      learning-process 0.11.0, glossary 0.15.1, project-concept 0.16.3;
      all 8 guide-stale findings cleared
 
-## Calibration telemetry (planned work, 2026-12-05)
+## Calibration telemetry (sess-calibration-telemetry, 2026-12-05)
 
 depends-on: technician-retention-dynamics (done 2026-12-05 — annex 0.1.0 §8
 fixes the concept boundaries: new purpose, aggregate-only k>=5, firewall,
 consumer-of-derived-state, adaptation boundary, parameter provenance)
 
-1. [ ] Design session — telemetry mechanism: per-student calibration
-     signals (time-to-familiarity, decay-crossing rate, failure-run length,
-     base-sense review frequency) and cross-student aggregate pipeline
-     within the annex §8 boundaries
+1. [x] Design session (consensus Resolved; on-demand recomputation, signals
+      failure-run-length + decay-crossing-rate survive, time-to-familiarity
+      conditional on KM timestamp interface, frequency-base-sense-review FULLY
+      rejected [operator ruling Conflict B], provenance via config-diffs,
+      validation by human-operator with no numeric gates [operator ruling
+      Conflict A removed n>=15 and structural feature-combination gate];
+      workspace sessions/sess-calibration-telemetry/consensus-doc.md;
+      landed via item 4, 2026-12-06)
 2. [ ] Define pilot-entry validation: baseline values (threshold 0.7,
-     practice-switch N 3, spacing 2) checked against first-test telemetry;
-     Professor-default credibility audit (D-6 framing indistinguishability)
-3. [ ] Decide aggregation retention basis for surviving course-end purge
-     (annex §8 permits; payload form to confirm)
+      practice-switch N 3, spacing 2) checked against first-test telemetry;
+      Professor-default credibility audit (D-6 framing indistinguishability)
+      BLOCKER: needs first pilot telemetry runs (not yet available);
+      validation framework defined this session, comparison + D-6 audit deferred
+3. [x] Aggregation retention basis resolved by operator directive 2:
+      aggregates do NOT survive course-end purge on an independent basis —
+      they live and die with the course; annex §8 "may survive purge" reversed;
+      k>=5 / >=5-bins numeric form removed (directive 1). LANDING PENDING item 4
+4. [x] Land spec changes via Documentation Worker — landed 2026-12-06: annex
+      `calibration-telemetry` 0.1.0 + `technician-retention-dynamics` 0.2.0
+      (§8 boundaries revised: k>=5/>=5-bins and survive-on-own-basis removed,
+      pointer to annex), `learning-process` 0.12.0 pointer, `glossary` 0.16.0
+      (term calibration telemetry), `professor-vocabulary` 0.1.1 (minimal
+      k-anon sync, operator ruling), guides re-pinned (guide-exam 0.4.2,
+      guide-material-format 0.2.12, principles 0.7.5)
+5. [ ] AI-1: verify knowledge model exposes timestamp-of-first-inclusion read
+      interface; time-to-familiarity survives only if yes, else rejected
+6. [ ] AI-2: separate session — adaptation gradualness ceiling (spacing/N
+      per-session change cap) + explainability (Professor sees why a knob
+      moved); deferred by operator directive 3
 
 ## Session conventions
 

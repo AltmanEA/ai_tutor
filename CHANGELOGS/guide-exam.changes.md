@@ -1,3 +1,4 @@
+<!-- CHANGES v0.4.2: consensus sess-calibration-telemetry: calibration-telemetry annex landing -->
 <!-- CHANGES v0.4.1: Re-pin spec_refs to learning-process 0.11.0, glossary 0.15.1, project-concept 0.16.3 (guide pin sync, WIP item 8) -->
 <!-- CHANGES v0.4.0: add evidence-record/attempt-policy/examiner-contract spec_refs pins; new section on evidence immutability (append-only hash chain, correction records, sanitization gate, audit channel) -->
 <!-- CHANGES v0.3.0: S5 sync: informing externalized, evidence bundle and attempt-policy prose realigned (consensus sess-s5-admin-notification) -->
