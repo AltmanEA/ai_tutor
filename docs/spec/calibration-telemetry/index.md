@@ -1,6 +1,6 @@
 # Calibration Telemetry
 id: calibration-telemetry
-Version: 0.1.0
+Version: 0.1.1
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/calibration-telemetry.changes.md
@@ -52,12 +52,22 @@ format (implementation).
   decayed level crosses below the familiarity threshold between steps over the
   wall-clock base (docs/spec/technician-retention-dynamics/index.md §4). Relevance is stronger
   for the spacing knob than for the practice-switch counter.
-- **time-to-familiarity** is **conditional**: the elapsed wall-clock from a
-  sense's first inclusion to its level first crossing the familiarity
-  threshold. It survives **only if** the knowledge model exposes a readable
-  first-inclusion timestamp on the read path; absent that interface it is
-  **rejected** (a hidden seam over non-stored state is prohibited, docs/spec/technician-retention-dynamics/index.md §8). Its
-  fate is tracked as a task action item, not decided by assumption.
+- **time-to-familiarity** is **rejected outright** (AI-1 verification,
+  2026-12-06, closing the pre-agreed conditional): the elapsed wall-clock
+  from a sense's first inclusion to its level first crossing the familiarity
+  threshold has no computable source. The knowledge model is static
+  curriculum structure and carries no time concept of any kind, so it
+  exposes no readable first-inclusion timestamp; the canonical store keeps
+  no inclusion event and no wall-clock beyond step tokens
+  (docs/spec/technician-retention-dynamics/index.md §2). A surrogate
+  anchored to the first `sense_id` in the monotonic `step_id` stream was
+  considered and rejected: purge and retirement horizons
+  (docs/spec/technician-retention-dynamics/index.md §5) truncate token
+  history, silently degrading the measure to "elapsed from earliest
+  surviving token" — corruption indistinguishable from truth, feeding
+  adaptation knobs; an explicit rejection is safer than a mis-measured
+  calibration input. A hidden seam over non-stored state is prohibited in
+  any case (docs/spec/technician-retention-dynamics/index.md §8).
 - **base-sense review frequency** is **rejected outright**: not computed, not
   surfaced. Rationale (consensus, all roles): confounded by curricular
   composition rather than student forgetting, adjacent to proxy profiling

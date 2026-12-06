@@ -26,7 +26,7 @@ documents:
   - id: calibration-telemetry
     path: docs/spec/calibration-telemetry/index.md
     title: Calibration Telemetry
-    version: 0.1.0
+    version: 0.1.1
     status: draft
     abstraction: format
     type: spec

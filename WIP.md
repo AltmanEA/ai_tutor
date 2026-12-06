@@ -65,8 +65,12 @@ consumer-of-derived-state, adaptation boundary, parameter provenance)
       (term calibration telemetry), `professor-vocabulary` 0.1.1 (minimal
       k-anon sync, operator ruling), guides re-pinned (guide-exam 0.4.2,
       guide-material-format 0.2.12, principles 0.7.5)
-5. [ ] AI-1: verify knowledge model exposes timestamp-of-first-inclusion read
-      interface; time-to-familiarity survives only if yes, else rejected
+5. [x] AI-1 — verified 2026-12-06: knowledge model (static curriculum, no
+      time concept) exposes no first-inclusion timestamp; surrogate
+      token-history anchor rejected on purge-truncation honesty risk —
+      time-to-familiarity REJECTED outright per pre-agreed else-branch;
+      synced in calibration-telemetry 0.1.1 (finding:
+      sessions/sess-calibration-telemetry/ai1-finding.md)
 6. [ ] AI-2: separate session — adaptation gradualness ceiling (spacing/N
       per-session change cap) + explainability (Professor sees why a knob
       moved); deferred by operator directive 3
