@@ -1,79 +1,37 @@
 # WIP
 
-## Retention level concept (sess-retention-level, 2026-11-30)
+## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)
 
-1. [x] Council session (fallback, 5 roles) — consensus: retention level is
-     the per-sense value of progress; channels, guards, visibility decided
-     at idea level
-2. [x] Approved changeset landed: learning-process 0.2.0, glossary 0.5.0,
-     project-concept 0.10.0
-3. [x] BLG-sess-ret-1 promoted to backlog (operator APPROVE)
-4. [x] Russian guides updated: principles 0.4.0 (retention-level prose,
-     learning-process added to spec_refs), guide-material-format 0.2.2
-     (spec_refs re-pinned); all guide-stale cleared
-5. [x] Docent skill contract (docent-explain): consolidation-frame phrasing,
-     prerequisite pre-check, farming bound (AI-2) — landed 2026-12-04 as
-     annex spec `docent-explain` 0.1.0 (operator decision: annex over
-     §7.3-ceiling growth); contract-text items (auditable-vs-promise
-     enumeration, farm-detection-limits paragraph) shipped in it
-6. [x] Technician contracts (OQ-6) — trio complete 2026-12-05:
-      **S-A write-gates, S-B read-path, S-C retention-dynamics** all landed
-      as annexes 0.1.0 with pointers from learning-process (now 0.10.0);
-      carried items all closed: AI-3 sess-retention-level, AI-2
-      sess-progress-storage-v2 / sess-docent-explain-contract,
-      BLG-sess-doc-2, BLG-sess-pro-1/3 resolved; OQ-11 disposed via
-      technician-retention-dynamics 0.1.0 §7 (consensus initial values)
-7. [x] Professor vocabulary workflow (AI-4) — landed 2026-12-05 as annex
-     `professor-vocabulary` 0.1.0 (pointer from learning-process 0.11.0 §4,
-     glossary 0.15.1 clause); BLG-sess-pro-2 resolved. Hard cap 6 per-course
-     no override; certification = structure-visible-reference + banned-term
-     lexicon (per-value gate); derivation-input exclusion (category inert for
-     delivery); active-run append-only + between-run re-certified revision;
-     lifecycle = course purge, ledger on journal horizon
-8. [x] Guide pin sync — landed 2026-12-05: guide-exam 0.4.1,
-     guide-material-format 0.2.11, principles 0.7.4 re-pinned to
-     learning-process 0.11.0, glossary 0.15.1, project-concept 0.16.3;
-     all 8 guide-stale findings cleared
+depends-on: calibration telemetry contract (closed 2026-12-06 — annex
+`calibration-telemetry` 0.1.1 + `technician-retention-dynamics` 0.2.0 landed,
+commits 049e0a7 / 126719b)
 
-## Calibration telemetry (sess-calibration-telemetry, 2026-12-05)
+BLOCKER: items 2-4 require first pilot telemetry runs; no Technician/telemetry
+implementation exists yet — re-evaluate at the next session
 
-depends-on: technician-retention-dynamics (done 2026-12-05 — annex 0.1.0 §8
-fixes the concept boundaries: new purpose, aggregate-only k>=5, firewall,
-consumer-of-derived-state, adaptation boundary, parameter provenance)
-
-1. [x] Design session (consensus Resolved; on-demand recomputation, signals
-      failure-run-length + decay-crossing-rate survive, time-to-familiarity
-      conditional on KM timestamp interface, frequency-base-sense-review FULLY
-      rejected [operator ruling Conflict B], provenance via config-diffs,
-      validation by human-operator with no numeric gates [operator ruling
-      Conflict A removed n>=15 and structural feature-combination gate];
-      workspace sessions/sess-calibration-telemetry/consensus-doc.md;
-      landed via item 4, 2026-12-06)
-2. [ ] Define pilot-entry validation: baseline values (threshold 0.7,
-      practice-switch N 3, spacing 2) checked against first-test telemetry;
-      Professor-default credibility audit (D-6 framing indistinguishability)
-      BLOCKER: needs first pilot telemetry runs (not yet available);
-      validation framework defined this session, comparison + D-6 audit deferred
-3. [x] Aggregation retention basis resolved by operator directive 2:
-      aggregates do NOT survive course-end purge on an independent basis —
-      they live and die with the course; annex §8 "may survive purge" reversed;
-      k>=5 / >=5-bins numeric form removed (directive 1). LANDING PENDING item 4
-4. [x] Land spec changes via Documentation Worker — landed 2026-12-06: annex
-      `calibration-telemetry` 0.1.0 + `technician-retention-dynamics` 0.2.0
-      (§8 boundaries revised: k>=5/>=5-bins and survive-on-own-basis removed,
-      pointer to annex), `learning-process` 0.12.0 pointer, `glossary` 0.16.0
-      (term calibration telemetry), `professor-vocabulary` 0.1.1 (minimal
-      k-anon sync, operator ruling), guides re-pinned (guide-exam 0.4.2,
-      guide-material-format 0.2.12, principles 0.7.5)
-5. [x] AI-1 — verified 2026-12-06: knowledge model (static curriculum, no
-      time concept) exposes no first-inclusion timestamp; surrogate
-      token-history anchor rejected on purge-truncation honesty risk —
-      time-to-familiarity REJECTED outright per pre-agreed else-branch;
-      synced in calibration-telemetry 0.1.1 (finding:
-      sessions/sess-calibration-telemetry/ai1-finding.md)
-6. [ ] AI-2: separate session — adaptation gradualness ceiling (spacing/N
-      per-session change cap) + explainability (Professor sees why a knob
-      moved); deferred by operator directive 3
+1. [ ] Prerequisite (implementation work, outside documentation scope):
+      Technician read-path recomputation of the surviving signals
+      (`failure-run-length`, `decay-crossing-rate`) + telemetry slices per
+      `calibration-telemetry` annex §6; first pilot course run(s) producing
+      real step evidence tokens
+2. [ ] Operator-observed baseline-validation slice: judge the consensus
+      initial values (`technician-retention-dynamics` §7: familiarity
+      threshold 0.7, practice-switch N 3, spacing interval 2) against
+      telemetry slices from pilot runs — human-operator judgement only,
+      no numeric gates (operator directive 1, 2026-12-05)
+3. [ ] D-6 credibility audit: Professor-default framing indistinguishability
+      over the telemetry slices actually exposed; aggregates remain under the
+      conditional non-personal clause of `calibration-telemetry` §5 — verify
+      no per-student linkage is observable in the slices
+4. [ ] Land the outcome via Documentation Worker: keep or revise
+      `technician-retention-dynamics` §7 initial values (minor bump +
+      changelog if revised; consensus session only if a boundary changes,
+      not a value)
+5. [ ] AI-2 (not pilot-dependent — may be scheduled earlier): separate
+      Council session on adaptation gradualness ceiling (per-session change
+      cap for the spacing and practice-switch knobs) + Professor-facing
+      explainability (why a knob moved); deferred by operator directive 3,
+      `calibration-telemetry` annex §4
 
 ## Session conventions
 
@@ -83,6 +41,23 @@ consumer-of-derived-state, adaptation boundary, parameter provenance)
   external actors are permitted; external workflows are not.
 
 ## Archived
+
+- 2026-12-06: Calibration telemetry (sess-calibration-telemetry) — contract
+  closed: design session consensus Resolved (5 roles), landed annex
+  `calibration-telemetry` 0.1.0→0.1.1 + `technician-retention-dynamics` 0.2.0
+  (§8 k>=5/>=5-bins and survive-on-own-basis removed per operator directives
+  1-2, pointer to annex), `learning-process` 0.12.0, `glossary` 0.16.0 (term),
+  `professor-vocabulary` 0.1.1 (k-anon prose sync), guides re-pinned; AI-1
+  resolved time-to-familiarity → rejected outright (KM has no time concept;
+  surrogate anchor rejected on purge-truncation honesty risk); operator
+  rulings Conflict A (no numeric cohort gates) + Conflict B (base-sense review
+  frequency fully rejected); BLG-new-1/2 dismissed; commits 049e0a7 + 126719b.
+  Post-pilot validation + AI-2 carried to "Post-pilot calibration validation".
+- 2026-12-06: Retention level concept (sess-retention-level, opened 2026-11-30)
+  — all 8 items done: retention-level concept landed; docent-explain 0.1.0;
+  Technician trio S-A/S-B/S-C annexes 0.1.0 (write-gates, read-path,
+  retention-dynamics); professor-vocabulary 0.1.0; guide pin syncs; BLG-sess-
+  ret-1/doc-2/pro-1/2/3 resolved, OQ-6/OQ-11 disposed.
 
 - 2026-12-05: Guide pin sync (WIP item 8) — routine re-pin of three guides'
   spec_refs (learning-process 0.11.0, glossary 0.15.1, project-concept
