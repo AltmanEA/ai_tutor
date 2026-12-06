@@ -94,3 +94,33 @@
 - justification_hash: sha256:d7b2a3578dc4e644f7f6c27a4169c4b1fd7075821079607022bdae22b033758c
 
 
+## BLG-sess-mat-1
+- summary: Mode-B imported atom bodies reach Docent as opaque data unhardened
+- origin: sess-material-authoring-principles/reliability-security
+- related_subjects: SUBJ-006, SUBJ-004
+- severity: critical
+- impact: Docent display channel is a live data!=instruction path
+- status: open
+- justification_hash: sha256:527f312649fa4d60a6e175d24cdf64699675eee6a490f315e18dfa3617043226
+
+
+## BLG-sess-mat-2
+- summary: Delegation rule relies only on operator escalation for ambiguous tasks
+- origin: sess-material-authoring-principles/architect
+- related_subjects: SUBJ-001
+- severity: medium
+- impact: Mode sessions may flood or silently skip escalation
+- status: open
+- justification_hash: sha256:b184b334d2af0241de70f63413787929ae345b0e049fd7fb6d4aa610b7afec6e
+
+
+## BLG-sess-mat-3
+- summary: Deferred contract and rollback lack a per-brief resolution duty
+- origin: sess-material-authoring-principles/operations
+- related_subjects: SUBJ-003
+- severity: medium
+- impact: Mode briefs may re-invent instead of declaring resolution
+- status: open
+- justification_hash: sha256:61f86b193e0d2bb118d4174c36af0e41d2ba6c69952b67778aa2419f28cefbf3
+
+
