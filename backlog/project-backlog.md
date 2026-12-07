@@ -112,6 +112,7 @@
 - severity: medium
 - impact: Mode sessions may flood or silently skip escalation
 - status: open
+- note: Open. Contract annex material-authoring-contract 0.1.0 section 3 constrains one symptom (escalation-mid-batch: a pending escalation prevents the submission completing and never extends a staged batch past the named abandonment conditions) — consensus sess-material-authoring-reconciliation; the delegation-ambiguity principle itself is NOT re-decided.
 - justification_hash: sha256:b184b334d2af0241de70f63413787929ae345b0e049fd7fb6d4aa610b7afec6e
 
 
@@ -121,7 +122,8 @@
 - related_subjects: SUBJ-003
 - severity: medium
 - impact: Mode briefs may re-invent instead of declaring resolution
-- status: open
+- status: resolved
+- note: Resolved 2026-12-07 by consensus sess-material-authoring-reconciliation (operator approve) — duty discharged by every consuming brief (mode A, mode B, reconciliation all carried Deferred-Items Declarations) and the deferred contract itself fixed: annex material-authoring-contract 0.1.0 + material-authoring 0.4.0 (§3 batch-as-commit-unit refinement, §6 resolved, §9 pointer).
 - justification_hash: sha256:61f86b193e0d2bb118d4174c36af0e41d2ba6c69952b67778aa2419f28cefbf3
 
 

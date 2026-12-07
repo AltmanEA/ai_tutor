@@ -58,7 +58,7 @@ depends-on: consensus `sess-material-authoring-principles` (Resolved
        validation; BLG-sess-mat-1 RESOLVED via annex 2.6 residual-risk
        declaration; three-stage verification flow; foreign-link
        disposition set w/ blocking provenance; one-surface approval)
-3. [ ] AI-4: reconciliation session fixes the Assistant↔Technician contract
+3. [x] AI-4: reconciliation session fixes the Assistant↔Technician contract
        shape + mechanisms AFTER items 1 and 2 conclude (operator ruling);
        carried requirements from mode A: batch-split ergonomics at segment
        breaks, selective checkpoint-failure recovery in the staging model,
@@ -67,6 +67,17 @@ depends-on: consensus `sess-material-authoring-principles` (Resolved
        property (rename → course-wide checks over resultant namespace →
        atomic commit) as the staging-model requirement, journal carrier
        carrying per-category weak-spot annotation counts
+       (done 2026-12-07 — sess-material-authoring-reconciliation Resolved,
+       4 roles (Core + Ops Engineer), CA-3 D1–D9 all answered, 1 discussion
+       round, all support/agree; NEW annex `material-authoring-contract`
+       0.1.0: write-authority enforcement (D1=b), batch-as-commit-unit +
+       staging lifecycle + auto-discard (D2/D3/D7/D8), distinct in-repo
+       journal w/ consumer blindness + 5 event classes (D5/D6),
+       Professor-initiated idempotent trigger (D9), crash-replay residual
+       risk; parent `material-authoring` 0.3.0 → 0.4.0 (§3 refinement,
+       §6 resolved, §9 pointer); BLG-sess-mat-3 resolved, BLG-sess-mat-2
+       noted-open; §3 "correction-round commit" → batch commit landed same
+       changeset per Architect high finding)
 4. [ ] Guide (RU) for material-authoring after spec matures (Spec+Guide
        model; not shipped with 0.1.0 — awaiting mode detailization)
 

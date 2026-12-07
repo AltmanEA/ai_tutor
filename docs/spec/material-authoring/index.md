@@ -1,6 +1,6 @@
 # Material Authoring
 id: material-authoring
-Version: 0.3.0
+Version: 0.4.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/material-authoring.changes.md
@@ -31,7 +31,7 @@ both (consensus `sess-material-authoring-principles`). Domain terms:
   task neither can classify is escalated to the operator.
 - Bypass of the Technician by the Assistant writing material files
   directly is mechanically impossible, not merely discouraged. The
-  enforcement mechanism belongs to the deferred contract (§6).
+  enforcement mechanism is fixed by the contract annex (§6, §9).
 
 ## 2. Two Approval Gates
 
@@ -54,8 +54,11 @@ both (consensus `sess-material-authoring-principles`). Domain terms:
   **structured input specification** (atoms with typed markers, links,
   mandatory metadata); the Technician returns **acceptance or rejection
   with reason codes** and, on acceptance, the produced material files.
-- **Batch atomicity.** All files produced for one correction round commit
-  all-or-nothing; a partially committed round is impossible.
+- **Batch atomicity.** The batch is the commit unit: a batch lands
+  all-or-nothing; a partially committed batch is impossible. Correction
+  rounds execute inside the batch's staging lifetime — a rejected round
+  commits nothing (refined by the contract, consensus
+  `sess-material-authoring-reconciliation`).
 - **Write-gate reuse.** The material write boundary extends
   `technician-write-gates` semantics (per-token accept/reject with journal)
   and adds a batch-commit primitive above it. Introducing a parallel
@@ -65,8 +68,8 @@ both (consensus `sess-material-authoring-principles`). Domain terms:
   correction round appends one journal entry: file path(s), error scope
   (per-file / cross-file), error count, round number, and minimal
   delegation attribution (task type + delegation target). The journal
-  exists by principle; its carrier and location belong to the deferred
-  contract.
+  exists by principle; its carrier and location are fixed by the contract
+  annex (§8).
 
 ## 4. Mode-Invariant Core
 
@@ -109,17 +112,12 @@ decisions and the journal.
 
 - Assistant↔Technician contract shape and mechanisms (write-enforcement
   technology, transaction/staging model, journal carrier and location):
-  fixed in a **reconciliation session after both mode sessions conclude**
-  (operator ruling, consensus `sess-material-authoring-principles`).
-  Carried requirements from mode A (consensus `sess-material-authoring-mode-a`):
-  batch-split ergonomics at segment breaks; selective checkpoint-failure
-  recovery in the staging model; checkpoint trigger mechanism; journal
-  carrier now additionally carrying the `error_class` counts field and
-  per-category weak-spot annotation counts (annex `material-authoring-modes`).
-  Carried requirements from mode B (consensus `sess-material-authoring-mode-b`):
-  the annex pre-merge ordering property (rename → course-wide checks
-  over the resultant namespace → atomic commit) is a requirement on the
-  staging model; the staging mechanism itself is defined there, not here.
+  **resolved** in the annex `material-authoring-contract` (§9; consensus
+  `sess-material-authoring-reconciliation`) — all carried requirements of
+  the two mode consensuses landed there (batch-split ergonomics, selective
+  checkpoint recovery at batch granularity, checkpoint trigger, journal
+  `error_class` and annotation-category counts, pre-merge ordering over
+  batch-transient rename state).
 - Mode A and mode B process detailization: resolved in the annex
   `material-authoring-modes` (consensus `sess-material-authoring-mode-a`,
   consensus `sess-material-authoring-mode-b`).
@@ -152,10 +150,11 @@ decisions and the journal.
   enforcement. The corollary — the Professor likewise lacks a
   Docent-render formative preview during authoring — is an intentional
   trade-off.
-- At checkpoint failure the failing step(s) are rejected and the approved
-  remainder preserved; recovery semantics belong to the reconciliation
-  session's staging model (§6), consistent with §3 batch atomicity
-  (atomicity governs correction-round commits).
+- At checkpoint failure the failing batch(es) are rejected and the approved
+  remainder preserved (previously committed batches, untouched); the
+  staging lifecycle and discard semantics are fixed by the contract annex
+  (§6, §9), consistent with §3 batch atomicity (the batch is the commit
+  unit).
 
 ## 8. Mode Detailizations
 
@@ -180,9 +179,19 @@ The §1–§7 core above is assumed unchanged by both and nothing in the
 annex redefines it; no course is consumer-visible before the §7
 checkpoint.
 
+## 9. Contract
+
+The Assistant↔Technician contract shape and mechanisms — write-authority
+enforcement, the batch-commit primitive and staging lifecycle, the
+correction-round journal surface, the checkpoint trigger obligation, and
+the crash-and-replay residual risk — are fixed in the annex
+`material-authoring-contract` (consensus
+`sess-material-authoring-reconciliation`).
+
 ## Cross-References
 
 - `material-authoring-modes` — mode A and mode B detailizations (§8).
+- `material-authoring-contract` — the Assistant↔Technician contract (§9).
 - `glossary` §2, §5 — atoms, hierarchy, roles; authoring mode.
 - `material-format` — the grammar the Technician enforces.
 - `knowledge-model` §3–§4 — name space, links.
