@@ -1,5 +1,38 @@
 # WIP
 
+## Assistant spec track (opened 2026-12-07 from sess-assistant-spec-readiness, Resolved)
+
+depends-on: — (item 1 is the hard prerequisite gate for item 2; pilot tracks
+BLG-sess-exp-1 and post-pilot calibration do not gate either)
+
+1. [ ] AI-1 — `sess-assistant-weak-spot-typology` (prerequisite session, or
+       mode-B extension): define the mode-B typed weak-spot annotation
+       typology — minimum categories `prerequisite-gap`, `contradiction`,
+       `adversarial-phrasing`, each with criterion predicate + sub-item
+       schema; owner split binding: typology owns categories/criteria only
+       (labels and defense invariants belong to item 2); example
+       appropriateness excluded (Professor-approval dimension,
+       `material-authoring` §2); landing form (modes extension vs new
+       annex) decided at that session's propose step
+2. [ ] AI-2 — `sess-assistant-spec` (depends-on item 1): skill /
+       prompt-contract spec of the Assistant (examiner-contract shape):
+       draft-craft invariants (example appropriateness untyped, segment
+       coherence, ordering heuristics over `requires`); Professor↔Assistant
+       interaction protocol per D5 precedents with shape notes
+       (metadata-not-deltas, structured mid-batch clarification,
+       draft-quality as workload-proportionality bound); mandatory
+       threat-model + audit-design chapter per D3 (red-team corpus is its
+       artifact, coordinated with item 1; audit observables =
+       correction-round journal counts + submission payloads, not dialogue
+       telemetry); residual-risk chapter declaring the Assistant→Docent→
+       Student chain with the Professor content-approval gate as sole
+       barrier; delegatable-class list + visible bounded escalation notice
+       (BLG-sess-mat-2 clause); per-course backlog note `consumed-by`
+       disposition per item 3
+3. [x] AI-3 — backlog disposition notes applied 2026-12-07 (tec-1
+       `consumed-by: assistant-spec`; mat-2 `absorbed-by: assistant-spec
+       clause`; tec-2 unchanged adjacent)
+
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)
 
 depends-on: calibration telemetry contract (closed 2026-12-06 — annex
@@ -42,6 +75,7 @@ implementation exists yet — re-evaluate at the next session
 
 ## Archived
 
+- 2026-12-07: Assistant spec readiness (sess-assistant-spec-readiness) — Resolved (4 roles, 1 round + targeted resolution for Learning Scientist). Readiness audit for the Assistant skill/prompt-contract spec: one hard prerequisite (mode-B weak-spot typology session — categories prerequisite-gap/contradiction/adversarial-phrasing + criteria), everything else absorbed-in-spec or adjacent; BLG cluster disposition tec-1 absorbed / mat-2 absorbed-clause / tec-2 adjacent; no project-concept §6 OQ blocks; examiner-precedent audit shape transfers with Assistant observables. Carried to "Assistant spec track" AI-1/AI-2/AI-3.
 - 2026-12-07: Material authoring mode detailization (opened 2026-12-06) —
   all 4 items done: mode A (sess-material-authoring-mode-a Resolved), mode B
   (sess-material-authoring-mode-b Conditionally resolved, operator Split →
