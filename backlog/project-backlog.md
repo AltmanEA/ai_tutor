@@ -100,7 +100,8 @@
 - related_subjects: SUBJ-006, SUBJ-004
 - severity: critical
 - impact: Docent display channel is a live data!=instruction path
-- status: open
+- status: resolved
+- note: Resolved 2026-12-07 by consensus sess-material-authoring-mode-b (operator approve) — annex material-authoring-modes 0.1.0 section 2.6 normative residual-risk declaration: system guarantees only dual-gate passage to the Docent view, not content safety; provenance authenticity unverifiable post-hoc under the change-tracking ban; adversarial phrasing may evade both the Assistant logic-review and Professor approval (stage duty, not a system detector); inline-injection detection machinery declined as a system component under the boundary litmus. Blocking per-atom provenance (source identity + foreign-link disposition) enforced. material-authoring 0.3.0.
 - justification_hash: sha256:527f312649fa4d60a6e175d24cdf64699675eee6a490f315e18dfa3617043226
 
 

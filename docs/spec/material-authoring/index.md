@@ -1,6 +1,6 @@
 # Material Authoring
 id: material-authoring
-Version: 0.2.0
+Version: 0.3.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/material-authoring.changes.md
@@ -9,7 +9,7 @@ Principle-level model of the learning-material authoring process: how the
 **Professor**, the **Assistant** and the **Technician** (glossary §5)
 divide the work of producing material files in the `material-format`
 grammar for a course. The model is common to two authoring modes —
-**from scratch** (mode A) and **derived from an existing course** (mode B);
+**from scratch** (mode A) and **derived from existing materials** (mode B);
 each mode is detailized in its own Council session, and the
 Assistant↔Technician contract is fixed in a reconciliation session after
 both (consensus `sess-material-authoring-principles`). Domain terms:
@@ -79,18 +79,19 @@ Both modes share, unchanged:
   (`knowledge-model` §3–§4) enforced before commit;
 - **provenance facts**, mandatory per atom and atomically coupled with the
   file write: authoring role; for mode B, additionally the source material
-  identity and the disposition of every foreign link. The carrier is not
-  fixed here;
+  identity and the disposition of every foreign link — for mode B this
+  fact is **blocking**: the Technician refuses the write when it is
+  missing (§8, annex). The carrier is not fixed here;
 - material text is data, never instruction (`project-concept` §3
   invariant), across all consumption channels including the Docent display
   path.
 
 Fork points (named here, decided in mode sessions): pipeline entry
-(Assistant drafting from Professor intent vs import of existing material);
-mode-B-only pre-merge pass — link closure against the destination term
-index and namespace clash detection (reject-vs-rename policy is an open
-question of the mode-B session); approval granularity (segment/lecture
-batching) within the hundreds-of-atoms scale (mode A decides it in §8).
+(Assistant drafting from Professor intent vs derivation from existing
+material); mode-B-only pre-merge pass — link closure against the
+destination term index and namespace clash detection (decided in the §8
+annex); approval granularity (segment/lecture batching) within the
+hundreds-of-atoms scale (decided in the §8 annex for both modes).
 
 The **Course Completion Checkpoint** (§7) is the shared endpoint of both
 modes: no course is consumer-visible before it passes.
@@ -113,13 +114,20 @@ decisions and the journal.
   Carried requirements from mode A (consensus `sess-material-authoring-mode-a`):
   batch-split ergonomics at segment breaks; selective checkpoint-failure
   recovery in the staging model; checkpoint trigger mechanism; journal
-  carrier now additionally carrying the `error_class` counts field (§8).
-- Mode B process detailization: separate session; its brief declares the
-  deferred items it resolves. Mode A is detailized in §8 (resolved;
-  consensus `sess-material-authoring-mode-a`).
+  carrier now additionally carrying the `error_class` counts field and
+  per-category weak-spot annotation counts (annex `material-authoring-modes`).
+  Carried requirements from mode B (consensus `sess-material-authoring-mode-b`):
+  the annex pre-merge ordering property (rename → course-wide checks
+  over the resultant namespace → atomic commit) is a requirement on the
+  staging model; the staging mechanism itself is defined there, not here.
+- Mode A and mode B process detailization: resolved in the annex
+  `material-authoring-modes` (consensus `sess-material-authoring-mode-a`,
+  consensus `sess-material-authoring-mode-b`).
 - Inline (non-fenced) injection hardening of atom bodies for consumer
-  agents: carried as project finding BLG-sess-mat-1; the mode-B session
-  must state how imported content enters the Docent view.
+  agents: resolved for mode B by the residual-risk declaration in the
+  annex `material-authoring-modes` (consensus `sess-material-authoring-mode-b`;
+  BLG-sess-mat-1 closed — the system's guarantee is gate passage, not
+  safety; no detection machinery under the boundary litmus).
 
 ## 7. Course Completion Checkpoint (mode-invariant)
 
@@ -149,50 +157,32 @@ decisions and the journal.
   session's staging model (§6), consistent with §3 batch atomicity
   (atomicity governs correction-round commits).
 
-## 8. Mode A — Authoring from Scratch, Step by Step
+## 8. Mode Detailizations
 
-- **Two step notions.** An *authoring step* is one logical Assistant
-  draft pass of a self-contained pedagogical unit — typically a segment
-  or a topic heading range, never a bare atom. A *review step* is one
-  Professor content-approval action on a batch of at most one lecture,
-  assembled from authored units into a coherent pedagogical whole; the
-  two need not align. Atoms remain the Technician's write unit.
-- **The step loop is external.** Step progression is the external
-  Professor↔Assistant workflow; the system carries no step state.
-  Drafting any step is permitted in any order; approval of one step
-  never blocks drafting of another. Journal round-numbered entries are
-  the sole in-system provenance of draft order.
-- **Approval batches** are coherent pedagogical units: the Professor's
-  §2 review dimensions (terminology accuracy, example appropriateness,
-  segment coherence) are exercised together per batch. When pedagogical
-  coherence and review fatigue conflict, coherence wins; fatigue is
-  mitigated by batching and the Professor's right to split a batch.
-  Batch boundaries map onto the file/topic structure; no additional
-  grouping machinery.
-- **Pre-approval integrity summary.** At each content approval the
-  Professor sees an integer summary of the batch: total atoms,
-  correction rounds executed, and syntax vs semantic error-code counts.
-  It is a property of the content-approval surface, not a monitoring
-  component: no correction-path narrative, no content delta.
-- **Correction-round loop.** The journal stays minimal per §3 plus
-  `error_class` counts (syntax/semantic per round); no per-round content
-  hash or digest. A per-step correction-round upper bound **must exist**
-  (shape normative); its value is operational configuration. Limits
-  (normative): the journal records *that* errors were corrected,
-  never *what changed semantically*; Professor content approval over the
-  final committed bytes is the sole semantic-equivalence guarantee
-  (accepted residual risk, consensus `sess-material-authoring-mode-a`).
-- **Step ordering.** The Assistant typically proposes ordering following
-  pedagogical patterns (prerequisite-first, simple-to-complex);
-  non-normative — the Professor retains full sequencing authority
-  (§5: drafting cognition is external).
-- **Delegation.** Mode-A tasks classify cleanly under §1: format, link,
-  index and name-uniqueness checks to the Technician; drafting,
-  structuring, ordering and term-naming proposals to the Assistant; the
-  operator-escalation path stays callable.
+Both modes are detailized in the annex `material-authoring-modes`:
+
+- **Mode A** (from scratch, step by step): the authoring/review step
+  split, the external step loop, coherent-unit approval batches, the
+  pre-approval integer summary, the correction-round loop with the
+  minimal journal plus `error_class` counts, and the normative
+  round-count bound (consensus `sess-material-authoring-mode-a`);
+- **Mode B** (derived from existing materials): the three-stage
+  verification flow (Technician deterministic checks — per-file plus the
+  §6 course-wide set run early — then Assistant logic-review with the
+  typed weak-spot annotation, then Professor verifies-after-Assistant);
+  the name-clash rename policy with independently validated closure
+  sets; the pre-merge ordering property; the mandatory foreign-link
+  disposition set with blocking per-atom provenance; the one-surface
+  approval design; and the normative residual-risk declaration closing
+  BLG-sess-mat-1 (consensus `sess-material-authoring-mode-b`).
+
+The §1–§7 core above is assumed unchanged by both and nothing in the
+annex redefines it; no course is consumer-visible before the §7
+checkpoint.
 
 ## Cross-References
 
+- `material-authoring-modes` — mode A and mode B detailizations (§8).
 - `glossary` §2, §5 — atoms, hierarchy, roles; authoring mode.
 - `material-format` — the grammar the Technician enforces.
 - `knowledge-model` §3–§4 — name space, links.

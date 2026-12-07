@@ -184,11 +184,20 @@ documents:
   - id: material-authoring
     path: docs/spec/material-authoring/index.md
     title: Material Authoring
-    version: 0.2.0
+    version: 0.3.0
     status: draft
     abstraction: conceptual
     type: spec
     changelog-path: CHANGELOGS/material-authoring.changes.md
+
+  - id: material-authoring-modes
+    path: docs/spec/material-authoring-modes/index.md
+    title: Material Authoring Modes
+    version: 0.1.0
+    status: draft
+    abstraction: conceptual
+    type: spec
+    changelog-path: CHANGELOGS/material-authoring-modes.changes.md
 
   - id: material-format
     path: docs/spec/material-format/index.md

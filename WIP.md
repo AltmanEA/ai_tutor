@@ -44,17 +44,29 @@ depends-on: consensus `sess-material-authoring-principles` (Resolved
        (done 2026-12-07 — sess-material-authoring-mode-a Resolved,
        `material-authoring` 0.2.0: §7 Course Completion Checkpoint
        mode-invariant + §8 Mode A)
-2. [ ] AI-3: separate Council session — authoring mode B (derived from an
+2. [x] AI-3: separate Council session — authoring mode B (derived from an
        existing course); must resolve OQ-C (reject-vs-rename namespace
        clash) and the inline-sanitization/Docent-view statement
        (BLG-sess-mat-1); cite `material-authoring` §7 checkpoint
        (mode-invariant — do NOT redefine; carried from mode-A consensus)
+       (done 2026-12-07 — sess-material-authoring-mode-b Conditionally
+       resolved, 4 roles 2 rounds + CA-3 + operator arbitrations A/B/C;
+       operator ruling Split → new annex `material-authoring-modes` 0.1.0
+       holds mode A + mode B (split out of material-authoring under
+       §7.3); parent `material-authoring` 0.2.0 → 0.3.0. OQ-C resolved as
+       ordinary rejection + rename proposal w/ independent closure-set
+       validation; BLG-sess-mat-1 RESOLVED via annex 2.6 residual-risk
+       declaration; three-stage verification flow; foreign-link
+       disposition set w/ blocking provenance; one-surface approval)
 3. [ ] AI-4: reconciliation session fixes the Assistant↔Technician contract
        shape + mechanisms AFTER items 1 and 2 conclude (operator ruling);
        carried requirements from mode A: batch-split ergonomics at segment
        breaks, selective checkpoint-failure recovery in the staging model,
        checkpoint trigger mechanism, journal carrier carrying
-       `error_class` counts
+       `error_class` counts; carried from mode B: pre-merge ordering
+       property (rename → course-wide checks over resultant namespace →
+       atomic commit) as the staging-model requirement, journal carrier
+       carrying per-category weak-spot annotation counts
 4. [ ] Guide (RU) for material-authoring after spec matures (Spec+Guide
        model; not shipped with 0.1.0 — awaiting mode detailization)
 
