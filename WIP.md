@@ -38,15 +38,23 @@ implementation exists yet — re-evaluate at the next session
 depends-on: consensus `sess-material-authoring-principles` (Resolved
 2026-12-06 — spec `material-authoring` 0.1.0 landed)
 
-1. [ ] AI-2: separate Council session — authoring mode A (from scratch,
+1. [x] AI-2: separate Council session — authoring mode A (from scratch,
        step by step), brief cites `material-authoring` and its §6 deferred
        items; declare deferred items it resolves
+       (done 2026-12-07 — sess-material-authoring-mode-a Resolved,
+       `material-authoring` 0.2.0: §7 Course Completion Checkpoint
+       mode-invariant + §8 Mode A)
 2. [ ] AI-3: separate Council session — authoring mode B (derived from an
        existing course); must resolve OQ-C (reject-vs-rename namespace
        clash) and the inline-sanitization/Docent-view statement
-       (BLG-sess-mat-1)
+       (BLG-sess-mat-1); cite `material-authoring` §7 checkpoint
+       (mode-invariant — do NOT redefine; carried from mode-A consensus)
 3. [ ] AI-4: reconciliation session fixes the Assistant↔Technician contract
-       shape + mechanisms AFTER items 1 and 2 conclude (operator ruling)
+       shape + mechanisms AFTER items 1 and 2 conclude (operator ruling);
+       carried requirements from mode A: batch-split ergonomics at segment
+       breaks, selective checkpoint-failure recovery in the staging model,
+       checkpoint trigger mechanism, journal carrier carrying
+       `error_class` counts
 4. [ ] Guide (RU) for material-authoring after spec matures (Spec+Guide
        model; not shipped with 0.1.0 — awaiting mode detailization)
 

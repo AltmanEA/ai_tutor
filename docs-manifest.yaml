@@ -184,7 +184,7 @@ documents:
   - id: material-authoring
     path: docs/spec/material-authoring/index.md
     title: Material Authoring
-    version: 0.1.0
+    version: 0.2.0
     status: draft
     abstraction: conceptual
     type: spec
