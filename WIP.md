@@ -33,54 +33,6 @@ implementation exists yet — re-evaluate at the next session
       explainability (why a knob moved); deferred by operator directive 3,
       `calibration-telemetry` annex §4
 
-## Material authoring mode detailization (opened 2026-12-06)
-
-depends-on: consensus `sess-material-authoring-principles` (Resolved
-2026-12-06 — spec `material-authoring` 0.1.0 landed)
-
-1. [x] AI-2: separate Council session — authoring mode A (from scratch,
-       step by step), brief cites `material-authoring` and its §6 deferred
-       items; declare deferred items it resolves
-       (done 2026-12-07 — sess-material-authoring-mode-a Resolved,
-       `material-authoring` 0.2.0: §7 Course Completion Checkpoint
-       mode-invariant + §8 Mode A)
-2. [x] AI-3: separate Council session — authoring mode B (derived from an
-       existing course); must resolve OQ-C (reject-vs-rename namespace
-       clash) and the inline-sanitization/Docent-view statement
-       (BLG-sess-mat-1); cite `material-authoring` §7 checkpoint
-       (mode-invariant — do NOT redefine; carried from mode-A consensus)
-       (done 2026-12-07 — sess-material-authoring-mode-b Conditionally
-       resolved, 4 roles 2 rounds + CA-3 + operator arbitrations A/B/C;
-       operator ruling Split → new annex `material-authoring-modes` 0.1.0
-       holds mode A + mode B (split out of material-authoring under
-       §7.3); parent `material-authoring` 0.2.0 → 0.3.0. OQ-C resolved as
-       ordinary rejection + rename proposal w/ independent closure-set
-       validation; BLG-sess-mat-1 RESOLVED via annex 2.6 residual-risk
-       declaration; three-stage verification flow; foreign-link
-       disposition set w/ blocking provenance; one-surface approval)
-3. [x] AI-4: reconciliation session fixes the Assistant↔Technician contract
-       shape + mechanisms AFTER items 1 and 2 conclude (operator ruling);
-       carried requirements from mode A: batch-split ergonomics at segment
-       breaks, selective checkpoint-failure recovery in the staging model,
-       checkpoint trigger mechanism, journal carrier carrying
-       `error_class` counts; carried from mode B: pre-merge ordering
-       property (rename → course-wide checks over resultant namespace →
-       atomic commit) as the staging-model requirement, journal carrier
-       carrying per-category weak-spot annotation counts
-       (done 2026-12-07 — sess-material-authoring-reconciliation Resolved,
-       4 roles (Core + Ops Engineer), CA-3 D1–D9 all answered, 1 discussion
-       round, all support/agree; NEW annex `material-authoring-contract`
-       0.1.0: write-authority enforcement (D1=b), batch-as-commit-unit +
-       staging lifecycle + auto-discard (D2/D3/D7/D8), distinct in-repo
-       journal w/ consumer blindness + 5 event classes (D5/D6),
-       Professor-initiated idempotent trigger (D9), crash-replay residual
-       risk; parent `material-authoring` 0.3.0 → 0.4.0 (§3 refinement,
-       §6 resolved, §9 pointer); BLG-sess-mat-3 resolved, BLG-sess-mat-2
-       noted-open; §3 "correction-round commit" → batch commit landed same
-       changeset per Architect high finding)
-4. [ ] Guide (RU) for material-authoring after spec matures (Spec+Guide
-       model; not shipped with 0.1.0 — awaiting mode detailization)
-
 ## Session conventions
 
 - Boundary litmus (every task brief, sess-system-boundaries D5): *does this
@@ -90,6 +42,14 @@ depends-on: consensus `sess-material-authoring-principles` (Resolved
 
 ## Archived
 
+- 2026-12-07: Material authoring mode detailization (opened 2026-12-06) —
+  all 4 items done: mode A (sess-material-authoring-mode-a Resolved), mode B
+  (sess-material-authoring-mode-b Conditionally resolved, operator Split →
+  annex `material-authoring-modes` 0.1.0), AI-4 reconciliation
+  (sess-material-authoring-reconciliation Resolved → annex
+  `material-authoring-contract` 0.1.0 + parent `material-authoring` 0.4.0),
+  and RU guide `guide-material-authoring` 0.1.0. Commits ad92f47 / 8ff450e /
+  3447154 / (this). BLG-sess-mat-1/3 resolved, BLG-sess-mat-2 open-with-note.
 - 2026-12-06: Calibration telemetry (sess-calibration-telemetry) — contract
   closed: design session consensus Resolved (5 roles), landed annex
   `calibration-telemetry` 0.1.0→0.1.1 + `technician-retention-dynamics` 0.2.0

@@ -114,6 +114,24 @@ documents:
         version: 0.2.0
     changelog-path: CHANGELOGS/guide-exam.changes.md
 
+  - id: guide-material-authoring
+    path: docs/guide/material-authoring/index.md
+    title: Создание учебных материалов
+    version: 0.1.0
+    status: draft
+    abstraction: reference
+    type: guide
+    spec_refs:
+      - id: material-authoring
+        version: 0.4.0
+      - id: material-authoring-modes
+        version: 0.1.0
+      - id: material-authoring-contract
+        version: 0.1.0
+      - id: glossary
+        version: 0.17.0
+    changelog-path: CHANGELOGS/guide-material-authoring.changes.md
+
   - id: guide-material-format
     path: docs/guide/material-format/index.md
     title: Формат учебных материалов
