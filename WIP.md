@@ -38,17 +38,21 @@ implementation exists yet — re-evaluate at the next session
 depends-on: — (readiness consensus Resolved; two prerequisite sessions
 open first, spec opens behind both)
 
-DS-1 — control-skill pedagogy session (prerequisite 1, CA-3 D1):
+DS-1 — control-skill pedagogy session (prerequisite 1, CA-3 D1) — DONE
+2026-12-08 (consensus Resolved, 4 roles, 1 round; see
+sessions/sess-control-skill-pedagogy/consensus-doc.md):
 
- 1. [ ] Brief: criterion-level pedagogy decisions only — step-type
+ 1. [x] Brief: criterion-level pedagogy decisions only — step-type
        selection priorities (failure → practice before re-explanation),
        material-selection principles under the mastery picture (valid
        dependency path / building block), guided-practice switch
        rationale (N stays calibration-owned,
        `technician-retention-dynamics` §7); no execution detail, no
        per-step-type enumeration (granularity OQ-B confirmed at opening)
- 2. [ ] Run the session; consensus output becomes a cited given for the
-       Docent spec
+ 2. [x] Run the session; consensus output becomes a cited given for the
+       Docent spec (branch-inheritance; step-type priorities; material
+       tiebreak; guided-practice exit; failure scope; recognition vs recall;
+       decay-laundering invariant; D5 rationale; audit split)
 
 DS-2 — D-1 chain-closure session (prerequisite 2, CA-3 D3; re-shaped from
 former D-1 reminder; operator approved re-shape 2026-12-08):
