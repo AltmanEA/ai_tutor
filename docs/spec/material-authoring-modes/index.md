@@ -1,6 +1,6 @@
 # Material Authoring Modes
 id: material-authoring-modes
-Version: 0.1.0
+Version: 0.2.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/material-authoring-modes.changes.md
@@ -84,9 +84,10 @@ the sole acceptance semantics):
    docs/spec/material-authoring/index.md section 4 pre-merge pass is this
    stage);
 2. **Assistant logic-review**: the Assistant checks the logic of the
-   changes and marks weak spots as a **typed annotation** (categories
-   such as prerequisite gap, contradiction, adversarial phrasing, each
-   with typed sub-items), presented on the approval surface;
+   changes and marks weak spots as a **typed annotation** per the closed
+   typology of docs/spec/weak-spot-typology/index.md (categories
+   prerequisite-gap, contradiction, adversarial-phrasing, each with closed
+   typed sub-items), presented on the approval surface;
 3. **Professor verifies after the Assistant** and grants content approval
    (docs/spec/material-authoring/index.md section 2) over the annotation
    and the material together.
@@ -168,7 +169,12 @@ pedagogical misfit of borrowed content shares this residual-risk category.
 No distinction is drawn between laundering actors: authenticity is
 operational trust for every party. Inline-injection detection machinery is
 declined as a system component (boundary litmus). This declaration closes
-BLG-sess-mat-1.
+BLG-sess-mat-1. Two informational declaration extensions bind here (the
+weak-spot typology coverage rule, docs/spec/weak-spot-typology/index.md
+section 4): (i) inter-source paraphrase variance — the same concept worded
+differently across derived materials — falls under pedagogical misfit;
+(ii) the section 2.4 carry-in latent mismatch (structurally clean borrowed
+content) falls under provenance authenticity and pedagogical misfit.
 
 ### 2.7 Escalation inventory (mode-B)
 
@@ -188,6 +194,9 @@ smooths them.
   authoring mode.
 - docs/spec/material-format/index.md sections 5 and 6 — link grammar and
   the two-level error set.
+- docs/spec/weak-spot-typology/index.md — the closed stage-2 typed
+  annotation typology referenced by section 2.1 and the section 2.6
+  declaration extensions.
 - docs/spec/knowledge-model/index.md sections 3 and 4 — shared name space,
   link closure rule.
 - consensus `sess-material-authoring-mode-a` (mode A), consensus

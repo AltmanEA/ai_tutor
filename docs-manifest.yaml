@@ -211,7 +211,7 @@ documents:
   - id: material-authoring-contract
     path: docs/spec/material-authoring-contract/index.md
     title: Material Authoring Contract
-    version: 0.1.0
+    version: 0.2.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -220,7 +220,7 @@ documents:
   - id: material-authoring-modes
     path: docs/spec/material-authoring-modes/index.md
     title: Material Authoring Modes
-    version: 0.1.0
+    version: 0.2.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -295,3 +295,12 @@ documents:
     abstraction: format
     type: spec
     changelog-path: CHANGELOGS/technician-write-gates.changes.md
+
+  - id: weak-spot-typology
+    path: docs/spec/weak-spot-typology/index.md
+    title: Weak-Spot Typology
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/weak-spot-typology.changes.md

@@ -1,6 +1,6 @@
 # Material Authoring Contract
 id: material-authoring-contract
-Version: 0.1.0
+Version: 0.2.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/material-authoring-contract.changes.md
@@ -141,6 +141,9 @@ declaration of the modes annex (section 2.6).
 - docs/spec/material-authoring-modes/index.md — mode detailizations;
   sections 1 and 2.1 (journal fields, round cap), 2.3 (pre-merge ordering
   property), 2.6 (provenance-opacity residual risk).
+- docs/spec/weak-spot-typology/index.md — the closed stage-2 typed
+  annotation typology whose category-level totals the section 4 payload
+  fields count.
 - docs/spec/technician-write-gates/index.md section 8 — the reused gate
   semantics and secrecy boundary, scoped to the learning substrate.
 - docs/spec/material-format/index.md section 6 — the two-level error set

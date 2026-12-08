@@ -2,9 +2,10 @@
 
 ## Assistant spec track (opened 2026-12-07 from sess-assistant-spec-readiness, Resolved)
 
-depends-on: — (item 4, the typology spec-text landing, is now the gate for
-item 2 `sess-assistant-spec`; item 1 session closed 2026-12-08; pilot tracks
-BLG-sess-exp-1 and post-pilot calibration do not gate either)
+depends-on: — (item 4 landed 2026-12-08 as spec `weak-spot-typology`; item 2
+`sess-assistant-spec` is unblocked and gated on item 5 brief preparation;
+item 1 session closed 2026-12-08; pilot tracks BLG-sess-exp-1 and post-pilot
+calibration do not gate either)
 
 1. [x] AI-1 — `sess-assistant-weak-spot-typology` (prerequisite session, or
        mode-B extension): define the mode-B typed weak-spot annotation
@@ -38,7 +39,7 @@ BLG-sess-exp-1 and post-pilot calibration do not gate either)
 3. [x] AI-3 — backlog disposition notes applied 2026-12-07 (tec-1
        `consumed-by: assistant-spec`; mat-2 `absorbed-by: assistant-spec
        clause`; tec-2 unchanged adjacent)
-4. [ ] AI-4 — land the weak-spot typology as normative spec text (from
+4. [x] AI-4 — land the weak-spot typology as normative spec text (from
        `sess-assistant-weak-spot-typology` consensus 2026-12-08, Resolved):
        closed categories `prerequisite-gap` / `contradiction` /
        `adversarial-phrasing`, each with criterion predicate + closed
@@ -54,6 +55,10 @@ BLG-sess-exp-1 and post-pilot calibration do not gate either)
        Documentation Worker propose step with operator approval** — this
        item is gated on that go-ahead; content = consensus-doc
        §Schema rules / Categories / Coverage rule / Escalation boundary
+        — landed 2026-12-08 as new spec `weak-spot-typology` 0.1.0 (Option
+        A, operator-approved); `material-authoring-modes` → 0.2.0 (§2.1
+        pointer + §2.6 notes i–ii), `material-authoring-contract` → 0.2.0
+        (§4 xref); manifest regenerated
 5. [ ] AI-5 — brief the `sess-assistant-spec` (AI-2) inputs on the landed
        typology: cite category + sub-item names verbatim; pick up items
        reserved to AI-2 (Professor-facing labels ≤ ~20 words self-describing,
