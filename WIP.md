@@ -33,20 +33,52 @@ implementation exists yet — re-evaluate at the next session
       explainability (why a knob moved); deferred by operator directive 3,
       `calibration-telemetry` annex §4
 
-## Docent spec track (future — reminders carried)
+## Docent spec track (opened from sess-docent-spec-readiness, 2026-12-08)
 
-depends-on: — (opens after Assistant spec track lands; items accumulate as
-deferred debts from other sessions, each naming its originating consensus)
+depends-on: — (readiness consensus Resolved; two prerequisite sessions
+open first, spec opens behind both)
 
- 1. [ ] D-1 — when writing the Docent prompt contract (full assignments/
-       checks/pacing contract), complete the injection-chain segment below
-       submission: Docent render → Student defense invariants (the
-       `sess-assistant-spec` threat-model chapter terminates the chain at
-       the Assistant submission per operator CA-3 ruling D3 2026-12-08;
-       the below-submission segment is declared out-of-scope there with a
-       sole-barrier boundary statement and must be closed on the Docent
-       side); carry as an xref update to the Assistant spec's threat-model
-       chapter (minor bump)
+DS-1 — control-skill pedagogy session (prerequisite 1, CA-3 D1):
+
+ 1. [ ] Brief: criterion-level pedagogy decisions only — step-type
+       selection priorities (failure → practice before re-explanation),
+       material-selection principles under the mastery picture (valid
+       dependency path / building block), guided-practice switch
+       rationale (N stays calibration-owned,
+       `technician-retention-dynamics` §7); no execution detail, no
+       per-step-type enumeration (granularity OQ-B confirmed at opening)
+ 2. [ ] Run the session; consensus output becomes a cited given for the
+       Docent spec
+
+DS-2 — D-1 chain-closure session (prerequisite 2, CA-3 D3; re-shaped from
+former D-1 reminder; operator approved re-shape 2026-12-08):
+
+ 1. [ ] Brief: seven deliverable invariant groups per readiness consensus
+       §3 (valid-content boundary; re-expression prevention;
+       version_token applicability map; Student-visible surface
+       constraints; render-integrity; tone-consistency; abort/recovery
+       phrasing) + `assistant-contract` threat-model xref update (minor
+       bump) naming the continuation boundary + mandatory D5 pass-through
+       residual declaration (origin not disclosed; trust calibration
+       absent); opacity fallback = residual chapter per
+       `material-authoring-modes` §2.6 analogy
+ 2. [ ] Run the session; land the xref update via Documentation Worker
+       (assistant-contract minor bump + changelog)
+
+DS-3 — Docent spec session (opens after DS-1 and DS-2 close):
+
+ 1. [ ] Brief: prompt contract in examiner/assistant precedent shape;
+       working frame = readiness consensus §2/§4/§5/§6/§7 (composition vs
+       white space; formative-check chapter with atom-anchored answer
+       keys, verifier-schema declaration, quality-diversity bound,
+       magnitude-free success condition, hard guided-practice switch;
+       Повторение delivery invariants + declared residual + entropy-
+       monitoring audit item; residual-framing lexicon authored AND bound
+       here per operator OQ-A ruling 2026-12-08; dual-layer auditable-vs-
+       promise split; progressive disclosure inherited from
+       `assistant-contract` §7)
+ 2. [ ] Run the session; landing closes BLG-sess-ret-1 and BLG-sess-doc-1
+       (absorption closure point recorded in both backlog notes)
 
 ## Session conventions
 
