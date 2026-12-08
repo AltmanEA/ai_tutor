@@ -55,9 +55,11 @@ sessions/sess-control-skill-pedagogy/consensus-doc.md):
        decay-laundering invariant; D5 rationale; audit split)
 
 DS-2 — D-1 chain-closure session (prerequisite 2, CA-3 D3; re-shaped from
-former D-1 reminder; operator approved re-shape 2026-12-08):
+former D-1 reminder; operator approved re-shape 2026-12-08) — SESSION DONE
+2026-12-08 (consensus Resolved, 4 roles, 1 round; see
+sessions/sess-docent-chain-closure/consensus-doc.md):
 
- 1. [ ] Brief: seven deliverable invariant groups per readiness consensus
+ 1. [x] Brief: seven deliverable invariant groups per readiness consensus
        §3 (valid-content boundary; re-expression prevention;
        version_token applicability map; Student-visible surface
        constraints; render-integrity; tone-consistency; abort/recovery
@@ -66,8 +68,14 @@ former D-1 reminder; operator approved re-shape 2026-12-08):
        residual declaration (origin not disclosed; trust calibration
        absent); opacity fallback = residual chapter per
        `material-authoring-modes` §2.6 analogy
- 2. [ ] Run the session; land the xref update via Documentation Worker
-       (assistant-contract minor bump + changelog)
+ 2. [x] Run the session; consensus landed: four-stage pipeline (build →
+       tone-unification → final-check → emit), closed four-check auditable
+       subset, version_token map (act-validates / acquisition-inherits),
+       per-vector staging→replay residual, single neutral abort class,
+       D5 opacity residual (§1–§10)
+ 3. [ ] Land the `assistant-contract` §6 xref minor bump via Documentation
+       Worker (names `sess-docent-chain-closure` as authoritative carrier;
+       obligation recorded in consensus §9; requires operator approval)
 
 DS-3 — Docent spec session (opens after DS-1 and DS-2 close):
 
