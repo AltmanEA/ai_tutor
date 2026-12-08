@@ -1,74 +1,5 @@
 # WIP
 
-## Assistant spec track (opened 2026-12-07 from sess-assistant-spec-readiness, Resolved)
-
-depends-on: — (item 4 landed 2026-12-08 as spec `weak-spot-typology`; item 2
-`sess-assistant-spec` is unblocked and gated on item 5 brief preparation;
-item 1 session closed 2026-12-08; pilot tracks BLG-sess-exp-1 and post-pilot
-calibration do not gate either)
-
-1. [x] AI-1 — `sess-assistant-weak-spot-typology` (prerequisite session, or
-       mode-B extension): define the mode-B typed weak-spot annotation
-       typology — minimum categories `prerequisite-gap`, `contradiction`,
-       `adversarial-phrasing`, each with criterion predicate + sub-item
-       schema; owner split binding: typology owns categories/criteria only
-       (labels and defense invariants belong to item 2); example
-       appropriateness excluded (Professor-approval dimension,
-       `material-authoring` §2); landing form (modes extension vs new
-       annex) decided at that session's propose step
-       — session run 2026-12-08, consensus Resolved, operator-approved;
-       closed typology (3 categories, closed sub-items, depth 1,
-       category-level journal counts, coverage rule) recorded in
-       `sessions/sess-assistant-weak-spot-typology/consensus-doc.md`;
-       spec-text landing tracked as item 4 (AI-4)
-2. [ ] AI-2 — `sess-assistant-spec` (depends-on item 4 landing): skill /
-       prompt-contract spec of the Assistant (examiner-contract shape):
-       draft-craft invariants (example appropriateness untyped, segment
-       coherence, ordering heuristics over `requires`); Professor↔Assistant
-       interaction protocol per D5 precedents with shape notes
-       (metadata-not-deltas, structured mid-batch clarification,
-       draft-quality as workload-proportionality bound); mandatory
-       threat-model + audit-design chapter per D3 (red-team corpus is its
-       artifact, coordinated with item 1; audit observables =
-       correction-round journal counts + submission payloads, not dialogue
-       telemetry); residual-risk chapter declaring the Assistant→Docent→
-       Student chain with the Professor content-approval gate as sole
-       barrier; delegatable-class list + visible bounded escalation notice
-       (BLG-sess-mat-2 clause); per-course backlog note `consumed-by`
-       disposition per item 3
-3. [x] AI-3 — backlog disposition notes applied 2026-12-07 (tec-1
-       `consumed-by: assistant-spec`; mat-2 `absorbed-by: assistant-spec
-       clause`; tec-2 unchanged adjacent)
-4. [x] AI-4 — land the weak-spot typology as normative spec text (from
-       `sess-assistant-weak-spot-typology` consensus 2026-12-08, Resolved):
-       closed categories `prerequisite-gap` / `contradiction` /
-       `adversarial-phrasing`, each with criterion predicate + closed
-       one-level sub-item enumeration; depth ceiling 1; journal records
-       category-level counts only (`material-authoring-contract` §4,
-       consumer blindness unchanged); per-category direction-phrase (D5a);
-       normative coverage rule (observable → sub-item or declared §2.6
-       residual) + two §2.6 declaration-extension notes (inter-source
-       paraphrase variance → pedagogical-misfit; §2.4 carry-in latent
-       mismatch → provenance/misfit); §2.7 `structural-prerequisite-bridge`
-       stays a distinct escalation class. **Landing form (extension of
-       `material-authoring-modes` §2.1 vs new annex) decided at the
-       Documentation Worker propose step with operator approval** — this
-       item is gated on that go-ahead; content = consensus-doc
-       §Schema rules / Categories / Coverage rule / Escalation boundary
-        — landed 2026-12-08 as new spec `weak-spot-typology` 0.1.0 (Option
-        A, operator-approved); `material-authoring-modes` → 0.2.0 (§2.1
-        pointer + §2.6 notes i–ii), `material-authoring-contract` → 0.2.0
-        (§4 xref); manifest regenerated
-5. [ ] AI-5 — brief the `sess-assistant-spec` (AI-2) inputs on the landed
-       typology: cite category + sub-item names verbatim; pick up items
-       reserved to AI-2 (Professor-facing labels ≤ ~20 words self-describing,
-       may reword direction-phrase presentation not content; attack-scenario
-       enumeration + defense invariants in the threat-model chapter;
-       red-team corpus aligned to `adversarial-phrasing` sub-items
-       `framing-pattern`/`foreign-injection`; approval-surface rendering
-       depth; Assistant self-hallucination reliability dimension routed
-       here per §2.6 scope)
-
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)
 
 depends-on: calibration telemetry contract (closed 2026-12-06 — annex
@@ -102,6 +33,21 @@ implementation exists yet — re-evaluate at the next session
       explainability (why a knob moved); deferred by operator directive 3,
       `calibration-telemetry` annex §4
 
+## Docent spec track (future — reminders carried)
+
+depends-on: — (opens after Assistant spec track lands; items accumulate as
+deferred debts from other sessions, each naming its originating consensus)
+
+ 1. [ ] D-1 — when writing the Docent prompt contract (full assignments/
+       checks/pacing contract), complete the injection-chain segment below
+       submission: Docent render → Student defense invariants (the
+       `sess-assistant-spec` threat-model chapter terminates the chain at
+       the Assistant submission per operator CA-3 ruling D3 2026-12-08;
+       the below-submission segment is declared out-of-scope there with a
+       sole-barrier boundary statement and must be closed on the Docent
+       side); carry as an xref update to the Assistant spec's threat-model
+       chapter (minor bump)
+
 ## Session conventions
 
 - Boundary litmus (every task brief, sess-system-boundaries D5): *does this
@@ -110,6 +56,7 @@ implementation exists yet — re-evaluate at the next session
   external actors are permitted; external workflows are not.
 
 ## Archived
+- 2026-12-08: Assistant spec track (opened from sess-assistant-spec-readiness) — all 5 items done: AI-1 typology session (Resolved), AI-2 sess-assistant-spec (Resolved, 4 roles, 2 rounds, no blocks; CA-3 D1–D5) landed spec `assistant-contract` 0.1.0 (prompt contract split table, protocol shape notes, threat-model A–D bound to submission payload fields, red-team corpus, sole-barrier residual chapter, [provisional] delegatable predicate, labels + progressive disclosure), AI-3/AI-4 done earlier, AI-5 brief prepared (brief v2). BLG-sess-tec-1/mat-2 resolved, tec-2 stays adjacent. Five drafting-time open questions attach to future landing/drafting; below-submission chain segment carried to "Docent spec track" D-1. Consensus: sessions/sess-assistant-spec/consensus-doc.md.
 
 - 2026-12-08: Assistant weak-spot typology (sess-assistant-weak-spot-typology) — Resolved (4 roles, 1 round, no blocks; HCD conditional-agree satisfied in-document). Closed mode-B stage-2 typed-annotation typology: categories prerequisite-gap (missing_requires_link / insufficient_bridge_depth / late_leaf_dependency), contradiction (semantic / referential / scope), adversarial-phrasing (framing-pattern / foreign-injection); depth ceiling 1; journal counts categories only (§4); per-category direction-phrase; normative coverage rule + two §2.6 declaration-extension notes; §2.7 structural-prerequisite-bridge stays distinct escalation; AI-2 reserved labels/threat-model/rendering/self-hallucination. Consensus: sessions/sess-assistant-weak-spot-typology/consensus-doc.md. Carried to "Assistant spec track" AI-4 (spec-text landing) / AI-5 (AI-2 brief inputs).
 - 2026-12-07: Assistant spec readiness (sess-assistant-spec-readiness) — Resolved (4 roles, 1 round + targeted resolution for Learning Scientist). Readiness audit for the Assistant skill/prompt-contract spec: one hard prerequisite (mode-B weak-spot typology session — categories prerequisite-gap/contradiction/adversarial-phrasing + criteria), everything else absorbed-in-spec or adjacent; BLG cluster disposition tec-1 absorbed / mat-2 absorbed-clause / tec-2 adjacent; no project-concept §6 OQ blocks; examiner-precedent audit shape transfers with Assistant observables. Carried to "Assistant spec track" AI-1/AI-2/AI-3.

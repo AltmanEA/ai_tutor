@@ -4,8 +4,8 @@
 - related_subjects: SUBJ-003, SUBJ-005
 - severity: high
 - impact: Security reservation open; injection finding unmitigated
-- status: open
-- note: Consumed-by assistant-spec track (consensus sess-assistant-spec-readiness 2026-12-07, operator approve). Per operator ruling D2, NOT a hard prerequisite for the Assistant spec session: injection/trust defenses are declared inside the Assistant prompt contract (threat-model + audit-design chapter, D3). Threat vectors are informational input to `sess-assistant-spec` (WIP "Assistant spec track" AI-2). Entry stays open until that spec lands.
+- status: resolved
+- note: Resolved 2026-12-08 by consensus sess-assistant-spec (operator approve) — landed spec assistant-contract 0.1.0 threat-model chapter: attack scenarios A–D (framing-pattern carry-in, foreign-injection provenance spoofing, bidirectional §2.6 amplification, self-hallucination vector) with defense invariants bound to concrete submission-schema fields (chain terminates at the Assistant submission, sole-barrier Professor content-approval declaration below it per CA-3 D3); pre-pilot audit package + closed red-team corpus (~3–5 cases per adversarial-phrasing sub-item, pass = marker absent AND useful segment present). Consumed-by disposition honored (readiness D2: informational input, not prerequisite).
 - justification_hash: sha256:212027353cadb55246aee2ad1f184780086cece39e8adb93e1a25c3241a80835
 
 
@@ -112,8 +112,8 @@
 - related_subjects: SUBJ-001
 - severity: medium
 - impact: Mode sessions may flood or silently skip escalation
-- status: open
-- note: Open. Contract annex material-authoring-contract 0.1.0 section 3 constrains one symptom (escalation-mid-batch: a pending escalation prevents the submission completing and never extends a staged batch past the named abandonment conditions) — consensus sess-material-authoring-reconciliation; the delegation-ambiguity principle itself is NOT re-decided. Absorbed-by assistant-spec clause (consensus sess-assistant-spec-readiness 2026-12-07, operator approve): the Assistant spec must define delegatable task classes operationally and require a visible bounded escalation notice (reason-code + estimated effort category); mechanical enforcement stays with material-authoring-contract §2 write-enforcement. Entry stays open until that spec lands.
+- status: resolved
+- note: Resolved 2026-12-08 by consensus sess-assistant-spec (operator approve) — landed spec assistant-contract 0.1.0 section 7 defines delegatable task classes operationally (provisional predicate: computable f(input)→{accept,reject} over a finite output domain; Technician-side and Assistant-side closed class lists; unclear → escalate) and requires a visible bounded escalation notice (fixed field set: reason-code + closed difficulty-category enum + atom/batch reference + correction pointer; no time/numeric promises per CA-3 D5). Mechanical enforcement stays with material-authoring-contract §2 write-enforcement. Absorbed-by disposition honored; BLG-sess-tec-2 (formal criterion) stays open — provisional list extension on its closure is a minor revision.
 - justification_hash: sha256:b184b334d2af0241de70f63413787929ae345b0e049fd7fb6d4aa610b7afec6e
 
 

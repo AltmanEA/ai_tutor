@@ -14,6 +14,15 @@
 
 # GENERATED — DO NOT EDIT (sole writer: tools/gen_manifest.py; see documentation-rules §2.2)
 documents:
+  - id: assistant-contract
+    path: docs/spec/assistant-contract/index.md
+    title: Assistant Contract
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/assistant-contract.changes.md
+
   - id: attempt-policy
     path: docs/spec/attempt-policy/index.md
     title: Attempt Policy
