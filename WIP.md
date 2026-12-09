@@ -33,70 +33,6 @@ implementation exists yet — re-evaluate at the next session
       explainability (why a knob moved); deferred by operator directive 3,
       `calibration-telemetry` annex §4
 
-## Docent spec track (opened from sess-docent-spec-readiness, 2026-12-08)
-
-depends-on: — (readiness consensus Resolved; two prerequisite sessions
-open first, spec opens behind both)
-
-DS-1 — control-skill pedagogy session (prerequisite 1, CA-3 D1) — DONE
-2026-12-08 (consensus Resolved, 4 roles, 1 round; see
-sessions/sess-control-skill-pedagogy/consensus-doc.md):
-
- 1. [x] Brief: criterion-level pedagogy decisions only — step-type
-       selection priorities (failure → practice before re-explanation),
-       material-selection principles under the mastery picture (valid
-       dependency path / building block), guided-practice switch
-       rationale (N stays calibration-owned,
-       `technician-retention-dynamics` §7); no execution detail, no
-       per-step-type enumeration (granularity OQ-B confirmed at opening)
- 2. [x] Run the session; consensus output becomes a cited given for the
-       Docent spec (branch-inheritance; step-type priorities; material
-       tiebreak; guided-practice exit; failure scope; recognition vs recall;
-       decay-laundering invariant; D5 rationale; audit split)
-
-DS-2 — D-1 chain-closure session (prerequisite 2, CA-3 D3; re-shaped from
-former D-1 reminder; operator approved re-shape 2026-12-08) — SESSION DONE
-2026-12-08 (consensus Resolved, 4 roles, 1 round; see
-sessions/sess-docent-chain-closure/consensus-doc.md):
-
- 1. [x] Brief: seven deliverable invariant groups per readiness consensus
-       §3 (valid-content boundary; re-expression prevention;
-       version_token applicability map; Student-visible surface
-       constraints; render-integrity; tone-consistency; abort/recovery
-       phrasing) + `assistant-contract` threat-model xref update (minor
-       bump) naming the continuation boundary + mandatory D5 pass-through
-       residual declaration (origin not disclosed; trust calibration
-       absent); opacity fallback = residual chapter per
-       `material-authoring-modes` §2.6 analogy
- 2. [x] Run the session; consensus landed: four-stage pipeline (build →
-       tone-unification → final-check → emit), closed four-check auditable
-       subset, version_token map (act-validates / acquisition-inherits),
-       per-vector staging→replay residual, single neutral abort class,
-       D5 opacity residual (§1–§10)
- 3. [x] Land the `assistant-contract` §6 xref minor bump via Documentation
-       Worker (names `sess-docent-chain-closure` as authoritative carrier;
-       obligation recorded in consensus §9; landed 2026-12-09 as 0.1.1)
-
-DS-3 — Docent spec session — SESSION DONE + LANDED 2026-12-09 (consensus
-Resolved, 4 roles, 1 round; see sessions/sess-docent-spec/consensus-doc.md):
-
- 1. [x] Brief: prompt contract in examiner/assistant precedent shape;
-       working frame = readiness consensus §2/§4/§5/§6/§7 (composition vs
-       white space; formative-check chapter with atom-anchored answer
-       keys, verifier-schema declaration, quality-diversity bound,
-       magnitude-free success condition, hard guided-practice switch;
-       Повторение delivery invariants + declared residual + entropy-
-       monitoring audit item; residual-framing lexicon authored AND bound
-       here per operator OQ-A ruling 2026-12-08; dual-layer auditable-vs-
-       promise split; progressive disclosure inherited from
-       `assistant-contract` §7). Brief v2 with CA-3 D1–D5 operator answers
-       (D1 lexicon = b; D2 structural non-triviality; D3 abort surface = a;
-       D4 passive audit; D5 id/shape = a)
- 2. [x] Run the session; landed spec `docent-contract` 0.1.0 (10 chapters)
-       via Documentation Worker with operator approve of the four
-       residual-framing phrases; closes BLG-sess-ret-1 and BLG-sess-doc-1
-       (absorption closure points recorded in both backlog notes)
-
 ## Session conventions
 
 - Boundary litmus (every task brief, sess-system-boundaries D5): *does this
@@ -105,6 +41,8 @@ Resolved, 4 roles, 1 round; see sessions/sess-docent-spec/consensus-doc.md):
   external actors are permitted; external workflows are not.
 
 ## Archived
+- 2026-12-09: Docent spec track (opened from sess-docent-spec-readiness 2026-12-08) — all three sessions done: DS-1 control-skill pedagogy (Resolved), DS-2 chain closure (Resolved), DS-3 docent spec landed `docent-contract` 0.1.0 (10 chapters; four residual-framing phrases operator-approved) and closed BLG-sess-ret-1 / BLG-sess-doc-1; `assistant-contract` §6 xref bumped 0.1.1. Commits 7613773 / afc12e5 / 9f693d4 / 5d5d3c0.
+
 - 2026-12-08: Assistant spec track (opened from sess-assistant-spec-readiness) — all 5 items done: AI-1 typology session (Resolved), AI-2 sess-assistant-spec (Resolved, 4 roles, 2 rounds, no blocks; CA-3 D1–D5) landed spec `assistant-contract` 0.1.0 (prompt contract split table, protocol shape notes, threat-model A–D bound to submission payload fields, red-team corpus, sole-barrier residual chapter, [provisional] delegatable predicate, labels + progressive disclosure), AI-3/AI-4 done earlier, AI-5 brief prepared (brief v2). BLG-sess-tec-1/mat-2 resolved, tec-2 stays adjacent. Five drafting-time open questions attach to future landing/drafting; below-submission chain segment carried to "Docent spec track" D-1. Consensus: sessions/sess-assistant-spec/consensus-doc.md.
 
 - 2026-12-08: Assistant weak-spot typology (sess-assistant-weak-spot-typology) — Resolved (4 roles, 1 round, no blocks; HCD conditional-agree satisfied in-document). Closed mode-B stage-2 typed-annotation typology: categories prerequisite-gap (missing_requires_link / insufficient_bridge_depth / late_leaf_dependency), contradiction (semantic / referential / scope), adversarial-phrasing (framing-pattern / foreign-injection); depth ceiling 1; journal counts categories only (§4); per-category direction-phrase; normative coverage rule + two §2.6 declaration-extension notes; §2.7 structural-prerequisite-bridge stays distinct escalation; AI-2 reserved labels/threat-model/rendering/self-hallucination. Consensus: sessions/sess-assistant-weak-spot-typology/consensus-doc.md. Carried to "Assistant spec track" AI-4 (spec-text landing) / AI-5 (AI-2 brief inputs).
