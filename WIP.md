@@ -21,7 +21,7 @@
       consensus `sess-technician-journal-model` §6; discard-trace shape fixed
       there (per-dropped `{dropped-id, applying-rule-id}`, identifiers only,
       magnitudes deferred); no separate consilium
-4. [ ] Landing consilium `sess-technician-spec`: compose
+4. [x] Landing consilium `sess-technician-spec`: compose
       `technician-contract` 0.1.0 — scope, pointer discipline over the three
       annexes (+ `calibration-telemetry`, `professor-vocabulary`), component
       shell/function inventory, invocation contract, no-own-authority,
@@ -32,7 +32,13 @@
       litmus;
       calibration adaptation by pointer
       only (AI-2 gradualness item untouched); land via Documentation Worker
-      after operator approve
+      after operator approve —
+      done 2026-12-09: 8-chapter composition shell `technician-contract`
+      0.1.0 landed (Status draft); operator decisions: named §8 residual for
+      refusal-journal completeness (3-vs-1), rejection-side-durable torn
+      refusals, §2 landed-owners-only table (consensuses = inline provenance,
+      not norm carriers); verbatim anti-slippage trio landed; no annex
+      edited; consensus `sessions/sess-technician-spec/consensus-doc.md`
 5. [ ] Post-landing sync: `learning-process` §4 pointer to
       `technician-contract` (minor bump), `docs/guide/progress` /
       `docs/guide/material-authoring` pin check, manifest regen by the

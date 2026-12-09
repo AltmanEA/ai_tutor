@@ -287,6 +287,15 @@ documents:
     type: spec
     changelog-path: CHANGELOGS/project-concept.changes.md
 
+  - id: technician-contract
+    path: docs/spec/technician-contract/index.md
+    title: Technician Contract
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/technician-contract.changes.md
+
   - id: technician-read-path
     path: docs/spec/technician-read-path/index.md
     title: Technician Read-Path
