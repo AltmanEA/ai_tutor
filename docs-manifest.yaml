@@ -17,7 +17,7 @@ documents:
   - id: assistant-contract
     path: docs/spec/assistant-contract/index.md
     title: Assistant Contract
-    version: 0.2.0
+    version: 0.3.0
     status: draft
     abstraction: format
     type: spec
@@ -44,11 +44,20 @@ documents:
   - id: docent-contract
     path: docs/spec/docent-contract/index.md
     title: Docent Contract
-    version: 0.1.0
+    version: 0.1.1
     status: draft
     abstraction: format
     type: spec
     changelog-path: CHANGELOGS/docent-contract.changes.md
+
+  - id: docent-control-pedagogy
+    path: docs/spec/docent-control-pedagogy/index.md
+    title: Docent Control-Skill Pedagogy
+    version: 0.1.0
+    status: active
+    abstraction: conceptual
+    type: spec
+    changelog-path: CHANGELOGS/docent-control-pedagogy.changes.md
 
   - id: docent-explain
     path: docs/spec/docent-explain/index.md
@@ -58,6 +67,15 @@ documents:
     abstraction: format
     type: spec
     changelog-path: CHANGELOGS/docent-explain.changes.md
+
+  - id: docent-render-closure
+    path: docs/spec/docent-render-closure/index.md
+    title: Docent Render→Student Closure
+    version: 0.1.0
+    status: active
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/docent-render-closure.changes.md
 
   - id: evidence-record
     path: docs/spec/evidence-record/index.md
@@ -107,7 +125,7 @@ documents:
   - id: guide-exam
     path: docs/guide/exam/index.md
     title: Как устроен экзамен
-    version: 0.4.4
+    version: 0.4.5
     status: draft
     abstraction: reference
     type: guide
@@ -119,7 +137,7 @@ documents:
       - id: project-concept
         version: 0.16.4
       - id: learning-process
-        version: 0.13.0
+        version: 0.14.0
       - id: grading-model
         version: 0.1.1
       - id: item-bank
@@ -169,13 +187,13 @@ documents:
   - id: guide-progress
     path: docs/guide/progress/index.md
     title: Как устроен прогресс студента
-    version: 0.1.4
+    version: 0.1.5
     status: draft
     abstraction: reference
     type: guide
     spec_refs:
       - id: learning-process
-        version: 0.13.0
+        version: 0.14.0
       - id: glossary
         version: 0.17.0
       - id: project-concept
@@ -211,7 +229,7 @@ documents:
   - id: learning-process
     path: docs/spec/learning-process/index.md
     title: Learning Process
-    version: 0.13.0
+    version: 0.14.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -256,7 +274,7 @@ documents:
   - id: principles
     path: docs/guide/principles/index.md
     title: 'Как устроен ai_tutor: принципы'
-    version: 0.7.7
+    version: 0.7.8
     status: draft
     abstraction: reference
     type: guide
@@ -266,7 +284,7 @@ documents:
       - id: glossary
         version: 0.17.0
       - id: learning-process
-        version: 0.13.0
+        version: 0.14.0
     changelog-path: CHANGELOGS/principles.changes.md
 
   - id: professor-vocabulary

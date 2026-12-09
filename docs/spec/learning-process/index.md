@@ -1,6 +1,6 @@
 # Learning Process
 id: learning-process
-Version: 0.13.0
+Version: 0.14.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/learning-process.changes.md
@@ -208,5 +208,5 @@ slice) is the `calibration-telemetry` annex; the behavioural-error vocabulary
 governance (certification criterion, cap, inertness, lifecycle) is the
 `professor-vocabulary` annex. The contract-level composition shell over
 these annexes (component shell, invocation contract, journal composition,
-two-channel audit output) is the `technician-contract`.
+two-channel audit output) is the `technician-contract`; the Docent control-skill pedagogy norms are the `docent-control-pedagogy` annex; the Docent render→Student segment invariants are the `docent-render-closure` annex.
 

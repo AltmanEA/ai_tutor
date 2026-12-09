@@ -118,19 +118,20 @@ implementation exists yet — re-evaluate at the next session
       prerequisite list in consensus §7; no `check_all` rule extension;
       Project-Wide 3/3 approved → BLG-sess-doc-3/4/5; consensus
       `sessions/sess-docent-norm-carrier-triage/consensus-doc.md`
-2. [ ] Execute migration via Documentation Worker (propose → operator approve
-      → ONE atomic commit): annexes `docent-control-pedagogy` 0.1.0 active +
-      `docent-render-closure` 0.1.0 active (bodies copied unchanged from the
-      DS-1/DS-2 Decision sections, §1–§10 verbatim, provenance/supersession
-      header first line), manifest regen, changelogs, `docent-contract`
-      §2/header/§6 pointer flips (length-neutral, 200/200 ceiling),
-      `assistant-contract` §6 flip (phrasing preserved), `learning-process`
-      §4 index additions; record `check_all` baseline comparison (any
-      incidental closure of the 3 legacy lows) in the landing summary;
-      consensuses stay immutable — citation-only; retention:
-      `sessions/sess-control-skill-pedagogy/` and
-      `sessions/sess-docent-chain-closure/` survive untouched until this
-      commit lands
+2. [x] Execute migration via Documentation Worker (propose → operator approve
+      → ONE atomic commit) —
+      done 2026-12-09: `docent-control-pedagogy` 0.1.0 active +
+      `docent-render-closure` 0.1.0 active landed (DS-1/DS-2 Decision bodies
+      verbatim, §1–§10 preserved, provenance/supersession header first line;
+      presentation-only reflow within the 200-line ceiling); `docent-contract`
+      0.1.1 (landed-owners-only §2 table, 11 pointer flips, 200/200 lines);
+      `assistant-contract` 0.3.0 (§6 sole-barrier carrier hygiene,
+      "carried authoritatively by" phrasing preserved); `learning-process`
+      0.14.0 (§4 index additions); guides re-pinned (progress 0.1.5,
+      exam 0.4.5, principles 0.7.8); consensuses immutable citation-only;
+      audit delta: +4 low design-accepted verbatim §2.6 cross-file anchors,
+      no incidental closure of the 3 legacy lows, zero high/medium, zero
+      guide-stale; retention notes may now be removed (migration landed)
 
 ## Session conventions
 

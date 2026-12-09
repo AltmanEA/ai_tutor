@@ -1,14 +1,14 @@
 # Docent Contract
 id: docent-contract
-Version: 0.1.0
+Version: 0.1.1
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/docent-contract.changes.md
 
 Contract-level specification of the Docent prompt contract. Decided by
 consensus `sess-docent-spec` (2026-12-08); it composes `docent-explain`
-§2–§7, consensus `sess-control-skill-pedagogy` §1–§10 and consensus
-`sess-docent-chain-closure` §1–§10 by pointer — never restated; the
+§2–§7, `docent-control-pedagogy` §1–§10 and `docent-render-closure`
+§1–§10 by pointer — never restated; the
 explanation skill stays owned by `docent-explain`. Chapters: composition
 rule; formative-check authoring; repetition-selection leakage; residual-
 framing phrase set; abort/recovery surface; auditability split and pre-pilot
@@ -23,8 +23,8 @@ ruling; residuals declared, never gated). Magnitudes stay calibration-owned.
   Student-visible abort/recovery surface; the auditable-vs-promise split and
   pre-pilot audit package; landing obligations.
 - Out of scope: the explanation-step procedure (`docent-explain` §2–§7); the
-  control-skill pedagogy (consensus `sess-control-skill-pedagogy` §1–§10);
-  render pipeline internals (consensus `sess-docent-chain-closure` §1–§10);
+  control-skill pedagogy (`docent-control-pedagogy` §1–§10); the render pipeline
+  internals (`docent-render-closure` §1–§10);
   storage schemas (the Technician contracts, `learning-process` §4); prompt
   texts and script wording beyond the mandated phrase set; numeric
   magnitudes, retry bounds and per-step-type enumeration; the exam side
@@ -39,8 +39,8 @@ Assembled, not re-derived, from these owners:
 | --- | --- |
 | `docent-explain` §2–§7 | explanation procedure, brief review, farming bound, consolidation frame, error annotation, audit split |
 | `learning-process` §1–§4 | mastery picture, substitution, Docent modes, stored evidence |
-| `sess-control-skill-pedagogy` §1–§10 | branch inheritance, step-type priorities, material ordering, guided-practice switch and exit, failure scope, recognition vs recall, decay-laundering invariant |
-| `sess-docent-chain-closure` §1–§10 | render pipeline, `version_token` map, closed auditable subset, D5 opacity residual |
+| `docent-control-pedagogy` §1–§10 | branch inheritance, step-type priorities, material ordering, guided-practice switch and exit, failure scope, recognition vs recall, decay-laundering invariant |
+| `docent-render-closure` §1–§10 | render pipeline, `version_token` map, closed auditable subset, D5 opacity residual |
 | `assistant-contract` §6 | threat-model deferral to the render→Student chain segment (consumed xref; separate commit) |
 | `technician-read-path`, `technician-write-gates`, `technician-retention-dynamics` | token validation, write gates, calibration-owned values |
 | `knowledge-model` | atom identities and `requires` closure |
@@ -59,7 +59,7 @@ At a step boundary the Docent reads the mastery picture, validates the
 skill inside the mode envelope, and forms output through the render pipeline
 (§6).
 
-- **Branch inheritance** (`sess-control-skill-pedagogy` §1): in "study next"
+- **Branch inheritance** (`docent-control-pedagogy` §1): in "study next"
   the Docent selects material under the step-type and material-selection
   ordering (failure → practice before re-explanation; depth before breadth →
   shortest `requires`-closure → diversification at the re-offer ceiling →
@@ -88,7 +88,7 @@ not a summative exam item (`exam` §3 blind-authoring stays summative-only).
   distinguishes the **eligibility channel** (recognition vs recall) from the
   item/atom type and verifier — not a new stored attribute or outcome
   cardinality; the token space stays `{success, failure}`.
-- **Recognition containment** (`sess-control-skill-pedagogy` §6–§7):
+- **Recognition containment** (`docent-control-pedagogy` §6–§7):
   recognition may earn a standard success token but cannot close the
   familiarity gate alone or reset the refresh budget; reset and exit require
   active reproduction (recall).
@@ -102,7 +102,7 @@ not a summative exam item (`exam` §3 blind-authoring stays summative-only).
 - **Guided-practice switch is a hard behavioral invariant:** after N
   consecutive retrieval failures on a sense the step type changes to guided
   practice (retrieval-first, no new explanations, positive framing); N stays
-  calibration-owned (`sess-control-skill-pedagogy` §2/§4).
+  calibration-owned (`docent-control-pedagogy` §2/§4).
 - **Pre-pilot audit item (passive):** formative evidence tokens correlate
   with retained knowledge structure, reproducible from evidence alone — a
   passive read of the evidence-token schema joined against the
@@ -127,8 +127,8 @@ not a summative exam item (`exam` §3 blind-authoring stays summative-only).
 
 ## 6. Render→Student segment (consumed by pointer)
 
-Consensus `sess-docent-chain-closure` §1–§10 lands as binding
-prompt-contract text by pointer — no re-litigation, no second
+`docent-render-closure` §1–§10 lands as binding prompt-contract text
+by pointer (decided by consensus `sess-docent-chain-closure`; provenance only) — no re-litigation, no second
 `assistant-contract` bump.
 
 - **Four-stage pipeline:** build → tone-unification (promise) → final-check
@@ -179,16 +179,16 @@ opacity constraints before approval, and landing is gated on operator approval.
   selection or register switch.
 - **Single parallel-template family:** both abort channels — a
   system-initiated redirect (failure cluster or gate deferral) and
-  Student-named-object handling under `sess-control-skill-pedagogy` §1 branch
+  Student-named-object handling under `docent-control-pedagogy` §1 branch
   inheritance — are expressed through slot substitution only, sharing
   sentence rhythm and a word-count band, with no channel-specific discourse
   markers and no numeric cadence limit.
 - **Scope boundary:** the explicit structural distinction binds at the
   switch-entry moment; at exit, ordinary neutral continuation language
-  applies (`sess-control-skill-pedagogy` §8). The two obligations govern
+  applies (`docent-control-pedagogy` §8). The two obligations govern
   different flow points.
 - **Neutral-process rationale only on switches and overrides**
-  (`sess-control-skill-pedagogy` §8); no reference to retention level, decay,
+  (`docent-control-pedagogy` §8); no reference to retention level, decay,
   queue position or failure; no "gap", "deficiency" or "error" vocabulary; no
   new Student-facing error-state.
 - **Declared residuals:** the interaction-pattern side channel
@@ -230,4 +230,4 @@ opacity constraints before approval, and landing is gated on operator approval.
   named as invariants, never re-valued (`technician-retention-dynamics` §7).
 - **Landing obligations:** this spec lands through the Documentation Worker;
   the `assistant-contract` §6 xref minor bump is a separate commit naming
-  `sess-docent-chain-closure`; BLG-sess-ret-1 and BLG-sess-doc-1 close here.
+  `sess-docent-chain-closure` (carrier now `docent-render-closure`); BLG-sess-ret-1 and BLG-sess-doc-1 close here.

@@ -1,0 +1,1 @@
+<!-- CHANGES v0.1.0: Normative carrier for Docent control-skill pedagogy norms migrated from consensus sess-control-skill-pedagogy Decision section (WIP Docent draft-exit track item 2; triage sess-docent-norm-carrier-triage 2026-12-09 operator approve); body verbatim numbering preserved provenance/supersession header first line -->

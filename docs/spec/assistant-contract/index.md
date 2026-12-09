@@ -1,6 +1,6 @@
 # Assistant Contract
 id: assistant-contract
-Version: 0.2.0
+Version: 0.3.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/assistant-contract.changes.md
@@ -125,9 +125,10 @@ are operational configuration where marked.
 - **Three-tier post-submission chain:** the submission is audit-covered; the
   Docent render→Student segment is guarded solely by the **Professor
   content-approval gate** (the declared sole barrier). That segment's
-  invariants are carried authoritatively by consensus
-  `sess-docent-chain-closure` at this revision and are landed as binding
-  prompt-contract text by pointer in `docent-contract` — no re-litigation, no
+  invariants are carried authoritatively by `docent-render-closure` at this
+  revision (decided by consensus `sess-docent-chain-closure`; provenance only)
+  and are landed as binding prompt-contract text by pointer in
+  `docent-contract` — no re-litigation, no
   second bump; off-platform use is a known out-of-band path.
 - Bidirectional residual amplification (scenario C; docs/spec/material-authoring-modes/index.md §2.6 declaration) is declared with its
   two-stage structure. The self-hallucination advisory dimension and
