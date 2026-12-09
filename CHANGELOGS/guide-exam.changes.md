@@ -1,3 +1,4 @@
+<!-- CHANGES v0.4.4: Guide pin re-sync: learning-process 0.13.0 (technician-contract sixth-pointer landing, WIP item 5 post-landing sync addendum, operator approve 2026-12-09); no body change -->
 <!-- CHANGES v0.4.3: Guide pin re-sync: glossary 0.17.0, project-concept 0.16.4 (sess-material-authoring-principles landing) -->
 <!-- CHANGES v0.4.2: consensus sess-calibration-telemetry: calibration-telemetry annex landing -->
 <!-- CHANGES v0.4.1: Re-pin spec_refs to learning-process 0.11.0, glossary 0.15.1, project-concept 0.16.3 (guide pin sync, WIP item 8) -->

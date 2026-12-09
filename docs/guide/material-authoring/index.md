@@ -1,14 +1,14 @@
 # Создание учебных материалов
 
 id: guide-material-authoring
-Version: 0.1.0
+Version: 0.1.1
 Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/guide-material-authoring.changes.md
 spec_refs:
   - {id: material-authoring, version: 0.4.0}
-  - {id: material-authoring-modes, version: 0.1.0}
-  - {id: material-authoring-contract, version: 0.1.0}
+  - {id: material-authoring-modes, version: 0.2.0}
+  - {id: material-authoring-contract, version: 0.2.0}
   - {id: glossary, version: 0.17.0}
 
 Как устроена подготовка учебных материалов: кто что делает, через какие

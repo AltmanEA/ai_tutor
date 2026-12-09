@@ -39,10 +39,16 @@
       refusals, §2 landed-owners-only table (consensuses = inline provenance,
       not norm carriers); verbatim anti-slippage trio landed; no annex
       edited; consensus `sessions/sess-technician-spec/consensus-doc.md`
-5. [ ] Post-landing sync: `learning-process` §4 pointer to
+5. [x] Post-landing sync: `learning-process` §4 pointer to
       `technician-contract` (minor bump), `docs/guide/progress` /
       `docs/guide/material-authoring` pin check, manifest regen by the
-      Documentation Worker; one atomic commit per logical update
+      Documentation Worker; one atomic commit per logical update —
+      done 2026-12-09: sixth composition-shell pointer added to
+      `learning-process` §4 (0.13.0); guides re-pinned (progress 0.1.3,
+      material-authoring 0.1.1, exam 0.4.4, principles 0.7.7 — addendum
+      covers exam/principles pins the bump made stale, operator-approved);
+      all four guide-stale advisories closed (baseline low findings
+      7 -> 5)
 6. [ ] Post-landing BLG-sess-tec-2 disposition: minor extension of the
       `[provisional]` delegatable list in `assistant-contract` §7 and the
       xref bump (not a prerequisite consilium;

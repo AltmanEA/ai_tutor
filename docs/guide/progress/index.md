@@ -1,11 +1,11 @@
 # Как устроен прогресс студента
 id: guide-progress
-Version: 0.1.2
+Version: 0.1.3
 Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/guide-progress.changes.md
 spec_refs:
-  - {id: learning-process, version: 0.12.0}
+  - {id: learning-process, version: 0.13.0}
   - {id: glossary, version: 0.17.0}
   - {id: project-concept, version: 0.16.4}
   - {id: docent-explain, version: 0.1.0}

@@ -1,3 +1,4 @@
+<!-- CHANGES v0.13.0: Sixth contract-level pointer in section 4 to technician-contract 0.1.0 composition shell (consensus sess-technician-spec, operator approve 2026-12-09; WIP item 5 post-landing sync) -->
 <!-- CHANGES v0.12.0: consensus sess-calibration-telemetry: calibration-telemetry annex landing -->
 <!-- CHANGES v0.11.0: Pointer to professor-vocabulary annex in section 4 (consensus sess-professor-vocabulary) -->
 <!-- CHANGES v0.10.0: Pointer to technician-retention-dynamics annex in section 4 (consensus sess-technician-retention-dynamics) -->
