@@ -87,7 +87,17 @@ Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system
       deliverables generated under `technician-impl-decisions/` (ADR.md + 3 schema files + decay
       placeholder config); operator approve given; Phase 0 unlocked; consensus
       `sessions/sess-technician-impl-decisions/consensus-doc.md`
-2. [ ] Phase 0 — Infrastructure: `pyproject.toml` / setup, CLI entry point (JSON stdin/stdout + exit code), config loader (all magnitudes externalised), abstract storage interface + JSON-filestore adapter (placeholder), format-version check
+2. [x] Phase 0 — Infrastructure: `pyproject.toml` / setup, CLI entry point (JSON stdin/stdout + exit code), config loader (all magnitudes externalised), abstract storage interface + JSON-filestore adapter (placeholder), format-version check —
+      done 2026-12-09: Implementation Worker cycle (1 iteration, 115/115 tests green in both
+      worktree and main tree); package `technician/` landed (canon.py RFC-8785-style canon +
+      domain tags + chain_hash; envelope.py hand-rolled tec.in.v1/tec.out.v1 validators;
+      config.py loader with ConfigError; storage.py StorageBackend ABC + JsonFilestoreBackend
+      temp→fsync→replace + flock, SqliteBackend stub, probe_environment 3-check; cli.py
+      EXIT_CODE_TABLE 0–6 with stubs 1/3/4/5→6, stateless stdin/stdout echo path, zero
+      tracebacks; version.py FORMAT_VERSION pair + FormatVersionError observed-vs-required);
+      golden vectors in canon-v1.json filled with real SHA-256 digests (AC #14, conformance
+      test now active); pyproject.toml metadata-only; cycle artifacts archived under
+      sessions/sess-technician-impl-phase0/impl-run-2026-12-09T15-00-01/
 3. [ ] Phase 1 — Material validator: parser/validator per `material-format` §1–§6, two-level error detection, CJ entry on invocation, parser tests
 4. [ ] Phase 2 — Write-gates + SAJ: step announcement handler, five-predicate gate chain, CJ append-only writer (hash chain), SAJ entries per `technician-write-gates` §8, gate fixture tests
 5. [ ] Phase 3 — Read-path: mastery picture pure functions (in-memory compute), version_token derivation + validation (SHA-256 placeholder), cache (memory-only placeholder), fresh re-read recovery (state machine: validated → stale → re-read → abort), read-path tests

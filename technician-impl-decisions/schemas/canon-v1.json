@@ -50,7 +50,7 @@
           "timestamp": "2026-12-09T00:00:00Z"
         },
         "tag": "tec-cj-entry/v1:",
-        "expected_hash": "PLACEHOLDER — generate with reference implementation",
+        "expected_hash": "a635c3a54bc0835b19008da474adc212d479758c5d12a9b13195710426e393cd",
         "notes": "Genesis entry: entry[-1].hash replaced by scope-bound tag string"
       },
       {
@@ -62,7 +62,7 @@
           "timestamp": "2026-12-09T00:00:01Z"
         },
         "tag": "tec-cj-entry/v1:",
-        "expected_hash": "PLACEHOLDER — generate with reference implementation",
+        "expected_hash": "5b289ed13b06894b1575aabf9492892f8719b0d09503fc513b6242feaafc1d7f",
         "notes": "Chained entry: prev_hash from previous entry"
       }
     ],

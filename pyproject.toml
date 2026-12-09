@@ -1,0 +1,9 @@
+[project]
+name = "technician"
+version = "0.1.0"
+description = "Technician — deterministic supporting-software CLI bundle (zero-install, stdlib only, JSON stdin/stdout)"
+requires-python = ">=3.10"
+
+# Packaging metadata only. The bundle is zero-install: `python3 -m technician`
+# runs from the repository root with no pip install and no build step; there
+# are deliberately no dependencies and no [build-system] section.
