@@ -130,3 +130,33 @@
 - justification_hash: sha256:61f86b193e0d2bb118d4174c36af0e41d2ba6c69952b67778aa2419f28cefbf3
 
 
+## BLG-sess-doc-3
+- summary: Sweep and fix remaining consensus-as-norm-carrier declarations in docs/spec
+- origin: sess-docent-norm-carrier-triage/reliability-security
+- related_subjects: SUBJ-001, SUBJ-005
+- severity: medium
+- impact: status_label wording owned only by sess-s5 consensus doc
+- status: open
+- justification_hash: sha256:8f9c971566524db97c3c3946cedf9521554dbd1e91c48e74f38d93fe8dbb33f2
+
+
+## BLG-sess-doc-4
+- summary: Prohibit sessions/-pointed norm owners in documentation-rules
+- origin: sess-docent-norm-carrier-triage/operations
+- related_subjects: SUBJ-001, SUBJ-003
+- severity: medium
+- impact: prevention; closes the class before more drafts accrue it
+- status: open
+- justification_hash: sha256:09146293960b6ed3f80ade414dca768fd7482003299e57dcddae38f78cd0a8c1
+
+
+## BLG-sess-doc-5
+- summary: Define draft-exit criteria convention for contract specs
+- origin: sess-docent-norm-carrier-triage/architect
+- related_subjects: SUBJ-004
+- severity: low
+- impact: docent-contract is first draft-exit; pattern will recur
+- status: open
+- justification_hash: sha256:116994e3dc2bdbe0d53cab6a1e8a4610c868831f759b4e4382365c45b71e39d0
+
+

@@ -94,6 +94,44 @@ implementation exists yet — re-evaluate at the next session
       explainability (why a knob moved); deferred by operator directive 3,
       `calibration-telemetry` annex §4
 
+## Docent contract draft-exit (norm-carrier migration) track (opened 2026-12-09)
+
+1. [x] Triage consilium `sess-docent-norm-carrier-triage` (Medium) — disposition
+      of the two rival-consensus rows in `docent-contract` §2 owners table
+      (`sess-control-skill-pedagogy` §1–§10, `sess-docent-chain-closure`
+      §1–§10: norms carried outside `docs/`, in conflict with the
+      landed-owners-only precedent of `technician-contract` §2) and the
+      matching authoritative-carrier declaration in `assistant-contract` §6;
+      decide migration route per norm cluster (new `docs/spec` annex vs
+      in-body absorption at draft exit vs fold into existing spec), no
+      re-litigation of norm bodies; produce draft-exit prerequisite list for
+      `docent-contract` —
+      done 2026-12-09: Resolved (4 roles support; 1 discussion round;
+      two-step commit variant withdrawn in favor of the atomic rule); route
+      (a) annex-per-consensus ×2 adopted, absorption dead (docent-contract at
+      the 200/200 line ceiling), fold-in ineligible (`docent-explain` §1
+      disowns the control skill); §1–§10 numbering verbatim; provenance/
+      supersession header mandatory; §6 `assistant-contract` rewrite =
+      carrier hygiene preserving "carried authoritatively by" phrasing;
+      operator ratified Status `active` + ids
+      `docent-control-pedagogy`/`docent-render-closure`; draft-exit
+      prerequisite list in consensus §7; no `check_all` rule extension;
+      Project-Wide 3/3 approved → BLG-sess-doc-3/4/5; consensus
+      `sessions/sess-docent-norm-carrier-triage/consensus-doc.md`
+2. [ ] Execute migration via Documentation Worker (propose → operator approve
+      → ONE atomic commit): annexes `docent-control-pedagogy` 0.1.0 active +
+      `docent-render-closure` 0.1.0 active (bodies copied unchanged from the
+      DS-1/DS-2 Decision sections, §1–§10 verbatim, provenance/supersession
+      header first line), manifest regen, changelogs, `docent-contract`
+      §2/header/§6 pointer flips (length-neutral, 200/200 ceiling),
+      `assistant-contract` §6 flip (phrasing preserved), `learning-process`
+      §4 index additions; record `check_all` baseline comparison (any
+      incidental closure of the 3 legacy lows) in the landing summary;
+      consensuses stay immutable — citation-only; retention:
+      `sessions/sess-control-skill-pedagogy/` and
+      `sessions/sess-docent-chain-closure/` survive untouched until this
+      commit lands
+
 ## Session conventions
 
 - Boundary litmus (every task brief, sess-system-boundaries D5): *does this
