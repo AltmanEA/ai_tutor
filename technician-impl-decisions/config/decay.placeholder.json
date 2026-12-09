@@ -1,0 +1,23 @@
+{
+  "formula": "power_law_v1",
+  "formula_description": "Placeholder shape for the retention decay fold. Closed-enum id selecting a compiled-in template; magnitudes live in config only. Normative sentence (ADR Decision 3): any valued constant appearing in a spec-adjacent placeholder artifact is a defect.",
+  "slots": {
+    "decay_rate": {
+      "bound_ref": "retention-dynamics §7 — decay-rate knob (config-owned, never valued in spec)"
+    },
+    "refresh_diminishing_counter": {
+      "bound_ref": "retention-dynamics §2 — diminishing refresh counter (config-owned)"
+    },
+    "floor_or_clamp_presence": {
+      "bound_ref": "retention-dynamics — floor/clamp posture (named, value config-owned)"
+    }
+  },
+  "params": {},
+  "params_note": "Empty by design: values inherited by pointer from retention-dynamics §7 consensus baselines post-pilot. Phase 4 is unblocked because the slot set is complete.",
+  "params_version": "0.0.0",
+  "integrity": {
+    "digest_addressing": "config checksum over canonical serialization (canon-v1)",
+    "resolution": "params_version resolved against registry at append time — pointer integrity validated, never assumed from stdin"
+  },
+  "replay": "pinned config snapshot offline-resolvable from stored snapshot — 'configuration alone' (technician-contract §7) means self-contained"
+}

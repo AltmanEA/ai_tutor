@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "tec-in-v1",
+  "title": "Technician Input Envelope v1",
+  "description": "Request envelope for Technician CLI invocation. One call = one student-scope. Idempotency keyed by step_id.",
+  "type": "object",
+  "required": ["schema_version", "step_id", "scope", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Envelope schema version (machine-detectable drift guard)"
+    },
+    "step_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "maxLength": 36,
+      "description": "Opaque UUID v4, lowercase canonical form. Applied before any hashing/filename/SQL-key use. Whole-reject on mismatch."
+    },
+    "scope": {
+      "type": "object",
+      "required": ["student_scope"],
+      "additionalProperties": false,
+      "properties": {
+        "student_scope": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "maxLength": 36,
+          "description": "Student scope identifier (UUID v4). Exactly one value — mixed scopes structurally unrepresentable."
+        }
+      },
+      "description": "Scope block. One call = one student-scope (contract §4). Schema enforces cardinality; wrong/mixed-scope refusal collapses to schema violation."
+    },
+    "parameters_ptr": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z0-9_.-]+:[0-9]+\\.[0-9]+\\.[0-9]+$",
+        "description": "Config pointer: key:semver. Resolved against registry at append time — pointer integrity validated, never assumed."
+      },
+      "description": "In-force-parameter pointers (never values). CJ records pointers; config artifacts digest-addressed."
+    },
+    "data": {
+      "type": "object",
+      "description": "Operation-specific payload. Every field is closed-enum string, identifier matching registered alphabet, or pointer. Free text has no legal destination.",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Closed-enum string or identifier (max 128 chars)"
+          },
+          {
+            "type": "object",
+            "description": "Pointer object (config key + version)"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "identifier_regex": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{1,64}$",
+      "description": "Generic identifier alphabet (step_id, item_id, rule_id)"
+    },
+    "namespace_code_regex": {
+      "type": "string",
+      "pattern": "^(tec\\.(write|read)\\.|mat\\.round\\.|prof\\.voc\\.)[a-z0-9_.]+$",
+      "description": "Namespaced reason code pattern (journal-model §3)"
+    }
+  }
+}

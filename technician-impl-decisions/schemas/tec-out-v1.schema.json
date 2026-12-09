@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "tec-out-v1",
+  "title": "Technician Output Envelope v1",
+  "description": "Response envelope for Technician CLI invocation. Agent channel: strictly machine JSON + exit code. Professor channel: in-process, off this path (contract §7).",
+  "type": "object",
+  "required": ["schema_version", "result", "journal_ref"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Envelope schema version (machine-detectable drift guard)"
+    },
+    "result": {
+      "type": "object",
+      "required": ["status", "code"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ok", "rejected"],
+          "description": "Invocation outcome"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^(tec\\.(write|read)\\.|mat\\.round\\.|prof\\.voc\\.)[a-z0-9_.]+$",
+          "description": "Namespaced reason code (one outcome = exactly one code). Exit-code table: 0=accept, 1=gate-reject, 2=envelope-validation, 3=format-version, 4=scope, 5=chain-verification, 6=internal-error."
+        },
+        "payload": {
+          "type": "object",
+          "description": "Observable result payload. Carries only identifiers, enums, hashes, numeric retention values. Validator runs on output (defense in depth). Byte-identical on idempotent replay.",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "journal_ref": {
+      "type": "object",
+      "required": ["entry_hash"],
+      "additionalProperties": false,
+      "properties": {
+        "entry_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 hex digest of CJ entry (domain tag: tec-cj-entry/v1:)"
+        },
+        "replay_of": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Present on idempotent replay: pointer to original entry hash. Replay carries own minimal CJ entry with fresh timestamp."
+        }
+      },
+      "description": "Journal reference. Rejection-side-durable: refused CJ entry written+fsynced before non-zero exit."
+    }
+  },
+  "$defs": {
+    "namespaced_code": {
+      "type": "string",
+      "pattern": "^(tec\\.(write|read)\\.|mat\\.round\\.|prof\\.voc\\.)[a-z0-9_.]+$",
+      "description": "Namespace registration (journal-model §3): tec.write.*, tec.read.*, mat.round.*, prof.voc.*"
+    },
+    "sha256_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hex digest (64 chars lowercase)"
+    }
+  },
+  "notes": [
+    "Professor channel (professor_summary) stays in-process, off agent-output path (contract §7).",
+    "No traceback or free text ever reaches stdout/stderr (catch-all internal-error mapping, exit 6).",
+    "In-bundle reason-code glossary ships as documentation-in-package (keyed by namespace owner).",
+    "Idempotent replay: byte-identical payload + own minimal CJ entry (replay_of pointer, fresh timestamp)."
+  ]
+}

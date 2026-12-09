@@ -61,6 +61,41 @@
       (technician-contract 0.1.1, technician-write-gates 0.1.1,
       guide-progress 0.1.4 re-pin); backlog entry resolved
 
+## Technician implementation track (opened 2026-12-09, post-spec)
+
+depends-on: technician-contract 0.1.1 landed (spec-complete), sess-technician-journal-model consensus (CJ/SAJ/CRJ architecture), sess-technician-spec-readiness (composition shell)
+
+Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system components (storage, hash, formula, identity); they MUST pass Council decision before any code is written, per the boundary litmus in Session conventions.
+
+1. [x] Decision consilium `sess-technician-impl-decisions` (Medium) — prerequisite decision block that MUST land before any implementation code:
+      - Storage backend ADR (JSON file-per-student / SQLite / other) with rationale and migration path
+      - Hash function canonisation for CJ chain, input-hash, evidence-version checksum (operator ratify: SHA-256 default)
+      - Decay formula placeholder canonisation (config-driven formula string; operator chooses power-law default parameters or defers exact formula to post-pilot, but a placeholder MUST be chosen to unblock Phase 4)
+      - Technician JSON stdin/stdout schema formalisation (operator ratify: required/optional fields, envelope shape)
+      - `student_id` format (UUID v4 / ULID / course-scoped string; max length; validation regex)
+      - Resolution on per-course vs per-Learning-Project bundle shipping (landing obligation from `technician-contract` §8, open question from readiness D2)
+      - No spec text changes expected; deliverable is ADR doc + JSON schema files as implementation artifacts (outside Documenter scope, per `AGENTS.md` §1.6); operator approve unlocks Phase 0 —
+      done 2026-12-09: Resolved (4 roles, 1 discussion round; all support; HCD conditions bound);
+      six decisions landed: SQLite(WAL, synchronous=FULL)/JSON-fallback with env probe + entry-format
+      parity + replay-walk gate; SHA-256 + RFC-8785-style canon + domain-separation tags + canon_version
+      in format-version pair; declarative closed-enum decay placeholder (zero literals, digest-addressed
+      config); two-envelope JSON schema (tec.in.v1/tec.out.v1, additionalProperties:false, disjoint
+      exit table 0-6, professor channel in-process, idempotent replay = own CJ entry with replay-of);
+      UUID v4 student_id (no-composition rule, ULID rejected, triage operator-owned out-of-bundle);
+      per-Learning-Project bundle from pinned per-course artifacts + build manifest with ladder-depth
+      assertion; OQs resolved: local disk / one course (purge = truncate) / anchor-following via tooling;
+      deliverables generated under `technician-impl-decisions/` (ADR.md + 3 schema files + decay
+      placeholder config); operator approve given; Phase 0 unlocked; consensus
+      `sessions/sess-technician-impl-decisions/consensus-doc.md`
+2. [ ] Phase 0 — Infrastructure: `pyproject.toml` / setup, CLI entry point (JSON stdin/stdout + exit code), config loader (all magnitudes externalised), abstract storage interface + JSON-filestore adapter (placeholder), format-version check
+3. [ ] Phase 1 — Material validator: parser/validator per `material-format` §1–§6, two-level error detection, CJ entry on invocation, parser tests
+4. [ ] Phase 2 — Write-gates + SAJ: step announcement handler, five-predicate gate chain, CJ append-only writer (hash chain), SAJ entries per `technician-write-gates` §8, gate fixture tests
+5. [ ] Phase 3 — Read-path: mastery picture pure functions (in-memory compute), version_token derivation + validation (SHA-256 placeholder), cache (memory-only placeholder), fresh re-read recovery (state machine: validated → stale → re-read → abort), read-path tests
+6. [ ] Phase 4 — Retention engine: config-driven fold computation (placeholder formula from ADR), verified-success reset with cross-item independence guard, retirement lifecycle and purge trigger (Professor-authenticated flag), namespace map 4-phase lookup placeholder, fold determinism tests
+7. [ ] Phase 5 — Professor vocabulary load-gate: per-course enum loader (cap 6), load-time certification gate (structure-visible + banned-term), `out_of_enum` reject code, acceptance/rejection tests
+8. [ ] Phase 6 — Journals (consolidation): CJ persistent chain (per student-scope, file-based per ADR), SAJ full implementation, CRJ for correction rounds (if material-authoring active), chain verification (anchor rotation, verify-before-append), journal integrity tests
+9. [ ] Phase 7 — Telemetry (post-pilot): on-demand signal derivation (`failure-run-length`, `decay-crossing-rate`), aggregate layer (cross-student, course-bound), firewall (on-demand recomputation, zero write on read path). BLOCKER: requires first pilot course runs producing real step evidence tokens; re-evaluate at post-pilot stage per "Post-pilot calibration validation" block
+
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)
 
 depends-on: calibration telemetry contract (closed 2026-12-06 — annex

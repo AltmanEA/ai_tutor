@@ -1,0 +1,76 @@
+{
+  "canon_version": "1",
+  "description": "Canonicalization specification for Technician hashing. Frozen byte-for-byte per ADR Decision 2 (SUBJ-002).",
+  "serialization": {
+    "encoding": "UTF-8",
+    "key_sort": "recursive",
+    "separators": [",", ":"],
+    "whitespace": "none",
+    "ensure_ascii": true,
+    "timestamp_format": "ISO-8601 UTC (fixed precision) OR int epoch-ms",
+    "rules": [
+      "Recursive key sort (alphabetical, case-sensitive)",
+      "Compact separators: no space after comma or colon",
+      "No trailing whitespace or newline padding",
+      "ensure_ascii=True (eliminate encoding ambiguity)",
+      "Timestamps: fixed-precision ISO-8601 UTC strings OR integer epoch-ms (no floats)"
+    ]
+  },
+  "domain_separation_tags": {
+    "tec-cj-entry/v1:": "CJ chain entries (append-only hash chain per student-scope)",
+    "tec-input-hash/v1:": "Input hashes (identifier/structural fields only, never raw content)",
+    "tec-evidence-checksum/v1:": "Evidence-version checksums (version_token derivation)"
+  },
+  "chain_link_construction": {
+    "formula": "entry[i].hash = SHA256(tag || canon_json(body_i || entry[i-1].hash))",
+    "genesis": "SHA256(scope-bound tag string)",
+    "rotation_anchor": "Hash previous segment head under same tagged construction",
+    "notes": [
+      "Tag prefixed before canon_json serialization",
+      "body_i is the CJ entry's logical content (identifier/structural fields only)",
+      "entry[i-1].hash is the previous entry's digest (genesis uses scope-bound tag for entry[0])",
+      "Rotation anchors carry previous segment head as continuity pin (journal-model §5)"
+    ]
+  },
+  "versioning": {
+    "canon_version_field": "canon_version",
+    "format_version_pair": ["bundle_version", "canon_version"],
+    "startup_check": "Validated together before scope resolution (contract §4)",
+    "mismatch_posture": "Refuse writes; refused CJ entry carries dual observed-vs-required pair; never reinterpret across canon versions",
+    "migration": "Rotate-at-anchor only"
+  },
+  "golden_test_vectors": {
+    "description": "Known digests for fixture entries. Bundle ships this file for cross-version conformance proof.",
+    "vectors": [
+      {
+        "fixture": "genesis-entry",
+        "input": {
+          "step_id": "00000000-0000-4000-8000-000000000000",
+          "scope": {"student_scope": "00000000-0000-4000-8000-000000000001"},
+          "timestamp": "2026-12-09T00:00:00Z"
+        },
+        "tag": "tec-cj-entry/v1:",
+        "expected_hash": "PLACEHOLDER — generate with reference implementation",
+        "notes": "Genesis entry: entry[-1].hash replaced by scope-bound tag string"
+      },
+      {
+        "fixture": "chained-entry",
+        "input": {
+          "step_id": "00000000-0000-4000-8000-000000000002",
+          "scope": {"student_scope": "00000000-0000-4000-8000-000000000001"},
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "timestamp": "2026-12-09T00:00:01Z"
+        },
+        "tag": "tec-cj-entry/v1:",
+        "expected_hash": "PLACEHOLDER — generate with reference implementation",
+        "notes": "Chained entry: prev_hash from previous entry"
+      }
+    ],
+    "usage": "Phase-0 acceptance test: forced canon-drift simulation proves fail-closed refusal, not silent rehash"
+  },
+  "compliance": {
+    "boundary_litmus": "No new component — realizes contract §3–§7",
+    "magnitudes_as_config": "All values config-owned; canon spec is structural only",
+    "documenter_scope": "Implementation artifact (AGENTS.md §1.6), not manifest-tracked"
+  }
+}
