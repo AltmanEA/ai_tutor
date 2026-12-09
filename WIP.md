@@ -73,9 +73,9 @@ sessions/sess-docent-chain-closure/consensus-doc.md):
        subset, version_token map (act-validates / acquisition-inherits),
        per-vector staging→replay residual, single neutral abort class,
        D5 opacity residual (§1–§10)
- 3. [ ] Land the `assistant-contract` §6 xref minor bump via Documentation
+ 3. [x] Land the `assistant-contract` §6 xref minor bump via Documentation
        Worker (names `sess-docent-chain-closure` as authoritative carrier;
-       obligation recorded in consensus §9; requires operator approval)
+       obligation recorded in consensus §9; landed 2026-12-09 as 0.1.1)
 
 DS-3 — Docent spec session — SESSION DONE + LANDED 2026-12-09 (consensus
 Resolved, 4 roles, 1 round; see sessions/sess-docent-spec/consensus-doc.md):

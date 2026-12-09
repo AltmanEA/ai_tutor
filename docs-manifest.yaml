@@ -17,7 +17,7 @@ documents:
   - id: assistant-contract
     path: docs/spec/assistant-contract/index.md
     title: Assistant Contract
-    version: 0.1.0
+    version: 0.1.1
     status: draft
     abstraction: format
     type: spec
