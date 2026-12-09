@@ -1,5 +1,52 @@
 # WIP
 
+## Technician (Лаборант) spec track (opened 2026-12-09)
+
+1. [x] Readiness consilium `sess-technician-spec-readiness` (Moderate) —
+      done 2026-12-09: resolved (operator rulings recorded); composition
+      shell + two-tier enforcement ruling; journal-model consilium confirmed
+      as sole
+      pre-drafting gate (item 2 below), step-context narrowed to pre-landing
+      (item 3 below), task-attribution dropped to post-landing BLG (item 6
+      below); consensus
+      `sessions/sess-technician-spec-readiness/consensus-doc.md`
+2. [ ] Prerequisite consilium `sess-technician-journal-model` (confirmed;
+      sole pre-drafting gate): distinct substrate naming + non-overlap
+      clause (computation journal vs step audit journal vs correction-round
+      journal); input depth (hashes + in-force-parameter pointers,
+      retention-class inheritance, no raw values); reject/reason-code
+      namespacing (`tec.write.*`, `tec.read.*`, `mat.round.*`, `prof.voc.*`;
+      owners unchanged); one-call-one-student scope validation + atomicity;
+      journal lifecycle recommendation (per-scope horizon, chain
+      verification, rotation anchor; magnitudes configuration); narrow
+      annex-touch permission (operator-approved 2026-12-09): at most one
+      scoping sentence in `technician-read-path` §7 /
+      `technician-write-gates` §8, default no change
+3. [ ] Short pre-landing consilium `sess-technician-step-context`
+      (confirmed, narrowed; gated on item 2): announcement semantics
+      absorbed into landing (`learning-process` §2, `technician-write-gates`
+      §3-§4); only structural context minimization + discard-trace shape
+      (identifiers + applied rules, magnitudes deferred); absorb into
+      landing if item 2 leaves shape-only rules
+4. [ ] Landing consilium `sess-technician-spec`: compose
+      `technician-contract` 0.1.0 — scope, pointer discipline over the three
+      annexes (+ `calibration-telemetry`, `professor-vocabulary`), component
+      shell/function inventory, invocation contract, no-own-authority,
+      two-tier enforcement ruling (runtime gates + residuals by pointer),
+      journal model/lifecycle, two-channel audit output (in-process
+      closed-enum), version-check failure posture, boundary litmus;
+      calibration adaptation by pointer
+      only (AI-2 gradualness item untouched); land via Documentation Worker
+      after operator approve
+5. [ ] Post-landing sync: `learning-process` §4 pointer to
+      `technician-contract` (minor bump), `docs/guide/progress` /
+      `docs/guide/material-authoring` pin check, manifest regen by the
+      Documentation Worker; one atomic commit per logical update
+6. [ ] Post-landing BLG-sess-tec-2 disposition: minor extension of the
+      `[provisional]` delegatable list in `assistant-contract` §7 and the
+      xref bump (not a prerequisite consilium;
+      `sess-technician-task-attribution` dropped)
+
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)
 
 depends-on: calibration telemetry contract (closed 2026-12-06 — annex
