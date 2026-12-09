@@ -25,8 +25,8 @@
 - related_subjects: SUBJ-003
 - severity: medium
 - impact: Self-validated upward moves; needs deterministic validation
-- status: open
-- note: reopened 2026-12-01 — prior resolution via exam-mode §3 containment contract withdrawn with the exam block (operator decision); carrier now the "Exam redesign" track
+- status: resolved
+- note: Resolved 2026-12-09 by consensus sess-docent-spec (operator approve of the four residual-framing phrases) — landed spec docent-contract 0.1.0 formative-check authoring chapter: atom-anchored answer keys cross-referenced to knowledge-model atom identities, declared verifier schema with recognition-vs-recall eligibility channel (no new stored attribute or outcome cardinality), structural non-triviality in an event-bounded magnitude-free window, quality-diversity across distinct atom-dependency paths, magnitude-free success condition (count-once + generation-source bound + diversity floor), hard guided-practice switch (N calibration-owned); pre-pilot passive audit item (evidence tokens vs retained structure). Absorption closure point per readiness consensus §4.
 - justification_hash: sha256:2b8ca124f0f59123e906e886e7cec3430d95b366e8c8efda5182020ef363d44c
 
 
@@ -36,7 +36,8 @@
 - related_subjects: SUBJ-005
 - severity: medium
 - impact: §1 invisibility guarantee eroded structurally not by framing
-- status: open
+- status: resolved
+- note: Resolved 2026-12-09 by consensus sess-docent-spec (operator approve) — landed spec docent-contract 0.1.0 repetition-selection leakage chapter: delivery invariants (interleaving dispersion, neutral sense naming, no distinguishable queue signals, no decay-keyed tone shift), honest declared residual (structural channel not closed, never gated; partial mitigation, not a closure claim), passive queue-selection entropy audit reading step-audit-journal timestamps (informational, cannot distinguish organic topology from laundering — limit declared), no new K-cap magnitude. Absorption closure point per readiness consensus §5.
 - justification_hash: sha256:1d04e3283a4bf54b79c6a3a89743c9b5dc029418b9814773f6f820f285696bfd
 
 

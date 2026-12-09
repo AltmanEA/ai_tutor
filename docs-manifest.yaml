@@ -41,6 +41,15 @@ documents:
     type: spec
     changelog-path: CHANGELOGS/calibration-telemetry.changes.md
 
+  - id: docent-contract
+    path: docs/spec/docent-contract/index.md
+    title: Docent Contract
+    version: 0.1.0
+    status: draft
+    abstraction: format
+    type: spec
+    changelog-path: CHANGELOGS/docent-contract.changes.md
+
   - id: docent-explain
     path: docs/spec/docent-explain/index.md
     title: Docent Explanation Contract

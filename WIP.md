@@ -77,9 +77,10 @@ sessions/sess-docent-chain-closure/consensus-doc.md):
        Worker (names `sess-docent-chain-closure` as authoritative carrier;
        obligation recorded in consensus §9; requires operator approval)
 
-DS-3 — Docent spec session (opens after DS-1 and DS-2 close):
+DS-3 — Docent spec session — SESSION DONE + LANDED 2026-12-09 (consensus
+Resolved, 4 roles, 1 round; see sessions/sess-docent-spec/consensus-doc.md):
 
- 1. [ ] Brief: prompt contract in examiner/assistant precedent shape;
+ 1. [x] Brief: prompt contract in examiner/assistant precedent shape;
        working frame = readiness consensus §2/§4/§5/§6/§7 (composition vs
        white space; formative-check chapter with atom-anchored answer
        keys, verifier-schema declaration, quality-diversity bound,
@@ -88,9 +89,13 @@ DS-3 — Docent spec session (opens after DS-1 and DS-2 close):
        monitoring audit item; residual-framing lexicon authored AND bound
        here per operator OQ-A ruling 2026-12-08; dual-layer auditable-vs-
        promise split; progressive disclosure inherited from
-       `assistant-contract` §7)
- 2. [ ] Run the session; landing closes BLG-sess-ret-1 and BLG-sess-doc-1
-       (absorption closure point recorded in both backlog notes)
+       `assistant-contract` §7). Brief v2 with CA-3 D1–D5 operator answers
+       (D1 lexicon = b; D2 structural non-triviality; D3 abort surface = a;
+       D4 passive audit; D5 id/shape = a)
+ 2. [x] Run the session; landed spec `docent-contract` 0.1.0 (10 chapters)
+       via Documentation Worker with operator approve of the four
+       residual-framing phrases; closes BLG-sess-ret-1 and BLG-sess-doc-1
+       (absorption closure points recorded in both backlog notes)
 
 ## Session conventions
 
