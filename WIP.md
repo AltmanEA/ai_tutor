@@ -10,31 +10,26 @@
       (item 3 below), task-attribution dropped to post-landing BLG (item 6
       below); consensus
       `sessions/sess-technician-spec-readiness/consensus-doc.md`
-2. [ ] Prerequisite consilium `sess-technician-journal-model` (confirmed;
-      sole pre-drafting gate): distinct substrate naming + non-overlap
-      clause (computation journal vs step audit journal vs correction-round
-      journal); input depth (hashes + in-force-parameter pointers,
-      retention-class inheritance, no raw values); reject/reason-code
-      namespacing (`tec.write.*`, `tec.read.*`, `mat.round.*`, `prof.voc.*`;
-      owners unchanged); one-call-one-student scope validation + atomicity;
-      journal lifecycle recommendation (per-scope horizon, chain
-      verification, rotation anchor; magnitudes configuration); narrow
-      annex-touch permission (operator-approved 2026-12-09): at most one
-      scoping sentence in `technician-read-path` §7 /
-      `technician-write-gates` §8, default no change
-3. [ ] Short pre-landing consilium `sess-technician-step-context`
-      (confirmed, narrowed; gated on item 2): announcement semantics
-      absorbed into landing (`learning-process` §2, `technician-write-gates`
-      §3-§4); only structural context minimization + discard-trace shape
-      (identifiers + applied rules, magnitudes deferred); absorb into
-      landing if item 2 leaves shape-only rules
+2. [x] Prerequisite consilium `sess-technician-journal-model` — done
+      2026-12-09: resolved; CJ/SAJ/CRJ substrate map + non-overlap and
+      double-enumeration, three-way input-depth rule with per-dropped
+      `{id, rule-id}`, four registered namespaces, scope/atomicity/chain and
+      bundle-upgrade postures, persistent per-scope CJ chain with anchor
+      rotation, no annex change, step-context absorbed; consensus
+      `sessions/sess-technician-journal-model/consensus-doc.md`
+3. [x] `sess-technician-step-context` — absorbed into the landing per
+      consensus `sess-technician-journal-model` §6; discard-trace shape fixed
+      there (per-dropped `{dropped-id, applying-rule-id}`, identifiers only,
+      magnitudes deferred); no separate consilium
 4. [ ] Landing consilium `sess-technician-spec`: compose
       `technician-contract` 0.1.0 — scope, pointer discipline over the three
       annexes (+ `calibration-telemetry`, `professor-vocabulary`), component
       shell/function inventory, invocation contract, no-own-authority,
       two-tier enforcement ruling (runtime gates + residuals by pointer),
-      journal model/lifecycle, two-channel audit output (in-process
-      closed-enum), version-check failure posture, boundary litmus;
+      journal model/lifecycle (consensus `sess-technician-journal-model`),
+      discard-trace shape absorbed from item 3, two-channel audit output
+      (in-process closed-enum), version-check failure posture, boundary
+      litmus;
       calibration adaptation by pointer
       only (AI-2 gradualness item untouched); land via Documentation Worker
       after operator approve
