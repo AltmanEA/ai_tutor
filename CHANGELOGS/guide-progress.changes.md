@@ -1,3 +1,4 @@
+<!-- CHANGES v0.1.4: Guide pin re-sync: technician-write-gates 0.1.1 (BLG-sess-tec-2 closure xref sync, WIP item 6, operator approve 2026-12-09); no body change -->
 <!-- CHANGES v0.1.3: Guide pin re-sync: learning-process 0.13.0 (technician-contract sixth-pointer landing, WIP item 5 post-landing sync, operator approve 2026-12-09); no body change -->
 <!-- CHANGES v0.1.2: Guide pin re-sync: glossary 0.17.0, project-concept 0.16.4 (sess-material-authoring-principles landing) -->
 <!-- CHANGES v0.1.1: уточнение секции «Для чего прогресс»: разграничение формативных оценок и оценки Экзамена (operator approve 2026-12-06) -->

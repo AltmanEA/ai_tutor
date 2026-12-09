@@ -15,7 +15,8 @@
 - related_subjects: SUBJ-002, SUBJ-003
 - severity: medium
 - impact: Borderline functions like atom selection lack a rule
-- status: open
+- status: resolved
+- note: Resolved 2026-12-09 (operator approve of the WIP item 6 changeset) — landed spec assistant-contract 0.2.0 section 7: formal criterion on a computation-vs-choice axis (deterministic candidate selection from stored data is delegatable to the Technician; the pedagogical choice among candidates is non-delegable and stays with the Docent, per technician-contract §3 no-pedagogical-choice), which resolves the named borderline atom-selection case and retires the list's [provisional] status; the Technician-side delegatable list is extended by pointer to the technician-contract §3 function inventory (extension-on-closure per sess-assistant-spec CA-3 D2; routing per sess-technician-spec-readiness; deferral per sess-technician-spec). Escalation default (unclear → escalate) unchanged; new classes enter only as minor revisions. Cross-reference sync: technician-contract 0.1.1, technician-write-gates 0.1.1, guide-progress 0.1.4 re-pin.
 - justification_hash: sha256:ab9ef097c5a4b4327cc11058a5ce08c6091bb09ecfc04c51eb50fbe58590ab33
 
 

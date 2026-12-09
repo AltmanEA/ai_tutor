@@ -49,10 +49,17 @@
       covers exam/principles pins the bump made stale, operator-approved);
       all four guide-stale advisories closed (baseline low findings
       7 -> 5)
-6. [ ] Post-landing BLG-sess-tec-2 disposition: minor extension of the
+6. [x] Post-landing BLG-sess-tec-2 disposition: minor extension of the
       `[provisional]` delegatable list in `assistant-contract` §7 and the
       xref bump (not a prerequisite consilium;
-      `sess-technician-task-attribution` dropped)
+      `sess-technician-task-attribution` dropped) —
+      done 2026-12-09: `assistant-contract` 0.2.0 §7 formal criterion
+      (computation vs choice; atom selection delegatable as deterministic
+      selection, pedagogical choice stays Docent per `technician-contract`
+      §3), `[provisional]` retired, Technician-side list extended by
+      pointer to the `technician-contract` §3 inventory; xref sync
+      (technician-contract 0.1.1, technician-write-gates 0.1.1,
+      guide-progress 0.1.4 re-pin); backlog entry resolved
 
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)
 

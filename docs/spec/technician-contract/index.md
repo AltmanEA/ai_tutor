@@ -1,6 +1,6 @@
 # Technician Contract
 id: technician-contract
-Version: 0.1.0
+Version: 0.1.1
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/technician-contract.changes.md
@@ -10,7 +10,7 @@ Contract-level specification of the Technician (`project-concept` §3: supportin
 ## 1. Scope
 
 - In scope: composition rule; component shell and function inventory; invocation contract (incl. startup format-version check); generalized no-own-authority; tool-boundary runtime-gate observables; journal composition and lifecycle (CJ/SAJ/CRJ); audit split and two-channel output; residual aggregation and boundary litmus.
-- Out of scope: annex internals; storage schemas, file layout, locking; APIs, transports, schedulers; packaging and delivery mechanics; magnitudes and schedules; prompt text; external Professor workflows and any external viewer (operator ruling D4; provenance annotations of external actors only); calibration adaptation (AI-2); `professor-vocabulary` behavioural enum values; `assistant-contract` §7 `[provisional]` list (BLG-sess-tec-2, post-landing).
+- Out of scope: annex internals; storage schemas, file layout, locking; APIs, transports, schedulers; packaging and delivery mechanics; magnitudes and schedules; prompt text; external Professor workflows and any external viewer (operator ruling D4; provenance annotations of external actors only); calibration adaptation (AI-2); `professor-vocabulary` behavioural enum values; `assistant-contract` §7 delegatable-class list (owned there; BLG-sess-tec-2 closed at this revision, 2026-12-09).
 - **Magnitudes are calibration/operations-owned, never re-valued here** (`retention-dynamics` §7): OQ-6 values, thresholds, spacing, N, caps, windows, rotation intervals and verification frequencies appear nowhere in this document by value.
 - Glossary terms verbatim (`glossary`): Professor, Assistant, Technician, Docent, Student, step evidence token, retention level, retention class; «Лаборант» = **Technician**.
 
@@ -127,4 +127,4 @@ CJ event classes: computation records; refused-invocation class (startup version
 
 **Boundary litmus** (WIP session conventions; `sess-system-boundaries` D5): no new system component — no stored state, UI, API, storage, alerting, renderer contract, scheduler or runtime gate beyond the named gates. Provenance annotations of external actors permitted; external workflows not modeled.
 
-**Landing obligations** (recorded, not executed here): the `learning-process` §4 sixth pointer and guide pin checks are the separate post-landing sync (WIP item 5); BLG-sess-tec-2 stays post-landing (WIP item 6); manifest regeneration and landing go through the Documentation Worker in one atomic commit after operator approve; per-course vs per-Learning-Project bundle shipping is packaging mechanics — an open question for the first pilot, outside contract text.
+**Landing obligations** (recorded, not executed here): the `learning-process` §4 sixth pointer and guide pin checks are the separate post-landing sync (WIP item 5); BLG-sess-tec-2 closed post-landing at `assistant-contract` 0.2.0 (WIP item 6, 2026-12-09); manifest regeneration and landing go through the Documentation Worker in one atomic commit after operator approve; per-course vs per-Learning-Project bundle shipping is packaging mechanics — an open question for the first pilot, outside contract text.

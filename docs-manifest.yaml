@@ -17,7 +17,7 @@ documents:
   - id: assistant-contract
     path: docs/spec/assistant-contract/index.md
     title: Assistant Contract
-    version: 0.1.1
+    version: 0.2.0
     status: draft
     abstraction: format
     type: spec
@@ -169,7 +169,7 @@ documents:
   - id: guide-progress
     path: docs/guide/progress/index.md
     title: Как устроен прогресс студента
-    version: 0.1.3
+    version: 0.1.4
     status: draft
     abstraction: reference
     type: guide
@@ -185,7 +185,7 @@ documents:
       - id: technician-retention-dynamics
         version: 0.2.0
       - id: technician-write-gates
-        version: 0.1.0
+        version: 0.1.1
       - id: technician-read-path
         version: 0.1.0
     changelog-path: CHANGELOGS/guide-progress.changes.md
@@ -290,7 +290,7 @@ documents:
   - id: technician-contract
     path: docs/spec/technician-contract/index.md
     title: Technician Contract
-    version: 0.1.0
+    version: 0.1.1
     status: draft
     abstraction: format
     type: spec
@@ -317,7 +317,7 @@ documents:
   - id: technician-write-gates
     path: docs/spec/technician-write-gates/index.md
     title: Technician Write-Gates
-    version: 0.1.0
+    version: 0.1.1
     status: draft
     abstraction: format
     type: spec

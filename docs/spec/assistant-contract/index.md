@@ -1,6 +1,6 @@
 # Assistant Contract
 id: assistant-contract
-Version: 0.1.1
+Version: 0.2.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/assistant-contract.changes.md
@@ -135,13 +135,22 @@ are operational configuration where marked.
 
 ## 7. Approval surface contract
 
-- **Delegatable classes (provisional).** Operational predicate: a task is
-  delegatable iff computable by a deterministic `f(input) → {accept, reject}`
-  over a finite output domain. Technician-side classes: format validation,
-  name uniqueness, link resolution, index query. Assistant-side classes:
-  draft content, structuring, ordering, term naming. **Unclear → escalate**
-  (default non-delegatable). The list carries a `[provisional]` status;
-  extension on the formal-criterion backlog closure is a minor revision.
+- **Delegatable classes.** Operational predicate: a task is delegatable iff
+  computable by a deterministic `f(input) → {accept, reject}` over a finite
+  output domain. Technician-side classes: format validation, name uniqueness,
+  link resolution, index query — extended at the BLG-sess-tec-2 closure by
+  pointer to the `technician-contract` §3 function inventory (every entry is
+  deterministic computation by its label). Assistant-side classes: draft
+  content, structuring, ordering, term naming. **Unclear → escalate**
+  (default non-delegatable).
+- **Formal criterion (closes BLG-sess-tec-2).** The borderline case named in
+  that backlog entry — atom (candidate) selection — resolves on a
+  **computation vs choice** axis: deterministic candidate selection from
+  stored data is delegatable to the Technician; the pedagogical choice among
+  candidates is non-delegable and stays with the Docent (`technician-contract`
+  §3, no-pedagogical-choice). This criterion retires the list's
+  `[provisional]` status; the escalation default is unchanged and new classes
+  enter only as minor revisions of this contract.
 - **Escalation notice (bounded):** a fixed field set — reason-code, a closed
   difficulty-category enum (no time or numeric promises), the atom/batch
   reference, and a direction-phrase-derived correction pointer.
@@ -180,5 +189,8 @@ are operational configuration where marked.
   approval dimensions.
 - docs/spec/examiner-contract/index.md — the prompt-contract + pre-pilot-audit
   enforcement precedent.
+- docs/spec/technician-contract/index.md §3 — the function inventory the
+  Technician-side delegatable list is extended by pointer to (BLG-sess-tec-2
+  closure, 2026-12-09).
 - consensus `sess-assistant-spec` (2026-12-08) — the decision this document
   lands.

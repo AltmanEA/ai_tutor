@@ -1,6 +1,6 @@
 # Как устроен прогресс студента
 id: guide-progress
-Version: 0.1.3
+Version: 0.1.4
 Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/guide-progress.changes.md
@@ -10,7 +10,7 @@ spec_refs:
   - {id: project-concept, version: 0.16.4}
   - {id: docent-explain, version: 0.1.0}
   - {id: technician-retention-dynamics, version: 0.2.0}
-  - {id: technician-write-gates, version: 0.1.0}
+  - {id: technician-write-gates, version: 0.1.1}
   - {id: technician-read-path, version: 0.1.0}
 
 Человеческое описание того, как ai_tutor следит за тем, что студент

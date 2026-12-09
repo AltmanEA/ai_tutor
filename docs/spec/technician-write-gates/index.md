@@ -1,6 +1,6 @@
 # Technician Write-Gates
 id: technician-write-gates
-Version: 0.1.0
+Version: 0.1.1
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/technician-write-gates.changes.md
@@ -29,8 +29,8 @@ by the S-C contract.
   computation, decay, caps and windows, purge execution (S-C); storage
   formats, APIs and schemas; exam-side specs (`evidence-record`,
   `examiner-contract`); material-content trust (deferred BLG-sess-tec-1) and
-  algorithmizability attribution (deferred BLG-sess-tec-2) — provenance
-  annotations only.
+  algorithmizability attribution (BLG-sess-tec-2 closed, 2026-12-09) —
+  provenance annotations only.
 
 ## 2. Gate chain and reject taxonomy
 
