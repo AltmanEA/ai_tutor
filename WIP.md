@@ -98,7 +98,18 @@ Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system
       golden vectors in canon-v1.json filled with real SHA-256 digests (AC #14, conformance
       test now active); pyproject.toml metadata-only; cycle artifacts archived under
       sessions/sess-technician-impl-phase0/impl-run-2026-12-09T15-00-01/
-3. [ ] Phase 1 — Material validator: parser/validator per `material-format` §1–§6, two-level error detection, CJ entry on invocation, parser tests
+3. [x] Phase 1 — Material validator: parser/validator per `material-format` §1–§6, two-level error detection, CJ entry on invocation, parser tests —
+      done 2026-12-10: Implementation Worker cycle (1 iteration, 180/180 tests green in both
+      worktree and main tree); `technician/material.py` landed (940 lines: hand-rolled YAML
+      frontmatter parser, atom decomposition with definition/example/assignment types, fenced
+      code inertness + inline masking, scoped-bold term extraction, flat brace-link grammar with
+      Unicode targets, per-file syntax diagnostics + cross-file semantic validation with
+      full-course name index, morphological-base resolution via casefold, self-link and
+      refines/extends cardinality checks, content_digest via INPUT_HASH_TAG over structural
+      fields only); `tests/test_tec_material.py` landed (724 lines, 65 tests, 13 classes);
+      orchestrator fixed 8 test-fixture defects (helper kwarg, double topic, line number,
+      nested→flat tuple, 3× bold terms, ghost relocation); cycle artifacts archived under
+      sessions/sess-technician-impl-phase1/impl-run-2026-12-09T23-07-01/
 4. [ ] Phase 2 — Write-gates + SAJ: step announcement handler, five-predicate gate chain, CJ append-only writer (hash chain), SAJ entries per `technician-write-gates` §8, gate fixture tests
 5. [ ] Phase 3 — Read-path: mastery picture pure functions (in-memory compute), version_token derivation + validation (SHA-256 placeholder), cache (memory-only placeholder), fresh re-read recovery (state machine: validated → stale → re-read → abort), read-path tests
 6. [ ] Phase 4 — Retention engine: config-driven fold computation (placeholder formula from ADR), verified-success reset with cross-item independence guard, retirement lifecycle and purge trigger (Professor-authenticated flag), namespace map 4-phase lookup placeholder, fold determinism tests
