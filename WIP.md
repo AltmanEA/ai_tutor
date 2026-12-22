@@ -110,7 +110,25 @@ Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system
       orchestrator fixed 8 test-fixture defects (helper kwarg, double topic, line number,
       nested→flat tuple, 3× bold terms, ghost relocation); cycle artifacts archived under
       sessions/sess-technician-impl-phase1/impl-run-2026-12-09T23-07-01/
-4. [ ] Phase 2 — Write-gates + SAJ: step announcement handler, five-predicate gate chain, CJ append-only writer (hash chain), SAJ entries per `technician-write-gates` §8, gate fixture tests
+4. [x] Phase 2 — Write-gates + SAJ: step announcement handler, five-predicate gate chain, CJ append-only writer (hash chain), SAJ entries per `technician-write-gates` §8, gate fixture tests —
+       done 2026-12-22: Implementation Worker cycle (1 iteration, 242/242 tests green in both
+       worktree and main tree; operator approved Variant A library-only, no CLI wiring — exit-code
+       dispatch codes 1/4/5 ride with Phase 6); `technician/journal.py` landed (274 lines:
+       ScopeStore per-scope artifact store over JsonFilestoreBackend — cj/saj/store/announcements
+       JSONL + scope.json marker, CjChain verify-before-append fail-closed with chain_hash under
+       CJ_ENTRY_TAG, ChainIntegrityError internal signal, closed CJ_KINDS/SAJ_KINDS);
+       `technician/gates.py` landed (540 lines: announce_step with purpose-flag closed enum +
+       never-reused step_ids + SAJ announced-scope/flagged-announcement, append_token P1–P5
+       chain (open-step, strict monotonic latest-announcement, purpose exclusion, shared
+       _check_retention default-deny, count-once/duplicate/over-capacity/retired-item backed
+       by accepted CJ entries — orphans never countable), whole-or-none accept path store-then-CJ
+       resolving torn cases toward rejection, idempotent replay with replay_of pointer,
+       scope-mismatch refused-invocation CJ exit-class 4, EXIT_CLASS 0/1/4/5);
+       `tests/test_tec_gates.py` landed (1268 lines, 62 tests, 13 classes); orchestrator fixed
+       7 test-fixture defects + 1 implementation defect at diff review (duplicated duplicate-check
+       block; capacity guard now counts distinct identities — replay must not consume a slot,
+       regression test added); leak-probe confirmed AC#7 hash-vs-value scan non-vacuous;
+       cycle artifacts under sessions/sess-technician-impl-phase2/impl-run-2026-12-22T20-45-37-0/
 5. [ ] Phase 3 — Read-path: mastery picture pure functions (in-memory compute), version_token derivation + validation (SHA-256 placeholder), cache (memory-only placeholder), fresh re-read recovery (state machine: validated → stale → re-read → abort), read-path tests
 6. [ ] Phase 4 — Retention engine: config-driven fold computation (placeholder formula from ADR), verified-success reset with cross-item independence guard, retirement lifecycle and purge trigger (Professor-authenticated flag), namespace map 4-phase lookup placeholder, fold determinism tests
 7. [ ] Phase 5 — Professor vocabulary load-gate: per-course enum loader (cap 6), load-time certification gate (structure-visible + banned-term), `out_of_enum` reject code, acceptance/rejection tests
