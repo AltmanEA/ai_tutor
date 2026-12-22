@@ -144,11 +144,30 @@ implementation exists yet — re-evaluate at the next session
       `technician-retention-dynamics` §7 initial values (minor bump +
       changelog if revised; consensus session only if a boundary changes,
       not a value)
-5. [ ] AI-2 (not pilot-dependent — may be scheduled earlier): separate
+5. [x] AI-2 (not pilot-dependent — may be scheduled earlier): separate
       Council session on adaptation gradualness ceiling (per-session change
       cap for the spacing and practice-switch knobs) + Professor-facing
       explainability (why a knob moved); deferred by operator directive 3,
-      `calibration-telemetry` annex §4
+      `calibration-telemetry` annex §4 —
+      done 2026-12-22: `sess-calibration-adaptation-gradualness` Resolved
+      (6 roles, 1 round, all agree; consensus
+      `sessions/sess-calibration-adaptation-gradualness/consensus-doc.md`):
+      ceiling = contract-mandatory config-declared per-adaptation-act max
+      change, §7-family defaults |Δspacing|≤1 / |ΔN|≤1 (not hard-coded);
+      adaptation act = one config write per knob via CJ atomicity; named
+      promise-bound remainder (attribution, rate semantics, accumulated path);
+      course-boundary reset to §7 baselines (operator Q1: reset); disclosure =
+      structural ceiling {knob, old→new, timestamp, diff-ref}, field-set
+      equality + fail-closed, signal identity/direction banned, ephemeral over
+      Professor view, entries die at course purge; "disclose ≠ act" clause.
+      Landed via Documentation Worker: `calibration-telemetry` 0.2.0 (§4),
+      `technician-retention-dynamics` 0.2.1 (§8 pointer), guide-progress 0.1.6
+      re-pin. Carried post-pilot (Q1–Q3, operator answers 2026-12-22):
+      (a) re-examine the cumulative-path bound after pilot if delta-checks
+      show slow legitimate drift (operator Q2: post-pilot review);
+      (b) demand-driven disclosure widening (signal class/direction) only with
+      real consumers; (c) verify course-boundary reset behavior on first
+      pilot course transition.
 
 ## Docent contract draft-exit (norm-carrier migration) track (opened 2026-12-09)
 

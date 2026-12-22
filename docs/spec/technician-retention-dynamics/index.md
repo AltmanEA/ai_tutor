@@ -1,6 +1,6 @@
 # Technician Retention Dynamics
 id: technician-retention-dynamics
-Version: 0.2.0
+Version: 0.2.1
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/technician-retention-dynamics.changes.md
@@ -203,8 +203,8 @@ category, and leaves the behavioral error enum Professor-owned (planned).
   sessions, read from configuration. Mode availability and all else
   Professor-configured stay Professor-set (`learning-process` §3): the
   Technician computes, the Docent decides, the Professor configures. The
-  gradualness ceiling and Professor-facing explainability are deferred to a
-  separate contract (`calibration-telemetry` §4).
+  gradualness ceiling and Professor-facing explainability are contracted in
+  `calibration-telemetry` §4 (consensus `sess-calibration-adaptation-gradualness`).
 - **Parameter provenance**: recomputational replay uses the parameters in
   force at the pinned instant, not current values; the reference rule is
   concept, versioning mechanics are implementation.

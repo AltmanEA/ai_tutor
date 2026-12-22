@@ -35,7 +35,7 @@ documents:
   - id: calibration-telemetry
     path: docs/spec/calibration-telemetry/index.md
     title: Calibration Telemetry
-    version: 0.1.1
+    version: 0.2.0
     status: draft
     abstraction: format
     type: spec
@@ -187,7 +187,7 @@ documents:
   - id: guide-progress
     path: docs/guide/progress/index.md
     title: Как устроен прогресс студента
-    version: 0.1.5
+    version: 0.1.6
     status: draft
     abstraction: reference
     type: guide
@@ -201,7 +201,7 @@ documents:
       - id: docent-explain
         version: 0.1.0
       - id: technician-retention-dynamics
-        version: 0.2.0
+        version: 0.2.1
       - id: technician-write-gates
         version: 0.1.1
       - id: technician-read-path
@@ -326,7 +326,7 @@ documents:
   - id: technician-retention-dynamics
     path: docs/spec/technician-retention-dynamics/index.md
     title: Technician Retention Dynamics
-    version: 0.2.0
+    version: 0.2.1
     status: draft
     abstraction: format
     type: spec

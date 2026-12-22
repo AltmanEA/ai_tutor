@@ -1,6 +1,6 @@
 # Calibration Telemetry
 id: calibration-telemetry
-Version: 0.1.1
+Version: 0.2.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/calibration-telemetry.changes.md
@@ -34,8 +34,9 @@ format (implementation).
   restriction and parameter provenance (docs/spec/technician-retention-dynamics/index.md §8);
   the inventory, token schema and sole stored numeric (`learning-process` §4);
   the docs/spec/technician-retention-dynamics/index.md §7 normative floors and consensus initial values; pipeline schedulers, config formats,
-  background materialization mechanics (implementation); the adaptation
-  gradualness ceiling and Professor-facing explainability (deferred, docs/spec/technician-retention-dynamics/index.md §8 boundary — a separate contract); the exam side (`grading-model`).
+  background materialization mechanics (implementation); the post-pilot
+  re-examination of the accumulated-path bound and any disclosure-surface
+  widening (post-pilot, §4); the exam side (`grading-model`).
 
 ## 2. Per-student calibration signals
 
@@ -107,9 +108,45 @@ format (implementation).
   of knob values is read from **configuration diffs** — an existing artifact —
   with no new stored category. A value change is mechanically auditable via
   config diffs; the policy governing the rate of change is promise-bound (§6).
-- The **gradualness ceiling** (per-session change cap on spacing/N) and
-  **Professor-facing explainability** (whether a Professor may see why a knob
-  moved) are **out of scope** — deferred to a separate contract under the docs/spec/technician-retention-dynamics/index.md §8 adaptation boundary.
+- The **adaptation gradualness ceiling** and **Professor-facing explainability**
+  (formerly deferred under the docs/spec/technician-retention-dynamics/index.md §8 boundary)
+  are contracted below.
+- **Gradualness ceiling.** Each permitted knob carries a **declared maximum
+  per-adaptation-act change in configuration**; the declaration is
+  contract-mandatory — its absence is a configuration defect (the pure-promise
+  "gradually" is retired). Defaults join the docs/spec/technician-retention-dynamics/index.md §7
+  initial-value family: |Δspacing| ≤ 1 step, |ΔN| ≤ 1 per act — configuration
+  defaults movable inside the §7 floors, not hard-coded constants. An
+  **adaptation act** is one configuration write of one knob, bound via the
+  change journal's whole-or-nothing atomicity; "one write equals one
+  adaptation" is promise-bound. Ceiling audit is mechanical: delta between
+  adjacent configuration diffs against the declared value, on demand, no
+  detector service (§3).
+- **Promise-bound remainder (named, never silent):** attribution of a move to
+  calibration versus manual Professor edit (diffs record no authorship beyond
+  VCS authorship; in the pilot all spacing/N writes count as calibration unless
+  Professor-authored); rate semantics beyond per-act magnitude; the
+  accumulated-path bound — lawful moves drifting the regime in aggregate —
+  re-examined post-pilot if delta-checks show slow drift (§1).
+- **Course-boundary reset.** At the course boundary calibrated knob values
+  return to the docs/spec/technician-retention-dynamics/index.md §7 initial values; ceiling
+  declarations persist in configuration history (a project artifact outside the
+  canonical store, unharmed by purge).
+- **Professor-facing explainability — structural disclosure ceiling.** The
+  sole permitted disclosure shape is **{knob identifier, old→new value,
+  timestamp, configuration-diff reference}** — field-set equality is the
+  contract; any wider request is rejected whole (fail-closed). Signal names,
+  values, classes and move direction are prohibited: a per-student causal label
+  is a prohibited proxy label (docs/spec/technician-retention-dynamics/index.md §8) and a
+  decay-crossing disclosure stream would reconstruct an observable decay curve
+  against decay-never-observable. Disclosure renders **ephemerally over the
+  existing Professor view** (`learning-process` §3): no stored record, no new
+  read channel. Entries are course-scoped person-derived records and die at the
+  course-end purge (`technician-retention-dynamics` §5); post-purge, audit of
+  purged scope is documented honest loss.
+- **"Disclose ≠ act."** Disclosure grants no in-band knob control; configuration
+  remains the sole Professor channel (`learning-process` §3): the Technician
+  computes, the Docent decides, the Professor configures.
 
 ## 5. Aggregate layer, lifecycle and validation slice
 

@@ -1,3 +1,4 @@
+<!-- CHANGES v0.1.6: Re-pin technician-retention-dynamics 0.2.0 -> 0.2.1 after consensus sess-calibration-adaptation-gradualness landing (guide body text remains aligned) -->
 <!-- CHANGES v0.1.5: Guide pin re-sync: learning-process 0.14.0 (section 4 annex index additions for the norm-carrier migration, WIP Docent draft-exit item 2, operator approve 2026-12-09); no body change -->
 <!-- CHANGES v0.1.4: Guide pin re-sync: technician-write-gates 0.1.1 (BLG-sess-tec-2 closure xref sync, WIP item 6, operator approve 2026-12-09); no body change -->
 <!-- CHANGES v0.1.3: Guide pin re-sync: learning-process 0.13.0 (technician-contract sixth-pointer landing, WIP item 5 post-landing sync, operator approve 2026-12-09); no body change -->
