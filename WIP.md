@@ -129,7 +129,29 @@ Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system
        block; capacity guard now counts distinct identities — replay must not consume a slot,
        regression test added); leak-probe confirmed AC#7 hash-vs-value scan non-vacuous;
        cycle artifacts under sessions/sess-technician-impl-phase2/impl-run-2026-12-22T20-45-37-0/
-5. [ ] Phase 3 — Read-path: mastery picture pure functions (in-memory compute), version_token derivation + validation (SHA-256 placeholder), cache (memory-only placeholder), fresh re-read recovery (state machine: validated → stale → re-read → abort), read-path tests
+5. [x] Phase 3 — Read-path: mastery picture pure functions (in-memory compute), version_token derivation + validation (SHA-256 placeholder), cache (memory-only placeholder), fresh re-read recovery (state machine: validated → stale → re-read → abort), read-path tests —
+       done 2026-12-22: Implementation Worker cycle (1 iteration, 285/285 tests green in both
+       worktree and main tree; operator approved Variant A library-only, no CLI wiring — tec.read.*
+       dispatch rides with Phase 6; operator approved journal.py whitelist limited to the SAJ_KINDS
+       extension + test_tec_gates.py frozen-pin line); `technician/readpath.py` landed (755 lines:
+       derive_version_token pure derivation — three derivations never collapsed, EVIDENCE_CHECKSUM_TAG
+       per-sense checksum / INPUT_HASH_TAG picture input-hash over {levels, backed token identities,
+       km structural projection src/dst/rel-only + alias map} / version_token {input_hash, latest
+       accepted-append step_id}, orphan rows never countable; read_picture state machine —
+       verify-before-serving fail-closed exit 5, validated/one-silent-fresh-re-read (BOTH SAJ
+       token-stale+fresh-reread entries per operator ruling 2026-12-05)/ordinary step abort exit 1
+       zero evidence growth, pair-strict stale-vs-fabricated discriminator; PictureCache memory-only
+       keyed by input-hash never outranking re-derivation; SAJ version-token-resolution entries on
+       the existing closed field set, context/reason_code distinguished only, tec.read.* codes +
+       EXIT_CLASS 0/1/5, journaling best-effort fail-closed); `technician/journal.py` SAJ_KINDS
+       extended by "version-token-resolution" (approved one-line); `tests/test_tec_readpath.py`
+       landed (43 tests, 12 classes: surface, enum extension, derivations, purity/name-only-edit/
+       alias no-retro-edit, neutrality, state machine, cache hit/miss/poison, chain fail-closed,
+       hash-vs-value scan, zero-write growth, walks); orchestrator fixed 2 test-fixture defects
+       (truncate tamper left a verifying prefix — Phase-2 fixture precedent; canon-escaped Cyrillic
+       containment — parsed-value walk precedent) + 1 mechanical pin (test_tec_gates SAJ_KINDS);
+       leak-probe confirmed AC#8 scan non-vacuous on SAJ vtr bodies; cycle artifacts under
+       sessions/sess-technician-impl-phase3/impl-run-2026-12-22T22-15-00-0/
 6. [ ] Phase 4 — Retention engine: config-driven fold computation (placeholder formula from ADR), verified-success reset with cross-item independence guard, retirement lifecycle and purge trigger (Professor-authenticated flag), namespace map 4-phase lookup placeholder, fold determinism tests
 7. [ ] Phase 5 — Professor vocabulary load-gate: per-course enum loader (cap 6), load-time certification gate (structure-visible + banned-term), `out_of_enum` reject code, acceptance/rejection tests
 8. [ ] Phase 6 — Journals (consolidation): CJ persistent chain (per student-scope, file-based per ADR), SAJ full implementation, CRJ for correction rounds (if material-authoring active), chain verification (anchor rotation, verify-before-append), journal integrity tests

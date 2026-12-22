@@ -56,7 +56,8 @@ CJ_KINDS = ("computation", "refused-invocation", "chain-verification",
 
 # Closed SAJ entry-kind enum (learning-process §3 classes declared by
 # write-gates §8: announced scopes, flagged announcements, rejected appends).
-SAJ_KINDS = ("announced-scope", "flagged-announcement", "rejected-append")
+SAJ_KINDS = ("announced-scope", "flagged-announcement", "rejected-append",
+             "version-token-resolution")
 
 
 class ChainIntegrityError(Exception):
