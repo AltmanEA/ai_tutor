@@ -6,11 +6,20 @@ Canonical header format (documentation-rules §2.2, configuration-guide §Manife
 Provenance): first `# ` H1 line, then a contiguous block of `Key: value`
 lines (no blank lines inside the block) parseable via yaml.safe_load as a
 single mapping. Blank lines between H1 and the block are tolerated.
+Complete single-line HTML comments (``<!-- … -->``, the docassist metadata
+line form) adjacent to the H1 or inside the block are transparent — skipped
+when locating the block and excluded from the YAML (D7-a, 2026-12-18,
+docassist coexistence; a line opening a comment without closing it stays and
+fails closed as unparsable YAML).
 
-Recognized keys: id, title, Version, Status, Abstraction, has_translation,
-references (YAML flow list), allow_non_index_paths (bool), changelog-path.
-Unknown keys are tolerated but reported as low findings; `Last Modified` is
-tolerated but reported as a deprecated warning. NEVER silent-skip.
+Recognized keys: id, title, Version, Status, Abstraction, references
+(YAML flow list), allow_non_index_paths (bool), changelog-path, type,
+spec_refs. Unknown keys are tolerated but reported as low findings;
+`Last Modified` is tolerated but reported as a deprecated warning.
+NEVER silent-skip. Exception: under archive path prefixes (:data:`is_archived`)
+the retired translation-era key `has_translation` is silently tolerated
+(ARCHIVE_LEGACY_KEYS) — archived frontmatter is read-only history; all other
+unknown keys there still find.
 """
 from __future__ import annotations
 
@@ -26,6 +35,9 @@ __all__ = [
     "HeaderData",
     "REQUIRED_KEYS",
     "KNOWN_KEYS",
+    "ARCHIVE_PREFIXES",
+    "ARCHIVE_LEGACY_KEYS",
+    "is_archived",
     "parse_header",
     "validate",
 ]
@@ -34,15 +46,38 @@ __all__ = [
 REQUIRED_KEYS = ("id", "Version", "Status", "Abstraction", "changelog-path")
 
 #: Recognized frontmatter keys; anything else is an unknown-key finding.
+#: `has_translation` retired from the schema with the Spec+Guide migration
+#: (consensus sess-doc-redesign-spec-guide); it survives only as an
+#: archive-legacy key below.
 KNOWN_KEYS = REQUIRED_KEYS + (
     "title",
-    "has_translation",
     "references",
     "allow_non_index_paths",
     "Last Modified",
     "type",
     "spec_refs",
 )
+
+#: Archive path prefixes: the audit corpus excludes these, and archive-legacy
+#: frontmatter keys are tolerated there (single source for check_all.py and
+#: direct validate() callers; consensus sess-v3-debt-sel5 D1). Extended with
+#: `docs/archive/` (retired RU mirror tree, ru-legacy) over the former
+#: check_all-local tuple.
+ARCHIVE_PREFIXES = (
+    "docs/en/archive/",
+    "docs/ru/archive/",
+    "docs/spec/archive/",
+    "docs/guide/archive/",
+    "docs/archive/",
+)
+
+#: Keys tolerated in archived frontmatter only (retired translation era).
+ARCHIVE_LEGACY_KEYS = ("has_translation",)
+
+
+def is_archived(rel: str) -> bool:
+    """True when *rel* is under an archive path prefix."""
+    return rel.startswith(ARCHIVE_PREFIXES)
 
 _VERSION_RE = re.compile(r"^\d+(\.\d+){0,2}(-draft)?$")
 
@@ -102,13 +137,23 @@ def parse_header(text: str, filename: str = "<string>") -> HeaderData:
 
     # Metadata block: skip blank lines after H1, then take a contiguous
     # run of non-blank lines (no blank lines inside the block).
+    # D7-a (2026-12-18, docassist coexistence): COMPLETE single-line HTML
+    # comments (docassist metadata lines, "<!-- ... -->") adjacent to the H1
+    # or inside the block region are transparent here — skipped when locating
+    # the block start and excluded from the YAML text. A line merely OPENING
+    # a comment without closing it stays in the block and fails closed
+    # (unparsable YAML): this tolerance never swallows malformed headers.
+    def _is_comment(line):
+        s = line.strip()
+        return s.startswith("<!--") and s.endswith("-->") and len(s) > 7
+
     i = h1_index + 1
-    while i < len(lines) and not lines[i].strip():
+    while i < len(lines) and (not lines[i].strip() or _is_comment(lines[i])):
         i += 1
     block_start = i
     while i < len(lines) and lines[i].strip():
         i += 1
-    block_lines = lines[block_start:i]
+    block_lines = [l for l in lines[block_start:i] if not _is_comment(l)]
 
     if not block_lines:
         missing = ", ".join(REQUIRED_KEYS)
@@ -195,12 +240,17 @@ def validate(header: HeaderData, file: str = "<unknown>", root: str = ".") -> li
                 f"file is the canonical index under docs/en|spec|guide/{doc_id}/ (documentation-rules §2.1)"))
 
     # Unknown keys: tolerated, reported low. Last Modified: deprecated warning.
+    # In archived documents, ARCHIVE_LEGACY_KEYS are silently tolerated
+    # (read-only history); every other unknown key still finds.
+    archived = is_archived(file.replace("\\", "/"))
     for key in fields:
         if key == "Last Modified":
             findings.append(_finding(
                 "last-modified-deprecated", "warning", file,
                 "`Last Modified` field is deprecated (derived from git; remove it)"))
         elif key not in KNOWN_KEYS:
+            if archived and key in ARCHIVE_LEGACY_KEYS:
+                continue
             findings.append(_finding(
                 "unknown-key", "low", file, f"unknown frontmatter key: {key!r}"))
 

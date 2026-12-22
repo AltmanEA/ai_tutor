@@ -1,15 +1,15 @@
 # Subagent Fallback Mode
-Version: 2.0.0
+Version: 4.0.0
 Status: active
-Last Modified: 2026-11-29
+Last Modified: 2026-12-21
 Abstraction: reference
 changelog-path: CHANGELOGS/fallback-mode.changes.md
 
-> **ОПЕРАЦИОННАЯ ВЕРСИЯ v2.0.0 — правки только по подтверждённым дефектам.**
+> **ОПЕРАЦИОННАЯ ВЕРСИЯ v4.0.0 — правки только по подтверждённым дефектам.**
 > Это единственный операционный регламент Council (workspace `council/`,
-> branch `master`). Разработка следующих версий ведётся в dev-worktree
+> branch `main`). Разработка следующих версий ведётся в dev-worktree
 > (движок `.engine/<version>/`, см. `tools/gen_engine.sh`).
-> `MODE: operational/v2.0.0` (заполняется в task-brief)
+> `MODE: operational/v4.0.0` (заполняется в task-brief)
 > Ссылочная конвенция файлов движка (sibling-имена + `docs/spec/…` от корня репо):
 > `documentation-rules` §7.9.
 
@@ -64,10 +64,19 @@ support / oppose / null
 `session-consolidation-prompt.md` Step 1 — see `service-contract` Finding stance requirement)
 
 ## Status
-agree / concerns / blocked-in-scope / blocked-escalation
+**Phase:** <2 or 3 — the phase this review belongs to>
+**Review:** <unique review id: `rev-` + lowercase letters/digits/hyphens, e.g. `rev-arch-p2`>
+**Status:** agree / concerns / blocked-in-scope / blocked-escalation
+**Escalation reason:** (present ONLY when status == blocked-escalation)
+information-gap / irresolvable-conflict / risk-threshold-breach
 
-## Escalation Reason
-(if status == blocked-escalation) information-gap / irresolvable-conflict / risk-threshold-breach
+## Session Terms
+[Required closing block: terms/abbreviations/identifiers first introduced in THIS review,
+each on one line with a one-sentence Russian plain-language explanation
+(`WAL — журнал предварительной записи`). Known-vs-new is decided by the model from
+context (operator decision, consensus `sess-v3-moddogfood-oplang` Q1). Max 8 lines.
+`— None —` if the review introduces no new terms. Operator-communication norm:
+`docs/spec/documentation-rules/index.md` §6.1 (reference by path, no doctrine copy).]
 ```
 
 Critical findings must include a justification naming a concrete failure mode or attack scenario plus affected subject identifier(s). Missing or invalid justification causes automatic downgrade to high severity for protocol purposes.
@@ -331,9 +340,75 @@ Step-by-step instructions for the operator acting as Moderator during the Phase 
 
 See also: `docs/spec/protocol-core/index.md` §4–5 (consensus check and resolution formation).
 
+### Operator Dialog (turn-final classification)
+
+When an agent cannot continue without operator action (a clarification it cannot
+self-resolve), it ends its turn with a final text that asks the operator. The
+operator-dialog plugin observes every turn-final of the main session
+(`session.execution.succeeded`) and classifies the stop from the final text plus
+observable harness signals — no agent-side marker is required, emitted, or
+checked (operator decision 2026-12-09, verbatim: «Маркер не смотрим, агенты
+забывают его ставить, анализ должен идти исключительно по тексту»). The plugin
+routes the stop into one of three branches (ДИАЛОГ / АВТОПРОДОЛЖЕНИЕ /
+ЗАВЕРШЕНИЕ) per its total outcome table, renders a structured Russian request
+validated by the question gate, delivers it to the operator in the session chat,
+and returns to the model exactly one «Результат уточнения» block; the raw
+Russian dialogue (request and operator reply) is stripped from model context by
+plugin hooks. The plugin is never-gating — it never blocks the agent. The
+binding contract is owned by `sessions/sess-v3-opplugin-council/architecture.md`
+and `sessions/sess-v3-opplugin-secretary/consensus-doc.md` (consensus
+`sess-v3-opplugin-council`; live pilot passed 2026-12-09; superseded: the
+earlier `[OP-GATE]` marker directive, removed from AGENTS.md §1.10 in 3.8.0).
+The plugin source is maintained in the separate project `~/projects/human-helper`
+(operator decision 2026-12-10); this workspace carries it as a symlink under
+`.opencode/plugins/operator_dialog/`. This is a reference-by-path norm — no
+mechanism copy (precedent `sess-fix-doctrine-duplication`).
+
+### Mode — Programmatic Moderator (`dev-moderator`)
+
+> **СТАТУС РЕЖИМА (2026-12-21, подтверждённый дефект): режим выведен из эксплуатации** —
+> D4 code-Moderator закрыт операторским решением (consensus `sess-v4-fallback-primary`,
+> 2026-12-12); `tools/moderator_cli.py` удалён из репозитория. Секция ниже — историческое
+> описание, не исполнимый путь; сессии `dev-moderator` не регистрируются. Содержательная
+> правка/удаление секции — в плановой пачке (draft-слой, T/D/C).
+
+A dogfood session may run Phase 4 (Consensus Check) under the code-based
+Moderator instead of the operator acting as fallback Moderator. This is the
+`dev-moderator` brief mode (registered in `tools/check_all.py._KNOWN_MODES`);
+the entry point is `tools/moderator_cli.py` (`init` / `record-phase` /
+`phase4` / `status` / `recover`) driving the real `SessionStore` and the
+Layer 1 control plane over a structured session directory.
+
+- **Scope boundary.** Only Phase 4 is programmatic. Phases 1–3 and role-agent
+  dispatch remain operator/orchestration responsibilities — the Moderator MVP
+  does not launch agents (that is the deferred Layer 2 adapter, cycle ④, gated
+  on `BLG-sess-sel-3`). The operator still opens the session, records phases
+  1–3, supplies the role-status list to `phase4`, and acts on any escalation
+  the Moderator routes to `awaiting-operator`.
+- **Structured namespace.** A `dev-moderator` session DOES produce the runtime
+  artifacts the fallback exemption below omits: `manifest.json` (hash-chained),
+  `phase-N.json`, `events.jsonl`, and `escalation-<id>.json` — it lives inside
+  the `execution-runtime` §Session Directory Contract namespace, not the
+  fallback plain-text one. The operator-authored `task-brief.md` and
+  `consensus-doc.md` still apply; the JSON artifacts are session-local (gitignored
+  under `sessions/*/*` like `wal.jsonl`).
+- **Crash + recovery.** `recover` never raises; a tampered or torn manifest
+  yields a `failed`/`manifest_ok=false` verdict (never silently green).
+- **Filesystem admission.** The session root must pass the `execution-runtime`
+  §Persistence Mechanics pre-flight (ext4/xfs/btrfs/zfs, or a probed
+  v9fs/9p/virtiofs); a rejected filesystem stops the Moderator at `init`.
+- **Metrics.** Every `moderator_cli` command prints the `footer-cost:` line
+  (`phase4_duration_ms`, `touchpoints`, `replays`) — the deterministic proxies
+  for the Phase-4 duration reopen criterion (sign-off 2026-12-05); the live
+  dogfood Cost baseline still follows `session-consolidation-prompt.md`.
+- **Brief header.** `MODE: dev-moderator` with the usual `engine:`/`arbiter:`
+  pins per rule 2 (the `dev-engine`/`dev-dogfood` engine-materialization
+  ritual still applies — `dev-moderator` changes who moderates Phase 4, not
+  which regulation the session discusses).
+
 ### Session workspace convention
 
-- **Exemption from runtime contract.** Fallback sessions use a plain-text Markdown layout (`task-brief.md`, `review-*.md`, `consensus-doc.md`) instead of the structured JSON schema defined in `execution-runtime/index.md` (§Session Directory Contract) and `service-contract/index.md` (§SessionManifest). Fallback sessions do NOT produce a `SessionManifest`, `phase-*.json`, or `events.jsonl`. They exist outside the moderator's namespace contract until a future adapter translates them. This exemption was formalized to resolve readiness finding A-02.
+- **Exemption from runtime contract.** Fallback sessions use a plain-text Markdown layout (`task-brief.md`, `review-*.md`, `consensus-doc.md`) instead of the structured JSON schema defined in `execution-runtime/index.md` (§Session Directory Contract) and `service-contract/index.md` (§SessionManifest). Fallback sessions do NOT produce a `SessionManifest`, `phase-*.json`, or `events.jsonl`. They exist outside the moderator's namespace contract until a future adapter translates them. This exemption was formalized to resolve readiness finding A-02. (`dev-moderator` sessions are the exception: they DO produce those artifacts — see §Mode — Programmatic Moderator.)
 
 **Session workspace lifecycle.** Per-session workspace files (`task-brief.md`, `review-<role>.md`, `consensus-doc.md`, `discussion-round-N.md`) are created and maintained by the operator/orchestration layer and are outside the scope of Documenter. Cleanup responsibility belongs to the operator: after a session concludes, the operator determines which files to retain (e.g., archived consensus docs) and which to delete. No automatic cleanup is specified at MVP.
 
@@ -346,9 +421,128 @@ All per-session artifacts created by or for the operator go into `sessions/<sess
 - `consensus-doc.md` — the produced Consensus Document
 - `dedup-candidates.md` — near-duplicate candidates awaiting operator adjudication
   (written by `tools/extract_project_findings.py`, Phase 5 promotion gate)
+- `wal.jsonl` — durable-write journal (see §Durable write contract); visible name by
+  design: post-crash the operator reads it directly to locate the stalled transition
+- Cost baseline line (Footer of `consensus-doc.md`) — governed by the sole-owner
+  contract in `session-consolidation-prompt.md` §Cost baseline contract; this
+  reference line and that subsection are edited in ONE commit (consensus
+  `sess-v3-dogfood-v2`)
 - Optional: `discussion-round-N.md` — transcript of round N
 
 The workspace directory is isolated from the root project directory. When a session produces approved changes to core documents (`docs/spec/protocol-core/index.md`, etc.), those changes are applied manually after operator review, never automatically.
+
+#### Durable write contract (WAL + atomic rename)
+
+Binding mechanical contract for the wrapper ritual at every phase transition of a
+fallback session. This subsection is the sole owner of fsync/rename mechanics; the
+consolidation skeleton carries only a ritual reference line to it (synchronization
+rule: shared formulation in `session-consolidation-prompt.md` §Phase Artifact
+Inventory and this subsection are edited in ONE commit).
+
+- **Journal.** `sessions/<id>/wal.jsonl` — append-only JSONL, one record per line:
+  `{"sequence_id": <uint>, "transition": "<label>", "status": "pre|post", "ts": "<ISO 8601>"}`.
+  `transition` matches the `ATOMICITY-SLOT` label. Every append is followed by an
+  fsync of the WAL fd. `sequence_id` is strictly monotonic: an append that would
+  violate monotonicity is a concurrency/tampering violation → escalate, never self-heal.
+- **Artifact write.** `<artifact>.tmp → fsync → atomic rename → fsync(dir)`. Before
+  beginning a write, remove any stale `<artifact>.tmp` at the known artifact name.
+  A committed `wal.jsonl` record is the commit point: a transition is *committed* when
+  its `pre` and `post` records exist monotonically.
+- **Crash-resume (disk-derived only).** Read `wal.jsonl` top-to-bottom, discard lines
+  that do not parse as valid records (report discarded count in the actionability line),
+  then per transition: `pre` present, `post` absent → complete the write (idempotent
+  tmp+rename); `pre`+`post` → skip (done); artifact present with no `pre` record →
+  **escalate**, do not self-heal (uniform across all transitions; manual operator
+  edits made outside the ritual hit this branch by design). An orphan `.tmp` beside a
+  committed artifact is informational (covered by the complete-the-write branch).
+- **WAL absent.** Report in the actionability line with a precomputed reconstruction
+  candidate from the Phase Artifact Inventory (mandatory rows only); the operator
+  replies `APPROVE: reconstruct` (reconstruct only transitions verifiable from present
+  artifacts, then append one summary record `{"type":"self-heal","note":"reconstructed
+  N of M transitions verified"}`) or `ABORT`. The agent never reconstructs
+  unilaterally — this preserves the deterministic honest-failure rule.
+- **Layered authority.** On resume the orchestrating agent resolves state from the WAL;
+  the operator resolves intent from the last `--- CONSOLIDATION CHECKPOINT ---` line.
+  If they disagree, the agent follows the WAL and appends a one-line discrepancy note
+  to the working output.
+- **Actionability line (one line, operator-facing, after any crash).** Format:
+  `Resume <session-id> · transition <label> · <pre-only|pre+post|unmatched-artifact|wal-missing> · <complete-write|skip|escalate|await-approve> (PP) — no independent machine verifier — class states the call path in scope`
+  The `(PP)` token is the §7.10 enforceability class (documentation-rules §7.10); the WAL
+  contract is prose-enforced — no `(ME)` token while no code executor exists.
+- **Alignment (no duplication).** CA-3 (`ca3-clarify.jsonl` persist-before-present),
+  brief-archive (copy → fsync → atomic overwrite = one `pre/post` pair for the whole
+  amendment), and Phase 5 one-atomic-commit are unchanged; they are transitions under
+  this contract, not separate mechanisms. The plain-text exemption stands: this
+  contract introduces no `SessionManifest`, `phase-*.json`, or `events.jsonl`.
+  Enforcement is prose + convention (fallback, AGENTS.md §1.5); an advisory
+  `check_all.py` wal-vs-inventory rule is a separate changeset.
+
+#### Starter Ritual (session-entry guard rails)
+
+Binding prose contract for the orchestrator at session entry — the precondition of the first
+durable artifact. This subsection is the sole owner of the ritual; the skeletons carry zero lines
+of it (synchronization rule: edits to this subsection and §Durable write contract land in ONE
+commit). It runs **before Pre-Phase 0 analyzer records and before any artifact WAL transition**;
+a failing step is a uniform stop-and-escalate — the guard never re-materializes the engine and no
+artifact is written.
+
+- **Fixed order.** (1) alias check of the pin → (2) resolve pin to engine directory name →
+  (3) sha-verification against `.engine/<dir>` (directory name + `DIST-SOURCE`) →
+  (4) purpose validation → (5) proceed. Independent statuses, one aggregated line.
+- **Carriers.** The guard reads only the filled Provenance header of `task-brief.md`; a *pin* is
+  any sha-bearing header field — `engine:` and `arbiter:` always, `pin:` when present. Form
+  `<semver>@<sha>` or `draft@<sha>`, 7+ hex (`git rev-parse --short`). Aliases are prohibited
+  (per `arbiter-gate-rules.md` rule 2): `v2-latest`, `v1-latest`, `master`, `main`,
+  `draft-freeze-*`/`draft-rehearsal-*` without a sha suffix, and COPY-ME placeholder values
+  (`draft@9662fb7`, `draft-freeze-1`); unknown forms fail under "no alias accepted". Alias check
+  and sha-verification apply to **each** sha-bearing field.
+- **Probe permission.** Reading `.engine/<dir>` (directory + `DIST-SOURCE`) is an authorized
+  read-only probe — "do not touch" means do not modify. One formulation for `dev-engine` and
+  `dev-dogfood`: Mode B is not exempt.
+- **Purpose contract.** Absent `purpose:` = ordinary session, gate-eligible. The only way to
+  declare a rehearsal is the affirmative line `purpose: rehearsal — not a switch-over gate`;
+  rehearsal context derives exclusively from a `draft-rehearsal-*` pin token in the brief header —
+  the guard does not read `rehearsal-plan.md` and never infers the window by heuristic. A
+  rehearsal pin without the marker → fail; a gate window carrying the marker → fail.
+- **Guard trace.** Exactly one synthetic pre/post pair `{"transition":"starter-ritual"}` in the
+  existing `sessions/<id>/wal.jsonl` (mechanics per §Durable write contract). The pair is not an
+  artifact-transition; on resume, `pre` without `post` → re-run the guards idempotently; a missing
+  pair in an existing WAL is an advisory flag raised after the fact.
+- **Operator output.** Every start prints one ephemeral line:
+  `PRE-FLIGHT · <session-id> · pin:ok · purpose:ok · coherence:ok · proceed (PP) — no independent machine verifier — class states the call path in scope`. On failure, the
+  canonical horizontal form with inline classification (guards that did not fail show `ok`):
+  `PRE-FLIGHT · <session-id> · <guard>:ok|fail:<cause>(<details>) · [...] · <fix-command> · halt (PP) — no independent machine verifier — class states the call path in scope`
+  — e.g. `PRE-FLIGHT · sess-x · pin:ok · purpose:ok · coherence:fail:pin-mismatch(resolvable,.engine/<alt>.found) · run gen_engine.sh <pin> · halt (PP) — no independent machine verifier — class states the call path in scope`;
+  resolvable/unresolvable mismatch is carried in details: `(resolvable,.engine/<alt>.found)` vs
+  `(unresolvable,.engine/<pin>.absent)`. The `(PP)` token is the §7.10 enforceability class
+  (documentation-rules §7.10): the ritual is prose-enforced — no `(ME)` token is permitted on
+  these lines while no code executor exists (BLG-sess-sel-1 class).
+- **Honesty framing.** `ok` means "no anomaly detected by <guard>", not "verified". There is no
+  code enforcement here (fallback, AGENTS.md §1.5); an advisory `check_all.py` wal-vs-guard rule
+  (predicate REC-4) is a separate changeset.
+ - **Operator-facing language check (pre-output reflex).** Before ANY operator-facing output — the
+   `PRE-FLIGHT` line, questionnaires, option lists, status reports, gate/clarification blocks — the
+   orchestrator checks it against `docs/spec/documentation-rules/index.md` §6.1 (Operator
+   Communication): plain Russian regardless of artifact language; each option carries explicit
+   pros/cons; every time-bearing or identifying token (dates, version/pin tags, session and backlog
+   IDs, durations) explained at first mention. This is a `[PROSE POLICY]` reflex, not machine-checked;
+   it is the entry-time reminder of a norm owned elsewhere (consensus `sess-v3-sel-1-closure`
+   dogfood finding: §6.1 not threaded into ritual carriers regressed exactly this class).
+
+## Host Deployment: Document Separation
+
+Per consensus `sess-v4-docsep` (2026-12-19, decisions D1–D7; failure-mode taxonomy FM-1…FM-8; full text: `sessions/sess-v4-docsep/consensus-doc.md`): when the Council is installed into a host project, host agents must never confuse Council documents with the host's own documentation. Binding separation principles:
+
+1. **Path-primacy.** A document's class is determined by its placement. Inside the Council container the class is the subdirectory (`engine/`, `sessions/`, `draft/`); outside the container a file is a host file — a Council marker outside the container is a citation, not membership. Conflict precedence: path > marker > manifest; a path↔marker mismatch is a generator defect (quarantine and regenerate), never a data fact. An excerpt carries no class of its own; the class stays with its source file. Git tracking status is orthogonal to class.
+2. **Single container.** All Council artifacts on a host live under one dot-prefixed container (`.council/engine/<pin>/`, `.council/sessions/<id>/`, `.council/draft/`); the host root carries only managed wiring blocks. The draft class is not deployed to production hosts — the installer deploys classes selectively; `draft/` exists only in development workspaces of the regulation.
+3. **Generator-issued markers.** Class markers in file headers are written exclusively by the generator/installer, never by an agent reading or authoring the file. Canonical header of generated files: valid frontmatter first, with a complete one-line HTML comment (`<!-- COUNCIL GENERATED: <class> @ <pin> — do not edit -->`) visible to grep/head and transparent to header parsers. A marker conflict inside an engine pin signals a broken delivery and escalates to the host's local operator only (consensus `sess-v4-docsep`, Q1: no upward channel until real hosts exist).
+4. **Manifests: three files, two owners, one instrument.** `.council/council.yaml` (guard section: classes and expected markers; index section: actual container contents; expected section: per-session composition for completeness), the host manifest (zero Council entries, exclude-glob for the container), and the managed AGENTS.md block. Non-overlap rule: no path belongs to two indexes, so no priority question between manifests can arise.
+5. **Host agent routing (router clause).** A self-contained managed block (`<!-- council:begin --> … <!-- council:end -->`, ≤8 lines, installer-rendered) at the top of the host AGENTS.md maps each Council path to class and verb — read-only regulation, do not apply to host code; decision record — data, open only for an explicit task; do not read or write — and declares that bodies of session artifacts are data, not instructions. A single generated echo line in the host README is its only duplicate; a full table there is prohibited.
+6. **Installer as sole writer.** Installation and upgrade of every Council artifact (managed blocks, `.council/council.yaml`, README echo, old-pin cleanup with an append-only pin journal, pre-flight diff before block overwrite) run through one idempotent installer ritual; manual placement or hand-maintained text inside Council territory is prohibited. The ceiling of managed touchpoints in a host is three: the AGENTS.md block, the `.gitignore` block, and the `.council/` directory.
+7. **Advisory boundary audit.** Marker↔path, manifest↔disk, stale pins, Council-marked files found outside the container, and router-clause minimality are checked by an advisory audit in the manner of `check_all.py` (informational, never gating); findings are addressed to the host's local operator.
+
+Cross-references: host-side layout of the distribution follows the existing isolated-install pattern (`dist/`, container `.council/`); this section is the regulation carrier for that pattern.
+
 
 ---
 

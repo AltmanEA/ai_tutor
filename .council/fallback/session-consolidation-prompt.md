@@ -1,6 +1,6 @@
 # Session Consolidation Prompt
 
-> `MODE: operational/v2.0.0` — операционный шаблон v2. Ссылочная конвенция файлов движка: `documentation-rules` §7.9.
+> `MODE: operational/v4.0.0` — операционная сводка v4. Ссылочная конвенция файлов движка: `documentation-rules` §7.9.
 
 ---
 
@@ -14,6 +14,34 @@ After Phase 3 (Discussion Round), collect all final role outputs and produce one
 
 ---
 
+## Phase Artifact Inventory (binding)
+
+**Mandatory artifacts (all phases):** each row is a phase-transition contract — the artifact MUST exist at the exit of its creating phase and be consumable at the entry of its consuming phase.
+
+| Artifact | Created at (exit) | Consumed at (entry) |
+|---|---|---|
+| `review-analyzer.json` / `.md` | Pre-Phase 0 | Phase 1 (roster population) |
+| `task-brief.md` | Phase 1 | Phase 2 (context), Phase 5 (provenance copy) |
+| `review-<role>.md` | Phase 2 | Phase 3 (all roles), Phase 4 (statuses) |
+| `discussion-round-N.md` | Phase 3 | Phase 4 (final-round stances) |
+| `consensus-doc.md` | Phase 5 | operator review / commit |
+
+**Conditional artifacts (verify existence when activated):** `ca3-clarify.jsonl` — only when the CA-3 pass ran (otherwise the brief carries `ca3_skipped: true` + `ca3_skip_reason`); `service-agents/brief-archive/vN.md` — only on CA-3 amendment; `dedup-candidates.md` — only when `extract_project_findings.py` flags duplicates. A conditional artifact absent outside its activation condition is NOT a mismatch.
+
+**Durable write contract (все фазовые переходы; механика: `index.md` §Session
+workspace convention → Durable write contract — единственный текст механики, правка
+обоих файлов одним коммитом):** перед записью артефакта append `pre-transition` в
+`sessions/<id>/wal.jsonl`; артефакт: `<name>.tmp → fsync → atomic rename → fsync(dir)`;
+после успешного rename append `post-transition`; записи `{sequence_id, transition,
+status, ts}`, monotonic. На resume: обход сверху вниз, malformed-строки отбрасываются
+(счётчик в actionability-строке); pre без post → дописать запись; pre+post → skip;
+артефакт без pre-entry → эскалация; WAL отсутствует → реконструкция из настоящего
+Inventory по решению оператора (`APPROVE: reconstruct` / `ABORT`). WAL authoritative
+для resume, checkpoint-строки — нарратив оператора; расхождение → WAL + однострочная пометка.
+
+---
+
+ <!-- ATOMICITY-SLOT: Pre-Phase 0/CA-3 → Step 0 | WAL: см. §Phase Artifact Inventory — Durable write contract -->
 ## Step 0 — Inventory (pre-flight, before normalization)
 
 Before touching any finding text, list the roles that actually delivered reviews:
@@ -29,6 +57,7 @@ continue with every delivered role. This is a consistency control, not a role-co
 
 ---
 
+<!-- ATOMICITY-SLOT: Step 0 → Step 1 | WAL: см. §Phase Artifact Inventory — Durable write contract -->
 ## Step 1 — Normalize Each Output
 
 For each role's review, extract the following into a flat table row:
@@ -52,6 +81,7 @@ When Step 1 is complete, record a checkpoint line:
 
 ---
 
+<!-- ATOMICITY-SLOT: Step 1 → Step 2 | WAL: см. §Phase Artifact Inventory — Durable write contract -->
 ## Step 2 — Deduplicate Findings
 
 Group rows by `Subject ID` (or by semantic similarity if no IDs exist):
@@ -77,6 +107,7 @@ When Step 2 is complete, record a checkpoint line:
 
 ---
 
+<!-- ATOMICITY-SLOT: Step 2 → Step 3 | WAL: см. §Phase Artifact Inventory — Durable write contract -->
 ## Step 3 — Identify Consensus Patterns
 
 Answer these four questions:
@@ -93,6 +124,7 @@ When Step 3 is complete, record a checkpoint line:
 
 ---
 
+<!-- ATOMICITY-SLOT: Step 3 → Step 4 | WAL: см. §Phase Artifact Inventory — Durable write contract. Step 4a/4b/4c — checkpoint-only (working-memory), не durable-границы -->
 ## Step 4 — Draft the Consensus Document
 
 Step 4 is split into three sub-steps. Complete them in order, one at a time; at the end
@@ -130,6 +162,18 @@ Structure:
 ```markdown
 # Consensus Document
 
+## Session Provenance
+<!-- Routing: для обычной операционной сессии шапка = operational-строки Provenance (MODE: operational/<версия>, engine: <версия>@<sha>, arbiter: n/a (причина)); блок COPY-ME ниже — для gate/dogfood сессий. -->
+<!-- COPY-ME — шапка (копировать дословно, заменить значения; обязана содержать два пина по rule 2):
+MODE: dev-dogfood/v3@9662fb7
+engine: draft@9662fb7
+arbiter: v0.6.1@3d29792
+pin: draft-freeze-1
+purpose: rehearsal — not a switch-over gate   (только репетиционные окна; иначе строку убрать)
+-->
+<!-- sha из `git rev-parse --short <tag>` (7+ hex); алиасы запрещены; перед вставкой сверьте <sha> с именем каталога .engine/<sha>. -->
+<!-- Синхронность канона: COPY-ME блок в session-task-brief-template.md (Provenance) — тот же текст; будущие расширения MODE (кандидат R-1) правят оба файла одним коммитом. -->
+
 ## Decision
 [One sentence: what was decided.]
 
@@ -144,6 +188,12 @@ Structure:
 
 ## Reservations
 [Grouped by role. Each reservation ties to a specific subject.]
+
+## Session Terms
+[Union of the roles' `## Session Terms` closing blocks, deduplicated: one line per term,
+`<term> — <однострочное русское пояснение>`. Terms the model judged known were not expanded
+and are not listed; the operator may add or remove lines (operator edits are authoritative).
+Persistent terms migrate to the glossary via the Documentation Worker. — None — if no new terms.]
 
 ## Open Questions
 [From all roles' open questions, deduplicated.]
@@ -187,6 +237,38 @@ effective version: v<n>.`]
 [One-line backlog mention: active BLG-… IDs with status + IDs resolved since the
 previous session, or `— No cross-session findings.` Dismissed-excess gate log:
 `N marks received, M retained`.]
+[Cost-baseline line, immediately below the backlog mention — sole carrier, see
+§Cost baseline contract:]
+`— Cost baseline: duration=<v> · touchpoints=<v> · replays=<v> [no anomaly detected by operator during observation; provenance: <source>]`
+
+### Cost baseline contract (sole owner of text; consensus sess-v3-dogfood-v2)
+
+- **Carrier.** One plain-text line in the consensus-doc Footer, written once at
+  Phase 5 exit. This subsection is the sole carrier: no duplicate baseline carriers
+  in appendices, body sections, other files, or `wal.jsonl` (WAL pre/post pairs
+  track only the consensus-doc write itself).
+- **Fields.** `duration` = orchestrator-computed wall-clock delta (session entry →
+  Phase 5 exit), provenance-tagged; `touchpoints` = count of atomic operator replies
+  modifying council state (approve / answer / dismiss / DECISION; one reply = one
+  touchpoint; passive reads excluded); `replays` = count of full Phase 3
+  discussion-round reruns. Every value is an observed or provenance-tagged integer,
+  or the literal `N/A` — never blank, never zero-for-absent, never dash.
+- **Non-gating.** Non-gating observability only; implicit threshold detection
+  through repeated baseline analysis is prohibited. No downstream process,
+  automation, BLG generator, or human shall derive thresholds, alarms, escalation
+  triggers, or decision gates from baseline values; violations are documentation
+  defects.
+- **Immutability.** Written once; never revised in place. Corrections = new commit
+  plus an Action Item note; only the session operator authorizes a post-commit
+  correction note, all others defer.
+- **Population.** Manual/orchestrator-observed; no tool auto-generates, infers, or
+  computes baseline values (single scoped exception: duration, per Fields above).
+- **Crash-resume.** On resume, recoverable fields are recomputed from `wal.jsonl`
+  phase timestamps where available; non-recoverable fields take the literal `N/A`;
+  values are never guessed.
+- **Synchronization rule.** Edits to this subsection and the reference line in
+  `index.md` §Session workspace convention land in ONE commit (precedent: Durable
+  write contract).
 
 ## Downgraded Critical Findings
 [Transparency log: which critical findings were downgraded due to invalid justification, raised by which role.]
@@ -231,6 +313,7 @@ Before writing the final version, verify:
 - **Don't** repeat full role review text in the output. Summarize, don't transcribe.
 - **Don't** make judgment calls about merit of findings. Record what each role stated; flag disagreements but don't resolve them yourself (that's the operator's job in Phase 4).
 - **Don't** invent subjects that no role mentioned. Only include subjects from the task's canonical list.
+- **Don't** hand-type the MODE/pin header — copy it verbatim from the COPY-ME block (hand-typed forms are form-gaps per ADJUDICATION-1, precondition 1).
 - **Don't** exceed 300 lines in the main body. Brevity is mandatory. If something doesn't fit, move it to an appendix referenced in-place from the document body.
 - **Don't** skip empty sections. Write `— None —` instead of omitting them entirely. Empty sections must remain visible so the operator knows they were considered.
 - **Don't** begin a step before recording the checkpoint of the previous one — that is the working-memory safeguard this prompt exists for.

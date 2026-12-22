@@ -1,6 +1,6 @@
 # Session Task Brief Template
 
-> `MODE: operational/v2.0.0` — операционный шаблон v2. Ссылочная конвенция файлов движка: `documentation-rules` §7.9.
+> `MODE: operational/v4.0.0` — операционный шаблон v4. Ссылочная конвенция файлов движка: `documentation-rules` §7.9.
 
 ---
 
@@ -15,12 +15,24 @@ Copy the template below into a new file (`session-task-brief.md`) and fill every
 ## Task Brief
 
 ## Provenance (mandatory, copied to consensus-doc header)
+<!-- Routing: для обычной операционной сессии шапка = operational-строки Provenance этого файла (MODE: operational/<версия>, engine: <версия>@<sha>, arbiter: n/a (причина)); блок COPY-ME ниже — для gate/dogfood сессий. -->
+<!-- COPY-ME — шапка gate/dogfood сессии (копировать дословно, затем заменить значения; никогда не печатать вручную — form-gap = ADJUDICATION-1):
+MODE: dev-dogfood/v3@9662fb7
+engine: draft@9662fb7
+arbiter: v0.6.1@3d29792
+pin: draft-freeze-1
+purpose: rehearsal — not a switch-over gate   (только репетиционные окна; иначе строку убрать)
+-->
+<!-- Значения: sha из `git rev-parse --short <tag>` (7+ hex); engine=draft@<sha>; arbiter=<semver>@<sha>; алиасы запрещены. Отсутствие артефакта или пина ⇒ non-countable (rule 2). -->
+<!-- Синхронность канона: COPY-ME блок в session-consolidation-prompt.md (## Session Provenance) — тот же текст; будущие расширения MODE (кандидат R-1) правят оба файла одним коммитом. -->
+<!-- (pre-drift) Перед вставкой сверьте <sha> с именем каталога .engine/<sha>, из которого ведётся сессия. -->
 - **worktree-path:** [actual working directory of the session, e.g. `/home/ea/council`]
-- **mode:** [operational | dev-engine | dev-dogfood]
-- **engine:** [regulation this session is conducted by: `v1.0.<x>@<sha>` for operational/engine sessions; `draft@<sha>` for dogfood sessions (draft frozen Phase 1 → consensus-doc)]
+- **MODE:** dev-dogfood/v3@9662fb7 <!-- канон rule 2: <режим>/<версия>@<pin> (пример-значение, заменить); dev-engine сессии: `MODE: dev-engine`; догфуд с программным модератором Phase 4: `MODE: dev-moderator` (сессионный каталог структурирован, `tools/moderator_cli.py`, см. `index.md` §Mode — Programmatic Moderator); никогда голый алиас -->
+- **engine:** draft@9662fb7 <!-- пример-значение (реальное из COPY-ME); regulation this session is conducted by: `v2.x.y@<sha>` operational/engine; `draft@<sha>` dogfood (draft frozen Phase 1 → consensus-doc) -->
 - **arbiter:** [semver@sha for gate windows | n/a (reason) otherwise] <!-- required field; value and criteria owned by arbiter-gate-rules.md L9–10 (gate sessions: two pins, engine + arbiter) -->
 - **backlog_id:** [set ONLY when this brief is raised from a backlog entry, e.g. `BLG-abc12345-2`; omit the line entirely otherwise; cross-reference per `index.md` §Phase 5 Extension — Project-Wide Promotion Gate]
 - **pin:** [draft-freeze-<N> tag — required for dogfood gate windows; omit otherwise] <!-- gate-window notation per arbiter-gate-rules.md; operator decision Q1, sess-fix-brief-provenance -->
+- **operator-language-rule:** русский простой язык; каждый термин/аббревиатура/идентификатор — расшифровать inline при первом упоминании (известность термину определяет модель по контексту); в конце вывода — блок «Термины, впервые упомянутые в этом отзыве» (≤8 строк, однострочные русские пояснения); норма — `docs/spec/documentation-rules/index.md` §6.1 <!-- обязательная строка брифа: оркестратор передаёт её каждой роли при dispatch (Phase 2/3) и включает вывод ролей; consensus-doc агрегирует блоки ролей в раздел «Термины сессии» (per `index.md` §Output Structure); текст доктрины не копируется — ссылка по пути (precedent sess-fix-doctrine-duplication); consensus sess-v3-moddogfood-oplang D2/D3 -->
 
 ### Session Goal
 [One sentence: what decision or outcome do we want by the end of this session?]

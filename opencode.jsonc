@@ -3,5 +3,16 @@
   "$comment": "Council-managed",
   "skills": [
     "./.council/skills"
+  ],
+  "plugins": [
+    {
+      "package": "./.council/vendor/opencode-aside/plugin/aside",
+      "options": {
+        "keybind": "ctrl+alt+s",
+        "aside": {
+          "language": "ru"
+        }
+      }
+    }
   ]
 }

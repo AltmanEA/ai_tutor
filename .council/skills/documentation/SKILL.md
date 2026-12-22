@@ -2,7 +2,7 @@
 name: documentation
 description: When editing, creating, or deleting project documentation files (.md files within the docs/ directory).
 metadata:
-  version: "3.0.2"
+  version: "3.1.0"
 ---
 
 # Documentation Worker
@@ -75,6 +75,45 @@ For complex updates spanning multiple steps (large rewrites, multi-document refa
 - Only at commit time are the assembled final files written to their controlled paths; intermediate states are not commits and do not violate the single-commit invariant (`.council/docs/spec/documenter-service/index.md`, §Complex edits).
 - The advisory pre-commit audit runs on the **assembled final bundle**, not on intermediate working-tree state.
 - If staged work is abandoned or interrupted, nothing was committed; the staged files are gitignored and cleanup is the operator's per the session workspace lifecycle (`.council/fallback/index.md`). No recovery procedure is needed.
+
+### Docassist write path (operator disposition (a), `AGENTS.md` §2)
+
+The Worker may execute its approved writes through the `docassist` CLI
+(`prepare` → `apply --intent FILE --digest HEX`) rather than direct file
+edits. The Worker remains the sole decision-authority; docassist is its
+mechanical writer — it owns parsing, hashing, atomic writes, ID minting and
+changelog records (the digest + precondition-hash + changelog-record gate).
+The disposition is operator-granted (in-chat approve 2026-12-18,
+`AGENTS.md` §2); this section states its obligations and grants no authority
+beyond the step-(5) `approve`, which is still required for every write.
+
+- **Which route when.** Writes to governed documents that carry element
+  identity (`@id` metadata lines, indexed in `docs/.docassist/`) whose change
+  fits a sanctioned docassist op kind go through prepare/apply. Direct file
+  edits remain for everything docassist does not own: documents without
+  element identity, frontmatter fields, `docs-manifest.yaml` (owned by
+  `.council/tools/gen_manifest.py`), per-document changelogs dispatched via
+  `.council/tools/bump_version.py`, and operational files under repository control.
+- **Card gate per batch.** Each apply batch is presented and approved as one
+  Approval Card: at most 30 ops per card, and the op kinds used are
+  sanctioned per batch (a kind not named on the card is not sanctioned). The
+  `prepare` change report (`summary_lines`, `intent_digest`) accompanies the
+  card; `apply` runs only after the step-(5) `approve`, and the digest is
+  re-bound at apply time.
+- **Annotation obligations discharged.** An intent must honestly set
+  `annotation_reviewed`, and inserted or modified elements carry a
+  non-decorative `@annotation`; leaving `MISSING_ANNOTATION` findings from an
+  apply is discharged debt, not a permitted steady state.
+- **Corpus changelog.** The docassist per-corpus changelog
+  (`docs/CHANGELOGS/<corpus>.md`) is an implementation artifact of the write
+  path, not a manifest document: never registered in `docs-manifest.yaml`,
+  and it does not replace per-document changelogs owned by
+  `.council/tools/bump_version.py`.
+- **Invariants unchanged.** The single-commit invariant and post-commit audit
+  apply unchanged: the caller commits exactly the `changed_paths` of a
+  successful apply batch as one atomic commit; the skill never runs `git`.
+  Refusals write nothing — on refusal escalate or re-prepare, never retry
+  with weakened arguments (cf. Deterministic Delegation rule 5).
 
 ---
 
@@ -242,7 +281,7 @@ Two parts: deterministic checks are obtained from `.council/tools/`, the rest ar
 
 **Deterministic — obtained by running the tools, not by hand:**
 
-- [ ] `python3 .council/tools/check_all.py --root . --core-root .council` reports no `high` findings; every `medium`/`low` finding is either explained or fixed (covers line count ≤ 200 per §7.3, changelog existence and format, cross-reference anchors, manifest parity, naming, schema; guide-stale; manifest-source-drift — a manifest entry diverging from its source frontmatter or pointing to a missing file is repaired by regenerating the manifest via `.council/tools/gen_manifest.py --write`, advisory, never gating; and tools-inventory — a `.council/tools/README.md` canonical-table row without a file on disk, or an on-disk `.council/tools/` executable with no row, advisory medium, never gating)
+- [ ] `python3 .council/tools/check_all.py --root . --core-root .council` reports no `high` findings; every `medium`/`low` finding is either explained or fixed (covers line count ≤ 200 per §7.3, changelog existence and format, cross-reference anchors, manifest parity, naming, schema; guide-stale; manifest-source-drift — a manifest entry diverging from its source frontmatter or pointing to a missing file is repaired by regenerating the manifest via `.council/tools/gen_manifest.py --write`, advisory, never gating; and tools-inventory — a `.council/tools/README.md` canonical-table row without a file on disk, or an on-disk `.council/tools/` executable with no row, advisory medium, never gating; controlled-file-deletion — a manifest-tracked document deleted on disk while still registered in `docs-manifest.yaml`, advisory medium, never gating; audit-invariants — file-structure invariants of the audit contract (sole audit engine, pre-commit hook wiring and warn-only exit, `classify_bump.py` read-only, Documentation Worker skill never invokes git), advisory medium, never gating)
 - [ ] Manifest reflects current on-disk state via `python3 .council/tools/gen_manifest.py --root . --check` (regenerate-and-diff; no hand edits)
 - [ ] Version bumped correctly per `documentation-rules` §7.5 and changelog entry written — both via `.council/tools/bump_version.py` (type of bump matches change type; `--note` non-empty)
 
