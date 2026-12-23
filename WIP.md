@@ -230,7 +230,7 @@ Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system
        correction, final 85cd5c08…); leak-probe confirmed ledger closed-schema pin non-vacuous
        (injected 6th ledger field fails the pin); cycle artifacts under
        sessions/sess-technician-impl-phase5/impl-run-2026-12-23T08-14-49-0/
-8. [ ] Phase 6 — Journals (consolidation): CJ persistent chain (per student-scope, file-based per ADR), SAJ full implementation, CRJ for correction rounds (if material-authoring active), chain verification (anchor rotation, verify-before-append), journal integrity tests —
+8. [x] Phase 6 — Journals (consolidation): CJ persistent chain (per student-scope, file-based per ADR), SAJ full implementation, CRJ for correction rounds (if material-authoring active), chain verification (anchor rotation, verify-before-append), journal integrity tests —
        6a done 2026-12-23: Implementation Worker cycle split per operator directive into two
        file-scoped Code Author parts (journal.py, then vocabulary.py) after the single-pass
        author hit context compaction; 427/427 tests green in both trees; operator pre-approved
@@ -267,8 +267,54 @@ Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system
        accept body fails 4 AC-V3/V1 pins, restored green); oracle re-sealed after each
        adjudicated correction (final integrity 17e12b4b…, vocab afd26024…); cycle artifacts under
        sessions/sess-technician-impl-phase6a/impl-run-2026-12-23T12-00-00-6a/.
-       6b pending: CLI dispatch wiring (announce/append/lifecycle/purge/fold/vocabulary exits,
-       tec.read.* codes, SAJ integration already satisfied)
+       6b done 2026-12-23: Implementation Worker cycle `sess-technician-impl-phase6b/
+       impl-run-2026-12-23T10-58-15-6b`, 1 iteration, operator-approved scope ruling BEFORE
+       the cycle — stdin CLI covers step-lifecycle only (echo live + announce/append/read-path
+       picture/version_token over one student-scope, contract §4 contour f(data, step_id,
+       parameters)); purge/vocabulary/retention-fold/config stay in-process API per operator
+       ruling (tec-in-v1 data admits strings/pointer objects only — arrays/bools/nested
+       content unrepresentable; contract §5 no purge authority on the agent path; contract
+       §7 professor channel in-process off the agent-output path; routing them would need an
+       envelope-schema change = a contract edit outside an implementation cycle); data_dir via
+       --data-dir argv flag operator-ruled (main(argv=None) defaults sys.argv[1:], malformed
+       argv fail-closes to None); `technician/cli.py` (+221/-42: EXIT_CODE_TABLE un-stubbed to
+       the ADR D4 identity table k->k frozen shape preserved, generic class codes on 1/3/4/5
+       while precise per-call codes ride the library result; _dispatch on data["operation"]
+       closed enum — unknown op or store-op without --data-dir fails closed exit 6 with NO
+       ScopeStore constructed and zero writes anywhere; trusted-boundary typed parsing
+       declared_token_count digit-string->int / feedback_delivered "true"->bool per D-6b-2
+       since the envelope schema admits no numbers/bools; process exit forwarded verbatim
+       from the library exit_class, derive_version_token accept dict resolved via
+       readpath.EXIT_CLASS; journal_ref.entry_hash = library CJ hash when 64-hex else
+       identifier-only INPUT_HASH_TAG digest — hash-vs-value preserved; echo path byte-
+       compatible, still constructs no store and writes nothing, all Phase-0 CLI tests green
+       without edits); oracle `tests/test_tec_cli_dispatch.py` landed (16 tests, 7 classes:
+       announce/append dispatch with on-disk CJ pins, gate reject exit 1 not 6 with
+       store byte-unchanged, read-path picture/version_token exit 0, tampered chain exit 5
+       chain-verify-failed, table identity, unknown-op, missing-data-dir zero-write sweep,
+       no-traceback across all five outcome families; sealed 151c931d…), `tests/test_tec_cli.py`
+       pre-declared mechanical update (CliStubbedExitCodesTest stub assertion -> AC-C4 identity,
+       docstring corrected, sealed ead3aa4f…); Code Author suspect-claim adjudicated by the
+       orchestrator as a REAL latent defect outside the whitelist — envelope.py
+       NAMESPACED_CODE_RE admits [a-z0-9_.] without hyphen yet every landed-library rejection
+       code carries hyphens (validate_output rejects tec.read.chain-verify-failed,
+       tec.write.checksum-over-capacity, …), and the sealed tec-out-v1.schema.json carries the
+       IDENTICAL regex, so the defect predates the libraries and was never observed in Phase 0
+       because only tec.write.accepted ever traversed the output validator; Code Author's
+       bypass (forward precise library code verbatim, inline structural checks: status enum,
+       non-empty str code, 64-hex regex, collapse-to-6 otherwise) accepted — no sealed test
+       demands hyphen rejection and the oracle demands verbatim forwarding; **operator
+       escalation: envelope.py + schemas hyphen fix belongs to a future cycle**; Test Runner
+       verbatim 27/27 target + 427/427 regression exit 0; Analyst Level 0 pass; orchestrator
+       behavior probes 13/13 beyond the oracle (echo result stable; FOREIGN SCOPE -> EXIT 4 —
+       the oracle gap closed by probe; cold-store reads no-crash; non-digit count typed None
+       then library gate reject then fresh announce accepts; strict feedback bool parse;
+       unknown flag ignored, --data-dir without value fail-closed 6, path-with-space; reject
+       64-hex identity hash; single compact JSON line; accepted append carries the library CJ
+       head hash — two initial probe failures were probe bugs, zero implementation defects);
+       path gate PASS 3 paths, Tier-2 clean, all ten other technician/*.py byte-identical
+       (frozen surfaces untouched), merged byte-identity verified, main-tree 427/427; CRJ
+       deferral stands (no correction-round producer in material layer)
 9. [ ] Phase 7 — Telemetry (post-pilot): on-demand signal derivation (`failure-run-length`, `decay-crossing-rate`), aggregate layer (cross-student, course-bound), firewall (on-demand recomputation, zero write on read path). BLOCKER: requires first pilot course runs producing real step evidence tokens; re-evaluate at post-pilot stage per "Post-pilot calibration validation" block
 
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)

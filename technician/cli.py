@@ -1,24 +1,34 @@
-"""CLI entry point for Technician (Phase 0, AC #1/#10).
+"""CLI entry point for Technician (Phase 0 AC #1/#10 + Phase 6b dispatch).
 
 Spec anchors:
 - target-task AC #1/#10 + Key Constraints: `python3 -m technician` reads JSON
   from stdin, writes JSON to stdout, exits with the correct code; no traceback
   ever on stdout/stderr; one process per call (stateless); stdlib only,
   zero-install.
+- Phase 6b target-task D-6b-1..D-6b-5 / AC-C1..C9: operation dispatch over
+  data["operation"] (echo/announce/append/picture/version_token) onto the
+  landed gate and read-path libraries; the process exit equals the library's
+  authoritative ``exit_class`` — the CLI never re-derives exit semantics.
 - ADR Decision 4 exit-code table: 0 accept / 1 gate reject / 2 envelope
   validation refusal / 3 format-version mismatch / 4 scope / 5 chain /
-  6 internal catch-all. Phase 0 implements code 2 only; codes 1/3/4/5 are
-  NotImplemented stubs mapped to exit 6 with namespaced code tec.write.internal.
+  6 internal catch-all. The un-stubbed table is the ADR D4 IDENTITY table
+  (every logical code k maps to observable exit k); its ``code`` field is the
+  generic class code used for CLI-originated refusals — precise per-call
+  codes ride the dispatch result and the emitted envelope, not the table.
 
-Public surface (frozen by tests/test_tec_cli.py):
-- EXIT_CODE_TABLE: {int: {"phase0_exit": int, "code": str}}
-- main() -> exit code (sys.exit value), never raises
+Public surface (frozen by tests/test_tec_cli.py and tests/
+test_tec_cli_dispatch.py):
+- EXIT_CODE_TABLE: {int: {"phase0_exit": int, "code": str}} (ADR D4 identity)
+- main(argv=None) -> exit code (sys.exit value), never raises
 """
 import json
+import re
 import sys
 
+from technician import gates, readpath
 from technician.canon import INPUT_HASH_TAG, hash_payload
 from technician.envelope import validate_input, validate_output
+from technician.journal import ScopeStore
 from technician.version import FORMAT_VERSION, FormatVersionError, \
     check_format_version
 
@@ -26,17 +36,29 @@ from technician.version import FORMAT_VERSION, FormatVersionError, \
 # tec-out-v1 both pin const "1.0").
 SCHEMA_VERSION = "1.0"
 
-# Exit-code table (ADR D4). phase0_exit is the observable process exit in
-# Phase 0; codes whose subsystems do not exist yet are stubbed to 6 with the
-# generic internal-error code. One outcome = exactly one namespaced code.
+# The closed operation enum dispatched on data["operation"] (D-6b-1). Absent
+# or "echo" rides the stateless echo path; anything else outside this enum is
+# the internal catch-all.
+_OPERATIONS = ("echo", "announce", "append", "picture", "version_token")
+
+# Operations that build a store and may write/read journal artifacts under
+# --data-dir (D-6b-5: echo needs no directory and touches nothing on disk).
+_STORE_OPS = ("announce", "append", "picture", "version_token")
+
+# Exit-code table (ADR D4, UN-STUBBED in Phase 6b — D-6b-3). phase0_exit is
+# the observable process exit for every logical code: the identity table
+# (k -> k). Codes 1/3/4/5 carry their generic class codes here; the PRECISE
+# per-call code of a dispatched operation rides the library result and the
+# emitted envelope, never this table. One outcome = exactly one namespaced
+# code.
 EXIT_CODE_TABLE = {
     0: {"phase0_exit": 0, "code": "tec.write.accepted"},
-    1: {"phase0_exit": 6, "code": "tec.write.internal"},   # gate-chain reject (stub)
-    2: {"phase0_exit": 2, "code": "tec.write.envelope"},   # envelope refusal (implemented)
-    3: {"phase0_exit": 6, "code": "tec.write.internal"},   # format-version (stub)
-    4: {"phase0_exit": 6, "code": "tec.write.internal"},   # scope validation (stub)
-    5: {"phase0_exit": 6, "code": "tec.write.internal"},   # chain verification (stub)
-    6: {"phase0_exit": 6, "code": "tec.write.internal"},   # internal catch-all
+    1: {"phase0_exit": 1, "code": "tec.write.rejected"},        # gate-chain reject
+    2: {"phase0_exit": 2, "code": "tec.write.envelope"},        # envelope refusal
+    3: {"phase0_exit": 3, "code": "tec.write.version-mismatch"},  # format-version
+    4: {"phase0_exit": 4, "code": "tec.write.scope-invalid"},   # scope validation
+    5: {"phase0_exit": 5, "code": "tec.write.chain-invalid"},   # chain verification
+    6: {"phase0_exit": 6, "code": "tec.write.internal"},        # internal catch-all
 }
 
 
@@ -56,13 +78,10 @@ def _accepted_output(envelope):
     """Deterministic tec-out-v1 envelope for a validated input (echo path).
 
     Identifier/structural fields only enter the digest — raw content stays
-    outside hashes (hash-vs-value rule). No journal side-effects: CJ lands in
-    Phase 2; storage adapters are prepared but unused until then.
+    outside hashes (hash-vs-value rule). No journal side-effects: the echo
+    path never constructs a store and writes nothing to disk (D-6b-5).
     """
-    identity_digest = hash_payload(INPUT_HASH_TAG, {
-        "step_id": envelope["step_id"],
-        "scope": envelope["scope"],
-    })
+    identity_digest = _identity_digest(envelope)
     payload = {
         "operation": "echo",
         "step_id_echo": envelope["step_id"],
@@ -74,15 +93,162 @@ def _accepted_output(envelope):
     return _build_output(0, "ok", payload=payload, entry_hash=identity_digest)
 
 
-def _invoke(payload_text):
-    """Core invocation logic. Returns (logical_code, output_dict).
+def _identity_digest(envelope):
+    """The identifier-only journal_ref digest for an envelope (D-6b-4).
+
+    step_id + scope identifiers only via canon INPUT_HASH_TAG (hash-vs-value:
+    content never enters); always a 64-hex string.
+    """
+    return hash_payload(INPUT_HASH_TAG, {
+        "step_id": envelope["step_id"],
+        "scope": envelope["scope"],
+    })
+
+
+def _parse_data_dir(argv):
+    """Parse the optional ``--data-dir <path>`` argv flag (target-task
+    pre-approval). Any malformed/unknown argv falls through safely: no value
+    follows the flag, or unknown tokens present -> None (a fail-closed
+    direction: operations needing a directory then exit 6 without writing
+    anywhere, rather than guessing)."""
+    if argv is None or len(argv) < 2:
+        return None
+    head, first = argv[0], argv[1]
+    if head != "--data-dir" or not first or first.startswith("--"):
+        return None
+    if any(token.startswith("--") for token in argv[2:]):
+        return None
+    return first
+
+
+def _typed_int(value):
+    """Trusted-boundary typed parse (D-6b-2): digit-string -> int; absent or
+    non-digit -> None. Bools are never strings here (the envelope admits only
+    strings), so no bool carve-out is needed."""
+    if isinstance(value, str) and value.isdigit():
+        return int(value)
+    return None
+
+
+def _dispatch(envelope, data_dir):
+    """Dispatch one validated envelope onto the landed libraries (D-6b-1).
+
+    Returns ``(exit_value, out_envelope)`` where exit_value is the library's
+    authoritative exit class (forwarded verbatim, never re-derived) and the
+    envelope carries the precise namespaced library code. A missing
+    --data-dir for a store operation, or an unknown operation string, fails
+    closed at the internal catch-all WITHOUT constructing a store (no
+    filesystem growth anywhere; D-6b-5 / AC-C7).
+    """
+    data = envelope["data"]
+    operation = data.get("operation")
+    if operation is None or operation == "echo":
+        out = _accepted_output(envelope)
+        return 0, out
+
+    if operation not in _OPERATIONS or data_dir is None:
+        # Unknown operation OR a write/read operation with no directory:
+        # namespaced internal catch-all, NO store constructed, zero writes.
+        return 6, _build_output(6, "rejected",
+                                entry_hash=_identity_digest(envelope))
+
+    store = ScopeStore(data_dir)  # default clock, default namespace map
+    student_scope = envelope["scope"]["student_scope"]
+    step_id = envelope["step_id"]
+
+    if operation == "announce":
+        purpose_flag = data.get("purpose_flag")
+        if purpose_flag == "":
+            purpose_flag = None
+        res = gates.announce_step(store, step_id, student_scope,
+                                  purpose_flag=purpose_flag,
+                                  declared_token_count=(
+                                      _typed_int(data.get(
+                                          "declared_token_count"))))
+    elif operation == "append":
+        res = gates.append_token(
+            store, step_id, student_scope,
+            sense_id=data.get("sense_id"), item_id=data.get("item_id"),
+            outcome=data.get("outcome"),
+            feedback_delivered=(data.get("feedback_delivered") == "true"))
+    elif operation == "picture":
+        # Ordinary fresh read — the CLI presents no version_token (the layered
+        # stale/abort state machine belongs to the library oracle, not here).
+        res = readpath.read_picture(store)
+    else:  # "version_token"
+        res = readpath.derive_version_token(store)
+
+    return _forward(res, envelope)
+
+
+def _forward(res, envelope):
+    """Resolve a library result into (process exit, emitted envelope).
+
+    Forwarding rules (target-task AC-C1..C3, prompt rule 5):
+    - the process exit is res["exit_class"] — forwarded, never re-derived;
+      the exception is derive_version_token's ACCEPT dict, which carries no
+      exit_class key (only its refusals go through _result): that case
+      resolves through readpath.EXIT_CLASS like its refusals do.
+    - the envelope result.code is the precise namespaced library code.
+    - result.status is "ok" when the exit class is 0, else "rejected".
+    - journal_ref.entry_hash is a 64-hex identifier digest: the gate result's
+      own entry_hash when it supplies one, otherwise the identifier-only
+      digest over step_id + scope (read-path results have none). Content and
+      None never enter.
+    Defense in depth: the emitted envelope must be structurally sound (an
+    empty envelope dict is never emitted). The namespaced-code check inside
+    validate_output's NAMESPACED_CODE_RE admits [a-z0-9_.] but no hyphen,
+    while every landed-library rejection/abort code carries hyphens
+    (e.g. tec.write.checksum-over-capacity, tec.read.chain-verify-failed) and
+    the sealed oracle demands those exact codes verbatim on the emitted
+    envelope — a schema-vs-library mismatch recorded in notes; forwarding the
+    precise library code wins over that one validator sub-check.
+    """
+    exit_class = res.get("exit_class")
+    if exit_class is None:
+        # derive_version_token accept path: resolve through the module-level
+        # closed read-path table (same mapping its refusals use).
+        exit_class = readpath.EXIT_CLASS.get(res.get("code"), 6)
+    try:
+        exit_class = int(exit_class)
+    except (TypeError, ValueError):
+        return 6, _build_output(6, "rejected",
+                                entry_hash=_identity_digest(envelope))
+
+    code = res.get("code")
+    status = "ok" if exit_class == 0 else "rejected"
+
+    entry_hash = res.get("entry_hash")
+    if not (isinstance(entry_hash, str) and len(entry_hash) == 64
+            and all(c in "0123456789abcdef" for c in entry_hash)):
+        entry_hash = _identity_digest(envelope)
+
+    out = {
+        "schema_version": SCHEMA_VERSION,
+        "result": {"status": status, "code": code},
+        "journal_ref": {"entry_hash": entry_hash},
+    }
+    if isinstance(code, str) and code \
+            and isinstance(status, str) \
+            and re.match(r"^[0-9a-f]{64}$", entry_hash):
+        return exit_class, out
+    return 6, _build_output(6, "rejected",
+                            entry_hash=_identity_digest(envelope))
+
+
+def _invoke(payload_text, argv=None):
+    """Core invocation logic. Returns (exit_value, output_dict).
 
     Order follows contract §4: startup format-version check before scope
-    resolution, then transport parse, then envelope validation, then compute.
+    resolution, then transport parse, then envelope validation, then compute/
+    dispatch (Phase 6b). An unexpected fault during dispatch resolves to the
+    internal catch-all shape (defense in depth against a torn dispatch AFTER
+    some library side effect already landed — the exit reports the fault,
+    the envelopes record what happened).
     """
-    # Startup format-version check (contract §4). Phase 0 verifies the
-    # bundle's own pinned pair; an external observed pair arrives with the
-    # journal subsystem. Mismatch maps to code 3 (stubbed to exit 6).
+    # Startup format-version check (contract §4). The bundle's own pinned pair
+    # is verified here; an external observed pair arrives with the journal
+    # subsystem. Mismatch maps to code 3.
     try:
         check_format_version(dict(FORMAT_VERSION))
     except FormatVersionError:
@@ -102,38 +268,51 @@ def _invoke(payload_text):
     if validate_input(envelope):
         return 2, _build_output(2, "rejected")
 
-    # Compute the accepted response; defense in depth validates the outgoing
-    # envelope against tec-out-v1 before emission.
-    out = _accepted_output(envelope)
-    if validate_output(out):
-        return 6, _build_output(6, "rejected")
-    return 0, out
+    # Operation dispatch onto the landed libraries (Phase 6b, D-6b-1).
+    try:
+        exit_value, out = _dispatch(envelope, _parse_data_dir(argv))
+    except Exception:  # noqa: BLE001 — torn-dispatch posture: never raise
+        return 6, _build_output(6, "rejected",
+                                entry_hash=_identity_digest(envelope))
+
+    return exit_value, out
 
 
 def main(argv=None):
     """Entry point for `python3 -m technician`. Never lets exceptions escape.
 
-    Any unexpected failure maps to exit 6 (internal catch-all) with the
-    namespaced tec.write.internal code and zero traceback on stdout/stderr.
+    ``argv`` defaults to ``sys.argv[1:]``; the only parsed flag is
+    ``--data-dir <path>`` (target-task pre-approval). Any unexpected failure
+    maps to exit 6 (internal catch-all) with the namespaced tec.write.internal
+    code and zero traceback on stdout/stderr.
     """
+    if argv is None:
+        try:
+            argv = sys.argv[1:]
+        except Exception:  # noqa: BLE001 — argv unreadable: behave as no flags
+            argv = []
+    if not isinstance(argv, (list, tuple)):
+        argv = list(argv) if isinstance(argv, (str, bytes)) else []
+    argv = [arg for arg in argv if isinstance(arg, str)]
+
     try:
         payload_text = sys.stdin.read()
-    except Exception:
+    except Exception:  # noqa: BLE001
         payload_text = ""
 
     try:
-        logical_code, out = _invoke(payload_text)
-    except Exception:
-        logical_code, out = 6, _build_output(6, "rejected")
+        exit_value, out = _invoke(payload_text, argv=argv)
+    except Exception:  # noqa: BLE001
+        exit_value, out = 6, _build_output(6, "rejected")
 
     try:
         sys.stdout.write(json.dumps(out, separators=(",", ":"),
                                     ensure_ascii=True))
         sys.stdout.flush()
-    except Exception:
-        pass  # stdout unwritable — still exit with the coded value
+    except Exception:  # noqa: BLE001 — stdout unwritable: still coded exit
+        pass
 
-    return EXIT_CODE_TABLE[logical_code]["phase0_exit"]
+    return exit_value
 
 
 if __name__ == "__main__":

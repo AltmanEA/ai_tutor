@@ -109,19 +109,24 @@ class CliEnvelopeRefusalTest(unittest.TestCase):
 
 
 class CliStubbedExitCodesTest(unittest.TestCase):
-    """AC #10: codes 1/4/5 are stubs; 3/5 map to exit 6 with namespaced code."""
+    """AC-C4 (Phase 6b): EXIT_CODE_TABLE is the ADR D4 identity table —
+    every logical code k in 0..6 maps to observable exit k; codes 1/3/4/5 are
+    no longer stubs."""
 
-    def test_stub_paths_map_to_exit_six_with_namespaced_code(self):
-        # No user-facing trigger exists in Phase 0 for codes 1/3/4/5 — they
-        # are NotImplemented stubs. The mapping contract is asserted via the
-        # module-level table the CLI exposes, plus the observable behavior of
-        # the catch-all: any internal failure exits 6 without traceback.
+    def test_table_maps_every_logical_code_to_its_own_exit(self):
+        # The un-stubbed contract surface: the module-level table the CLI
+        # exposes maps each logical code to ITSELF (ADR D4), keeping the
+        # frozen {"phase0_exit": int, "code": str} shape. Precise per-call
+        # codes ride the dispatch result, not this table; code 2 stays
+        # tec.write.envelope, code 6 the internal catch-all.
         from technician import EXIT_CODE_TABLE
-        for stubbed in (1, 3, 4, 5):
-            row = EXIT_CODE_TABLE[stubbed]
-            self.assertEqual(row["phase0_exit"], 6,
-                             f"stub code {stubbed} must map to exit 6")
-            self.assertIn(row["code"], ("tec.write.internal",))
+        for k in range(7):
+            row = EXIT_CODE_TABLE[k]
+            self.assertEqual(row["phase0_exit"], k,
+                             f"identity violated: code {k} maps to exit "
+                             f"{row['phase0_exit']}")
+        self.assertEqual(EXIT_CODE_TABLE[2]["code"], "tec.write.envelope")
+        self.assertEqual(EXIT_CODE_TABLE[6]["code"], "tec.write.internal")
 
     def test_catch_all_internal_error_shape(self):
         # Trigger an internal failure through a hostile payload type that the
