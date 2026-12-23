@@ -1,7 +1,7 @@
 # Documentation Rules
 <!-- @id: D-0WCMVW0K05 | @annotation: Normative documentation rules (sections 2-8) relocated from AGENTS.md; read before any docs write | @version: 3 | @status: active | @changelog: applied m3-card1-xref-001 -->
 id: documentation-rules
-Version: 0.16.1
+Version: 0.17.0
 Status: active
 Abstraction: protocol
 changelog-path: CHANGELOGS/documentation-rules.changes.md
@@ -38,6 +38,7 @@ The **manifest** file (`docs-manifest.yaml` or equivalent index) is a **generate
 - Cross-references use stable anchors (headings), not line numbers.
 - Resolution is scoped by type: a reference from a guide resolves against specs (`spec_refs` targets) or against other guides; a reference from a spec resolves against specs. Spec→guide references are avoided; the only permitted form is a prose pointer (e.g. "for a human-readable introduction see guide/getting-started").
 - Creating a new document requires updating the manifest and cross-references in relevant existing documents.
+- **Norm owners are landed documents only.** A normative clause MUST NOT designate a document under `sessions/` (a consensus document or session artifact) as its authoritative carrier; consensus names may appear only as inline provenance citations ("decided by consensus `sess-…`"). Normative content lives in manifest-tracked documents under `docs/` (framework: `.council/docs/`); when a norm is decided in a Council session, it is landed into a governed document before that document reaches `Status: active` (draft-exit criteria, §7.11). Rationale: session workspaces are outside Documenter scope (§2.4) and are operator-cleanable; a norm whose text lives only in `sessions/` has no manifest entry, no changelog, and no version anchor (precedent: the consensus provenance rule of `technician-contract` §1; BLG-sess-doc-4).
 
 ### 2.4 Operational Fallback
 <!-- @id: E-ZGFY3DK1MT | @annotation: fallback/ subagent mode status as an implementation file excluded from the manifest -->

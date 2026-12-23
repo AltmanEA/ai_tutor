@@ -27,7 +27,7 @@ documents:
   - id: documentation-rules
     path: docs/spec/documentation-rules/index.md
     title: Documentation Rules
-    version: 0.13.0
+    version: 0.17.0
     status: active
     abstraction: protocol
     type: spec
@@ -59,7 +59,7 @@ documents:
   - id: glossary
     path: docs/spec/glossary/index.md
     title: Glossary
-    version: 0.28.1
+    version: 0.30.0
     status: active
     abstraction: reference
     type: spec
@@ -68,7 +68,7 @@ documents:
   - id: protocol-core
     path: docs/spec/protocol-core/index.md
     title: Protocol Core
-    version: 0.13.1
+    version: 0.14.0
     status: active
     abstraction: protocol
     type: spec
