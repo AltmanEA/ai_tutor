@@ -136,7 +136,8 @@
 - related_subjects: SUBJ-001, SUBJ-005
 - severity: medium
 - impact: status_label wording owned only by sess-s5 consensus doc
-- status: open
+- status: resolved
+- note: Resolved 2026-12-23 (operator approve, variant A) — sweep found the single live class: `status_label` / notice wording "owned by S5" (consensus `sess-s5-admin-notification`). Restated as an operational choice of the external informing process (`exam` §3), consensus demoted to inline provenance; binding semantic-state set retained in `examiner-contract` §5 as the contract-fixed output the label maps onto. Landed: examiner-contract 0.2.1 (three sites), grading-model 0.1.2 (one site), guide-exam 0.4.6 re-pin; zero further `sessions/`-pointed carriers remained in `docs/` (verified by grep sweep; assistant-contract §6 pointer was already hygiene-compliant).
 - justification_hash: sha256:8f9c971566524db97c3c3946cedf9521554dbd1e91c48e74f38d93fe8dbb33f2
 
 
@@ -146,7 +147,8 @@
 - related_subjects: SUBJ-001, SUBJ-003
 - severity: medium
 - impact: prevention; closes the class before more drafts accrue it
-- status: open
+- status: resolved
+- note: Resolved 2026-12-23 (operator approve) — documentation-rules 0.17.0 new §2.3 relationship rule: norm owners are landed documents only; a normative clause must not designate a `sessions/` artifact as its authoritative carrier (consensus names ride as inline provenance only), with the `technician-contract` §1 consensus provenance rule as precedent. Framework-tree note: the rule lives under `.council/` and survives until the next framework upgrade bundle overwrites it — upstreaming is an operator decision (raised in-session).
 - justification_hash: sha256:09146293960b6ed3f80ade414dca768fd7482003299e57dcddae38f78cd0a8c1
 
 
@@ -156,7 +158,8 @@
 - related_subjects: SUBJ-004
 - severity: low
 - impact: docent-contract is first draft-exit; pattern will recur
-- status: open
+- status: resolved
+- note: Resolved 2026-12-23 (operator approve) — documentation-rules 0.18.0 new §7.11 Draft Exit Criteria (contract specs): landed owners only (per the new §2.3 rule), no dangling deferrals (named `{value: null, required_before_pilot: true}` slots or closed), declared residuals per §7.10, guide pins current, cross-reference sync — verified by the Documentation Worker as an advisory report in the landing changeset, **Instant operator approval** remains the sole gate. Derived from the `sess-docent-norm-carrier-triage` draft-exit prerequisite list. Same framework-tree upstreaming note as BLG-sess-doc-4.
 - justification_hash: sha256:116994e3dc2bdbe0d53cab6a1e8a4610c868831f759b4e4382365c45b71e39d0
 
 
