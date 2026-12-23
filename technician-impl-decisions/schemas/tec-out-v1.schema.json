@@ -24,7 +24,7 @@
         },
         "code": {
           "type": "string",
-          "pattern": "^(tec\\.(write|read)\\.|mat\\.round\\.|prof\\.voc\\.)[a-z0-9_.]+$",
+          "pattern": "^(tec\\.(write|read)\\.|mat\\.round\\.|prof\\.voc\\.)[a-z0-9_.-]+$",
           "description": "Namespaced reason code (one outcome = exactly one code). Exit-code table: 0=accept, 1=gate-reject, 2=envelope-validation, 3=format-version, 4=scope, 5=chain-verification, 6=internal-error."
         },
         "payload": {
@@ -72,7 +72,7 @@
   "$defs": {
     "namespaced_code": {
       "type": "string",
-      "pattern": "^(tec\\.(write|read)\\.|mat\\.round\\.|prof\\.voc\\.)[a-z0-9_.]+$",
+      "pattern": "^(tec\\.(write|read)\\.|mat\\.round\\.|prof\\.voc\\.)[a-z0-9_.-]+$",
       "description": "Namespace registration (journal-model §3): tec.write.*, tec.read.*, mat.round.*, prof.voc.*"
     },
     "sha256_hex": {

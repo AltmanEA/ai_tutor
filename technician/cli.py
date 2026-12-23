@@ -22,7 +22,6 @@ test_tec_cli_dispatch.py):
 - main(argv=None) -> exit code (sys.exit value), never raises
 """
 import json
-import re
 import sys
 
 from technician import gates, readpath
@@ -195,14 +194,12 @@ def _forward(res, envelope):
       own entry_hash when it supplies one, otherwise the identifier-only
       digest over step_id + scope (read-path results have none). Content and
       None never enter.
-    Defense in depth: the emitted envelope must be structurally sound (an
-    empty envelope dict is never emitted). The namespaced-code check inside
-    validate_output's NAMESPACED_CODE_RE admits [a-z0-9_.] but no hyphen,
-    while every landed-library rejection/abort code carries hyphens
-    (e.g. tec.write.checksum-over-capacity, tec.read.chain-verify-failed) and
-    the sealed oracle demands those exact codes verbatim on the emitted
-    envelope — a schema-vs-library mismatch recorded in notes; forwarding the
-    precise library code wins over that one validator sub-check.
+    Defense in depth (full output validation restored): the assembled
+    envelope is passed through validate_output before emission; any error
+    collapses to exit 6 with the internal catch-all shape. The sealed
+    schemas' code pattern admits hyphens ([a-z0-9_.-] tail), so precise
+    hyphen-bearing library codes traverse validation and forward verbatim —
+    no schema-vs-library mismatch remains.
     """
     exit_class = res.get("exit_class")
     if exit_class is None:
@@ -228,9 +225,10 @@ def _forward(res, envelope):
         "result": {"status": status, "code": code},
         "journal_ref": {"entry_hash": entry_hash},
     }
-    if isinstance(code, str) and code \
-            and isinstance(status, str) \
-            and re.match(r"^[0-9a-f]{64}$", entry_hash):
+    # Full output validation governs emission: a sound envelope forwards at
+    # its own exit class; anything validate_output refuses collapses to the
+    # internal catch-all shape (same posture as every other CLI failure).
+    if not validate_output(out):
         return exit_class, out
     return 6, _build_output(6, "rejected",
                             entry_hash=_identity_digest(envelope))

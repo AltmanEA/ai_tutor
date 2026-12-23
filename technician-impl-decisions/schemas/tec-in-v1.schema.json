@@ -67,7 +67,7 @@
     },
     "namespace_code_regex": {
       "type": "string",
-      "pattern": "^(tec\\.(write|read)\\.|mat\\.round\\.|prof\\.voc\\.)[a-z0-9_.]+$",
+      "pattern": "^(tec\\.(write|read)\\.|mat\\.round\\.|prof\\.voc\\.)[a-z0-9_.-]+$",
       "description": "Namespaced reason code pattern (journal-model §3)"
     }
   }

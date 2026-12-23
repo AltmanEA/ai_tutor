@@ -23,9 +23,12 @@ UUID_V4_RE = re.compile(
 # Config pointer form key:semver (tec-in-v1 parameters_ptr rule).
 POINTER_RE = re.compile(r"^[a-z0-9_.\-]+:[0-9]+\.[0-9]+\.[0-9]+$")
 
-# Namespaced reason-code patterns ($defs of both schemas).
+# Namespaced reason-code patterns ($defs of both schemas): registered prefix
+# alternation + tail alphabet [a-z0-9_.-] — hyphen allowed in the tail
+# (landed-library codes carry hyphens, e.g. tec.read.chain-verify-failed);
+# the prefix alternation itself stays unchanged.
 NAMESPACED_CODE_RE = re.compile(
-    r"^(tec\.(write|read)\.|mat\.round\.|prof\.voc\.)[a-z0-9_.]+$")
+    r"^(tec\.(write|read)\.|mat\.round\.|prof\.voc\.)[a-z0-9_.-]+$")
 
 SCHEMA_VERSION_CONST = "1.0"
 
