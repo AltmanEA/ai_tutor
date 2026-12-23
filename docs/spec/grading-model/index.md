@@ -1,6 +1,6 @@
 # Grading Model
 id: grading-model
-Version: 0.1.1
+Version: 0.1.2
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/grading-model.changes.md
@@ -132,7 +132,8 @@ model).
   and if delivered, they are delivered uniformly to all Students
   (universality rule).
 - No student-facing criteria-version change notice (operator ruling
-  SQ4=b): the pre-session notice (`exam` §3, wording owned by S5) is the
+  SQ4=b): the pre-session notice (`exam` §3, external informing process,
+  wording an operational choice of that process) is the
   sole channel. The residual black-box-verdict fairness limitation is
   recorded in the consensus and feeds S5 notice framing (action B4).
 

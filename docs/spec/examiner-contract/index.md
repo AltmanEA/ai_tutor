@@ -1,6 +1,6 @@
 # Examiner Contract
 id: examiner-contract
-Version: 0.2.0
+Version: 0.2.1
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/examiner-contract.changes.md
@@ -27,8 +27,8 @@ deferred (`{value: null, required_before_pilot: true}`, the X1 family).
   Examiner→store signal contract and store-side invariant, the A5
   side-channel checklist, the pre-pilot audit package, and the
   student-visible surface of these.
-- Out of scope: notice wording (S5; semantic states bound here, wording
-  owned by S5), termination classes and the operative-grade rule
+- Out of scope: notice wording (external informing process, `exam` §3;
+  semantic states bound here), termination classes and the operative-grade rule
   (`attempt-policy`), grading derivation and closure zero-weight arithmetic
   (`grading-model` §4), bank and draw mechanics (`item-bank`), any external
   Professor workflow (`project-concept` §7 — provenance annotations only).
@@ -89,9 +89,10 @@ deferred (`{value: null, required_before_pilot: true}`, the X1 family).
   draw_item_ref, closure_timestamp}` (operator ruling SQ2=b: three states;
   causal distinction carried by structured metadata, no fourth enum member).
 - All fields `visible_to_student: false` **except** a single
-  `status_label`, whose wording is owned by S5; the set of semantic states
-  (§5 `closure_state` × `closure_rationale_type`) is the binding S4 output
-  S5 maps wording onto (S4/S5 ownership split, binding).
+  `status_label`; its wording is an operational choice of the external
+  informing process (`exam` §3; consensus `sess-s5-admin-notification`,
+  provenance only), while the set of semantic states (§5 `closure_state` ×
+  `closure_rationale_type`) is the binding output that label maps onto.
 - Zero-weight arithmetic for non-`established` states follows
   `grading-model` §4 unchanged; the causal provenance is preserved for
   post-hoc review (`exam` §5 accountability).
@@ -172,7 +173,7 @@ deferred (`{value: null, required_before_pilot: true}`, the X1 family).
 ## 10. Interface to downstream sessions
 
 - Consumed without redefinition by S5 (notice: dialogue allowances per
-  `exam` §3 external-informing checklist, `status_label` wording incl.
+  `exam` §3 external-informing checklist, `status_label` wording (operational choice of the external informing process) — incl.
   distinct phrasing for the two negative closure states — binding input —
   anti-rehearsal limitation paragraph, neutral-check-in framing; consumed
   by consensus `sess-s5-admin-notification` as required-disclosure
