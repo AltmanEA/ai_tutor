@@ -190,7 +190,46 @@ Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system
        leak-probe confirmed AC#10 non-vacuous (injected 6th field + leaked value fails both the
        field-set and parsed-value-scan assertions); cycle artifacts under
        sessions/sess-technician-impl-phase4/impl-run-2026-12-23T07-15-05-0/
-7. [ ] Phase 5 — Professor vocabulary load-gate: per-course enum loader (cap 6), load-time certification gate (structure-visible + banned-term), `out_of_enum` reject code, acceptance/rejection tests
+7. [x] Phase 5 — Professor vocabulary load-gate: per-course enum loader (cap 6), load-time certification gate (structure-visible + banned-term), `out_of_enum` reject code, acceptance/rejection tests —
+       done 2026-12-23: Implementation Worker cycle (1 iteration, 393/393 tests green in both
+       worktree and main tree; operator approved whitelist 2 new files + the three standing
+       decisions: Variant A library-only with dispatch deferring to Phase 6, out_of_enum rides
+       tec.write.out-of-enum, lexicon/feature-list config-supplied zero-literals posture, ledger
+       returned in state + persisted to vocab-owned vocab_ledger.jsonl with SAJ integration
+       deferring to Phase 6); `technician/vocabulary.py` landed (677 lines: VOCAB_CODES closed
+       eleven-code enum + EXIT_CLASS total over it, _ENUM_CAP = 6 the single contract-normative
+       constant per §2 with the AC#12 digit-scan posture {0,1,2}; load_vocabulary per-value §3
+       gate — banned-term check FIRST then structure-feature reference, identical criterion for
+       both producer domains, per-value warning records, whole-enum refusal only on structural
+       emptiness, all-decisions-before-writes atomicity so every refusal leaves zero filesystem
+       growth; closed four-field certification ledger {enum_value, criterion_ref, timestamp,
+       revision_ref} provenance for load-time/append/revise accepts; append_vocab_value in-run
+       append-only per §5 — free slot certifies and journals, already-present no-op accept with
+       zero ledger growth, cap overflow self-contained tec.write.out-of-enum, uncertified
+       refuse tec.write.vocab-not-certified; revise_vocab_enum between-run reactivation ONLY
+       post course-end purge with full re-certification, no grandfathering, wholesale
+       replacement, provenance re-emission into the surviving ledger; is_in_enum self-contained
+       membership over the stored live enum only — decided with no ledger lookup per §5,
+       out-of-enum reject observable on pure query; enum dies lazily with the course-end purge
+       (§6, purge-event timestamp vs generation stamp) while the ledger survives byte-intact
+       with the journal horizon; validate_glossary default-deny + check_inertness pure §4
+       structural audit; per-course isolation per §2 — course-stamped enum rows, foreign-course
+       generations preserved verbatim through each course's rewrite); `tests/test_tec_vocab.py`
+       landed (1217 lines, 49 tests, 11 classes incl. cap, per-value certification order,
+       emptiness, provenance/ledger closed schema, authentication incl. truthy non-True,
+       append/membership, evolution lifecycle, inertness, shape validity, determinism/
+       statelessness, zero-literals source scan, token-match semantics substring non-match +
+       Cyrillic); orchestrator fixed 3 test-fixture defects at author sites (separator-hit
+       definitions carried a different token than the banned term; Cyrillic clean definition
+       unsatisfiable against the English feature list; no-grandfathering probe word not a whole
+       token; + AC#10 store.jsonl snapshot bracketing — the test's own execute_purge makes
+       retention rewrite store.jsonl, frozen Phase-4 behavior) and 2 implementation defects
+       (course_id ignored — global enum leaked across courses, §2; post-purge load_vocabulary
+       created a fresh enum bypassing the revision channel, §5 — both behavior-probed after
+       fix); oracle sha256 sealed before Code Author (re-sealed after each adjudicated test
+       correction, final 85cd5c08…); leak-probe confirmed ledger closed-schema pin non-vacuous
+       (injected 6th ledger field fails the pin); cycle artifacts under
+       sessions/sess-technician-impl-phase5/impl-run-2026-12-23T08-14-49-0/
 8. [ ] Phase 6 — Journals (consolidation): CJ persistent chain (per student-scope, file-based per ADR), SAJ full implementation, CRJ for correction rounds (if material-authoring active), chain verification (anchor rotation, verify-before-append), journal integrity tests
 9. [ ] Phase 7 — Telemetry (post-pilot): on-demand signal derivation (`failure-run-length`, `decay-crossing-rate`), aggregate layer (cross-student, course-bound), firewall (on-demand recomputation, zero write on read path). BLOCKER: requires first pilot course runs producing real step evidence tokens; re-evaluate at post-pilot stage per "Post-pilot calibration validation" block
 
