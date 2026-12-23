@@ -316,6 +316,7 @@ Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system
        (frozen surfaces untouched), merged byte-identity verified, main-tree 427/427; CRJ
        deferral stands (no correction-round producer in material layer)
 9. [ ] Phase 7 — Telemetry (post-pilot): on-demand signal derivation (`failure-run-length`, `decay-crossing-rate`), aggregate layer (cross-student, course-bound), firewall (on-demand recomputation, zero write on read path). BLOCKER: requires first pilot course runs producing real step evidence tokens; re-evaluate at post-pilot stage per "Post-pilot calibration validation" block
+10. [ ] Operator-escalated defect (from Phase 6b diff review): `envelope.py` `NAMESPACED_CODE_RE` admits `[a-z0-9_.]` without hyphen while every landed-library rejection code carries hyphens, and the sealed `tec-out-v1.schema.json` carries the identical regex — validate_output rejects precise library codes (CLI bypass accepted in 6b: verbatim forwarding + inline structural checks). Fix belongs to a future cycle: hyphen admitted in both the envelope regex and the sealed schema, regression test that every library rejection code traverses `validate_output` — unblocks retiring the CLI bypass
 
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)
 
@@ -323,8 +324,10 @@ depends-on: calibration telemetry contract (closed 2026-12-06 — annex
 `calibration-telemetry` 0.1.1 + `technician-retention-dynamics` 0.2.0 landed,
 commits 049e0a7 / 126719b)
 
-BLOCKER: items 2-4 require first pilot telemetry runs; no Technician/telemetry
-implementation exists yet — re-evaluate at the next session
+BLOCKER: items 2-4 require first pilot telemetry runs; Technician library
+phases 0-6b landed (2026-12-23) but the telemetry derivation (Phase 7) does
+not exist yet, so no pilot has produced real step evidence tokens —
+re-evaluate at the next session
 
 1. [ ] Prerequisite (implementation work, outside documentation scope):
       Technician read-path recomputation of the surviving signals
@@ -416,6 +419,7 @@ implementation exists yet — re-evaluate at the next session
   external actors are permitted; external workflows are not.
 
 ## Archived
+- 2026-12-23: Documentation hygiene — BLG-sess-doc-3/4/5 closed (operator approve): documentation-rules 0.17.0 §2.3 norm-owners-landed-documents-only + 0.18.0 §7.11 Draft Exit Criteria; norm-carrier sweep landed `examiner-contract` 0.2.1 / `grading-model` 0.1.2 / `guide-exam` 0.4.6 re-pin (status_label wording → operational choice of the external informing process, S5 consensus provenance-only). Framework-tree note: §2.3/§7.11 live under `.council/` — upstream before the next framework upgrade (operator decision). Commits 574c635 / bb0abc6 / d0660ae / 81347b6.
 - 2026-12-09: Docent spec track (opened from sess-docent-spec-readiness 2026-12-08) — all three sessions done: DS-1 control-skill pedagogy (Resolved), DS-2 chain closure (Resolved), DS-3 docent spec landed `docent-contract` 0.1.0 (10 chapters; four residual-framing phrases operator-approved) and closed BLG-sess-ret-1 / BLG-sess-doc-1; `assistant-contract` §6 xref bumped 0.1.1. Commits 7613773 / afc12e5 / 9f693d4 / 5d5d3c0.
 
 - 2026-12-08: Assistant spec track (opened from sess-assistant-spec-readiness) — all 5 items done: AI-1 typology session (Resolved), AI-2 sess-assistant-spec (Resolved, 4 roles, 2 rounds, no blocks; CA-3 D1–D5) landed spec `assistant-contract` 0.1.0 (prompt contract split table, protocol shape notes, threat-model A–D bound to submission payload fields, red-team corpus, sole-barrier residual chapter, [provisional] delegatable predicate, labels + progressive disclosure), AI-3/AI-4 done earlier, AI-5 brief prepared (brief v2). BLG-sess-tec-1/mat-2 resolved, tec-2 stays adjacent. Five drafting-time open questions attach to future landing/drafting; below-submission chain segment carried to "Docent spec track" D-1. Consensus: sessions/sess-assistant-spec/consensus-doc.md.
