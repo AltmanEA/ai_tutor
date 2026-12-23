@@ -1,7 +1,7 @@
 # Documentation Rules
 <!-- @id: D-0WCMVW0K05 | @annotation: Normative documentation rules (sections 2-8) relocated from AGENTS.md; read before any docs write | @version: 3 | @status: active | @changelog: applied m3-card1-xref-001 -->
 id: documentation-rules
-Version: 0.17.0
+Version: 0.18.0
 Status: active
 Abstraction: protocol
 changelog-path: CHANGELOGS/documentation-rules.changes.md
@@ -237,6 +237,19 @@ An agent, tool output, or document MUST NOT present a guarantee as a higher clas
 **Audit.** The advisory `check_all.py` rule group `guarantee-marker` is the audit point for this section; **activated presence-only** (consensus `sess-v3-sel-2-markers`; precedent `ca3-skipguard`): the predicate verifies that the three §7.10 surfaces carry a class token where their contracts mandate one, plus one fallback-mode guard finding — an `(ME)` token in a `sessions/*/selector-*.md` audit file is a warning (a fallback session has no code executor; operator answer Q2=A). It does NOT validate class correctness (that requires the deterministic consumer — class-correctness remains gated on BLG-sess-sel-2's code consumer); presence-only avoids circular prose-self-validation. Never-gating.
 
 (Motivated by BLG-sess-sel-1 / consensus `sess-v3-sel-1-closure`: prose-only guarantees mislead as enforced; marking machine vs prose is a project-wide pattern, not a Selector-local one.)
+
+### 7.11 Draft Exit Criteria (Contract Specs)
+<!-- @id: E-K4D7T3XK9P | @annotation: Conditions a contract-level spec must satisfy before its Status moves from draft to active -->
+
+A contract-level specification (one that owns an interface, envelope, or obligation surface other documents consume) moves from `Status: draft` to `active` only when all of the following hold, verified by the Documentation Worker as part of the landing changeset (advisory report to the operator; **Instant operator approval** remains the sole gate):
+
+1. **Landed owners only.** Every norm-owner declaration in the document (owners/carrier tables, "owned by", "carried authoritatively by" clauses) points at a manifest-tracked document already on disk; no clause designates a `sessions/` artifact as its carrier (§2.3 norm-owners rule; precedent: the `technician-contract` §1 consensus provenance rule and the `sess-docent-norm-carrier-triage` migration).
+2. **No dangling deferrals.** Every deferred numeric or content slot is either resolved or carried explicitly with its deferral marker (e.g. `{value: null, required_before_pilot: true}`) and a named owner of the follow-up; unnamed "TBD" residue blocks exit.
+3. **Declared residuals.** Every guarantee the contract cannot machine-enforce is declared as a residual per §7.10 class marking, not left implicit.
+4. **Guide pins current.** Guides whose `spec_refs` include the document are re-pinned to the exiting version in the same changeset family (advisory `guide-stale` clean for the affected pair).
+5. **Cross-reference sync.** Documents that xref the contract by version or title are bumped in the same changeset family.
+
+Draft status itself is the signal that criteria 1–5 are not yet met; an `active` document found violating criterion 1 is a documentation defect repaired through the normal loop (consensus `sess-docent-norm-carrier-triage`, BLG-sess-doc-5).
 
 ---
 

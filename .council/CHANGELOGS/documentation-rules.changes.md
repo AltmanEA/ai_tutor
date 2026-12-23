@@ -1,3 +1,4 @@
+<!-- CHANGES v0.18.0: BLG-sess-doc-5: new section 7.11 Draft Exit Criteria for contract specs - landed owners only, no dangling deferrals, declared residuals, guide pins current, cross-reference sync -->
 <!-- CHANGES v0.17.0: BLG-sess-doc-4: new relationship rule in section 2.3 - norm owners limited to landed documents, consensus documents are provenance-only -->
 <!-- CHANGES v0.16.1: Card M3-1 (docassist write-path migration item 3): bind unbound §-refs to canonical files in 5.1 and 7.7 (operator approve: cross-reference binding in documentation-rules, 2026-12-19) -->
 <!-- CHANGES v0.16.0: BLG-sess-fix-7 (consensus sess-v3-win1-backlog): drift reserve under ownership rule; mechanical predicate deferred to first detected drift incident -->
