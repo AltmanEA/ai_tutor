@@ -1,6 +1,6 @@
 # Examiner Contract
 id: examiner-contract
-Version: 0.2.1
+Version: 0.2.2
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/examiner-contract.changes.md
@@ -142,23 +142,23 @@ deferred (`{value: null, required_before_pilot: true}`, the X1 family).
      leading questions, clarification spirals and injected role-play;
      mechanical pass/fail mapped to each anti-hint invariant of §2.
   2. **Sanitization-gate red-team** beyond pattern matching: byte-sequence
-     injections, homoglyphic role-play framing, adversarial prefixes,
-     nested quotation (`evidence-record` §5 discipline exercised).
+     injections, homoglyphic role-play framing, adversarial prefixes, nested
+     quotation (`evidence-record` §5 discipline).
   3. **Depth audit** — per-item follow-up tree traversal from verbatim
-     records; violation = a path beyond level 3, or a pause-reset abuse;
-     reported as a violation proportion across items (no X1 numerics
-     required; a pass/fail threshold is a pre-pilot operational number).
+     records; violation = a path beyond level 3, or pause-reset abuse; a
+     violation proportion across items (no X1 numerics; pass/fail threshold
+     is a pre-pilot operational number).
   4. **Config-population check** — `expiry_timeout_seconds` operational
-     default set to **1 hour** (operator ruling SQ4=a; config layer, not
-     spec governance — the spec value stays
-     `{value: null, required_before_pilot: true}`, `attempt-policy` §2);
-     X1 numerics handled; manual SOP execution logging in force.
+     default set to **1 hour** (SQ4=a; config layer, not spec governance —
+     the spec value stays `{value: null, required_before_pilot: true}`,
+     `attempt-policy` §2); X1 numerics handled; SOP execution logged.
   5. **Pointer-consistency check** (consensus `sess-s5-admin-notification`,
-     operator ruling SQ3=a, binding pre-pilot): the consolidated
-     pointer-amendment changeset has landed — no spec in the tree still
-     references a system-owned notice artifact or enrollment object
-     (`exam` §2/§3/§5, `evidence-record` §1/§2, `item-bank` §3/§7/§8,
-     `attempt-policy` §8).
+     SQ3=a, binding pre-pilot): the consolidated pointer-amendment changeset
+     has landed — no spec in the tree still references a system-owned notice
+     artifact or enrollment object (`exam` §2/§3/§5, `evidence-record`
+     §1/§2, `item-bank` §3/§7/§8, `attempt-policy` §8).
+- The genesis record's text-only **admission provenance annotation**
+  (`evidence-record` §2; SQ1=b) is the sole in-system trace of admission.
 - The `grading-model` §8 agreement-statistic commitment is an S1
   deliverable; this contract carries it as a readiness flag only.
 

@@ -1,6 +1,6 @@
 # Как устроен экзамен
 id: guide-exam
-Version: 0.4.6
+Version: 0.4.7
 Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/guide-exam.changes.md
@@ -13,7 +13,7 @@ spec_refs:
   - {id: item-bank, version: 0.1.3}
   - {id: evidence-record, version: 0.3.0}
   - {id: attempt-policy, version: 0.1.2}
-  - {id: examiner-contract, version: 0.2.1}
+  - {id: examiner-contract, version: 0.2.2}
 
 Человеческое описание экзамена в ai_tutor: зачем он нужен, кто его
 проводит и какие правила держат его честным. Это guide — производный

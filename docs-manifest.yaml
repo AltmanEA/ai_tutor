@@ -98,7 +98,7 @@ documents:
   - id: examiner-contract
     path: docs/spec/examiner-contract/index.md
     title: Examiner Contract
-    version: 0.2.1
+    version: 0.2.2
     status: draft
     abstraction: format
     type: spec
@@ -125,7 +125,7 @@ documents:
   - id: guide-exam
     path: docs/guide/exam/index.md
     title: Как устроен экзамен
-    version: 0.4.6
+    version: 0.4.7
     status: draft
     abstraction: reference
     type: guide
@@ -147,7 +147,7 @@ documents:
       - id: attempt-policy
         version: 0.1.2
       - id: examiner-contract
-        version: 0.2.1
+        version: 0.2.2
     changelog-path: CHANGELOGS/guide-exam.changes.md
 
   - id: guide-material-authoring

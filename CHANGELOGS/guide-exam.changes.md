@@ -1,3 +1,4 @@
+<!-- CHANGES v0.4.7: BLG-sess-exp-1 pointer-consistency: spec_refs re-pin examiner-contract 0.2.2 (mechanical consequence, operator-approved card) -->
 <!-- CHANGES v0.4.6: BLG-sess-doc-3: spec_refs re-pin examiner-contract 0.2.1, grading-model 0.1.2 (mechanical consequence, operator-approved card) -->
 <!-- CHANGES v0.4.5: Guide pin re-sync: learning-process 0.14.0 (section 4 annex index additions for the norm-carrier migration, WIP Docent draft-exit item 2, operator approve 2026-12-09); no body change -->
 <!-- CHANGES v0.4.4: Guide pin re-sync: learning-process 0.13.0 (technician-contract sixth-pointer landing, WIP item 5 post-landing sync addendum, operator approve 2026-12-09); no body change -->
