@@ -1,6 +1,6 @@
 # Как устроен экзамен
 id: guide-exam
-Version: 0.4.7
+Version: 0.4.8
 Status: draft
 Abstraction: reference
 changelog-path: CHANGELOGS/guide-exam.changes.md
@@ -9,7 +9,7 @@ spec_refs:
   - {id: glossary, version: 0.17.0}
   - {id: project-concept, version: 0.16.4}
   - {id: learning-process, version: 0.14.0}
-  - {id: grading-model, version: 0.1.2}
+  - {id: grading-model, version: 0.2.0}
   - {id: item-bank, version: 0.1.3}
   - {id: evidence-record, version: 0.3.0}
   - {id: attempt-policy, version: 0.1.2}

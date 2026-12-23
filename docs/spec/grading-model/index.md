@@ -1,6 +1,6 @@
 # Grading Model
 id: grading-model
-Version: 0.1.2
+Version: 0.2.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/grading-model.changes.md
@@ -156,6 +156,56 @@ model).
 - **Exemplar storage:** calibration material lives in an append-only
   sub-log keyed by criteria-version pin, hash-referenced by grade records;
   per-attempt chains are not bloated with calibration content.
+
+### 8.1 Calibration contract (consensus `sess-s1-calibration-contract`)
+
+- **Statistic/unit.** Unit = exemplar×criterion cell; value = ordinal
+  per-criterion judgment anchored on §6 band descriptors; closure rationale
+  types stratify only, all three recorded. Per stratum a tuple: AC1 primary,
+  QWK secondary; single aggregated index invalid. Rejections named with
+  reasons in the mandatory `justification` (negative space): raw percent
+  agreement, ICC(2,k), Fleiss kappa; fixed-rater assumption named there.
+- **Variance report (S3 D6).** Mandatory: bootstrap CIs (criterion-stratified;
+  iterations an operational parameter), σ² components exemplar/rater/residual
+  + per-rater bias terms, per-criterion agreement distribution
+  (min/median/max), category prevalence beside the statistic. Raw per-rater
+  judgments stored in the record; recomputation at audit controls the claim
+  (mismatch = integrity fault, chain-mismatch class). Completeness predicate
+  (any gap keeps the gate off): full raters×anchor-cell crossing under the
+  current pin; ≥m votes/cell (`m {value: null, required_before_pilot:
+  true}`); statistic name, CI bounds, variance components non-null; variance
+  report present even degenerate (null with reason, never absent).
+  `gate_state` = checklist completeness only, never statistic-derived;
+  verdict fields/rendered verdicts invalid. Counterfactual re-grading: a
+  named deferred extension, excluded (boundary test, `project-concept` §7).
+- **Exemplars.** Regimes distinct: AI-synthesized (no source student data;
+  prompt/model provenance) vs redacted-from-real (`evidence-record` §5 +
+  `learning-process` §1 + re-identification review `re_identification_review
+  ∈ {passed, n/a-synthetic}` with reviewer identity, before admission).
+  Per exemplar: `origin`, own pin hash; coverage = each band descriptor and
+  adjacent-band boundary pair; counts deferred. Retention: redacted inherit
+  `evidence-record` §6; synthetic an accepted-risk retention parameter.
+- **Record/placement.** Dedicated project-level append-only log outside the
+  attempt-chain namespace, keyed by criteria-version pin, read via the
+  `evidence-record` §7 audit channel; grade records hash-reference exemplar
+  hashes; a new `evidence-record` record class is rejected (chain unit =
+  attempt; calibration has no genesis). Minimum fields: `statistic_name`,
+  `justification`, `raters[]` (≥2 named — structural, not pilot numeric —
+  typed human/Examiner-instance, instance/config named), `n_exemplars`
+  (deferred), `variance_report`, `criteria_version_pin_hash`, `gate_state`,
+  exemplar hash refs, timestamps. Currency shown as `{record_pin,
+  active_pin, pins_match}`, recomputed at read; no recalibration gate
+  (SQ3=c — staleness viewable, decision human).
+- **Flip/enforceability.** Human go/no-go via audit channel, recorded as
+  appended entry `{entry_type: gate_flip_decision, reviewer_identity,
+  reviewer_timestamp, decision: flip|hold, rationale, record_hash}`. Per
+  `documentation-rules` guarantee marking: [MACHINE ENFORCED] only for
+  deterministic checks with an executing component (pin equality at display,
+  non-null completeness, recomputation); gate decision, rater independence,
+  exemplar quality, assembly are [PROSE POLICY]. Declared residuals: self-
+  certification (any log writer may author a record; commit audit detects
+  post hoc, never prevents; two-named-actor pre-flip is a prose convention);
+  review acts leave no observable field beyond the flip entry.
 
 ## 9. Interface to downstream sessions
 
