@@ -152,7 +152,44 @@ Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system
        containment — parsed-value walk precedent) + 1 mechanical pin (test_tec_gates SAJ_KINDS);
        leak-probe confirmed AC#8 scan non-vacuous on SAJ vtr bodies; cycle artifacts under
        sessions/sess-technician-impl-phase3/impl-run-2026-12-22T22-15-00-0/
-6. [ ] Phase 4 — Retention engine: config-driven fold computation (placeholder formula from ADR), verified-success reset with cross-item independence guard, retirement lifecycle and purge trigger (Professor-authenticated flag), namespace map 4-phase lookup placeholder, fold determinism tests
+6. [x] Phase 4 — Retention engine: config-driven fold computation (placeholder formula from ADR), verified-success reset with cross-item independence guard, retirement lifecycle and purge trigger (Professor-authenticated flag), namespace map 4-phase lookup placeholder, fold determinism tests —
+       done 2026-12-23: Implementation Worker cycle (1 iteration, 344/344 tests green in both
+       worktree and main tree; operator approved Variant A library-only, no CLI wiring — lifecycle
+       dispatch rides with Phase 6; operator approved reuse of registered tec.write.*/tec.read.*
+       namespaces, no new allocation; operator approved journal.py whitelist limited to the
+       SAJ_KINDS "purge-event" extension + mechanical frozen-pin lines in test_tec_gates.py AND
+       test_tec_readpath.py — second pin discovered mid-cycle, same mechanical-consequence class);
+       `technician/retention.py` landed (822 lines: FORMULAS closed enum power_law_v1 no-eval
+       template, RETENTION_TRIGGERS course-end/lesson-boundary; config_checksum digest addressing
+       via canon domain tag; validate_config default-deny enforcing the three §7 contract bounds
+       — failure-cluster ≥2, practice-switch ≥2, spacing ≥1 — as the only permitted integer
+       constants, all calibration magnitudes config-only per ADR D3 zero-literals, digit-safe
+       constant ladder builds structural non-calibration magnitudes, source-scan test pins the
+       posture; compute_levels pure deterministic fold — backedness via INPUT_HASH_TAG row
+       identities + accepted CJ computation entries, orphan rows never countable, count-once
+       collapse, capped diminishing refresh under first-fold ceiling, §3 verified-success reset
+       with cross-item guard derived purely from stored item_id history, §4 failure-cluster
+       decrement at scan, lazy power-law decay at read only with t_ref=None auditor pinning and
+       monotone decay, fail-closed chain exit 5; refresh_counters observable projection of the
+       reset rule; schedule_sense_retirement/execute_purge — Professor-authenticated-only,
+       refusals with zero fs growth, course-end once-per-scope whole-substrate destruction,
+       lesson-boundary destroys scheduled senses only and RECURS (orchestrator-fixed spec
+       deviation: Code Author blocked all post-any-purge acts; §5 lifecycle requires recurring
+       boundary purges — once-only attaches to course-end only, behavior-probed), exactly one
+       five-field purge-event SAJ entry retention_class course, purged count in result state
+       never journal; retirement_status derived from retention-owned retirement.jsonl only;
+       NamespaceMap 4-phase lookup with self-contained registration-only is_live gate decision
+       per §6 phase 4, purged-zero shape indistinguishability); `technician/journal.py` SAJ_KINDS
+       extended by "purge-event" (approved one-line); `tests/test_tec_retention.py` landed (1327
+       lines, 59 tests, 13 classes incl. determinism/purity, zero-literals source scan, reset+
+       guard, failure cluster, lazy decay, lifecycle, purge journaling, 4-phase map,
+       indistinguishability, gated-flow integration); orchestrator fixed 2 test-fixture defects
+       (LazyDecayTest called the no-arg _base_config with kwargs instead of the oracle's own
+       make_config seam) + 1 implementation defect (purge guard over-block, above) + 2 mechanical
+       pin lines; oracle sha256 sealed before Code Author and verified unchanged at diff review;
+       leak-probe confirmed AC#10 non-vacuous (injected 6th field + leaked value fails both the
+       field-set and parsed-value-scan assertions); cycle artifacts under
+       sessions/sess-technician-impl-phase4/impl-run-2026-12-23T07-15-05-0/
 7. [ ] Phase 5 — Professor vocabulary load-gate: per-course enum loader (cap 6), load-time certification gate (structure-visible + banned-term), `out_of_enum` reject code, acceptance/rejection tests
 8. [ ] Phase 6 — Journals (consolidation): CJ persistent chain (per student-scope, file-based per ADR), SAJ full implementation, CRJ for correction rounds (if material-authoring active), chain verification (anchor rotation, verify-before-append), journal integrity tests
 9. [ ] Phase 7 — Telemetry (post-pilot): on-demand signal derivation (`failure-run-length`, `decay-crossing-rate`), aggregate layer (cross-student, course-bound), firewall (on-demand recomputation, zero write on read path). BLOCKER: requires first pilot course runs producing real step evidence tokens; re-evaluate at post-pilot stage per "Post-pilot calibration validation" block

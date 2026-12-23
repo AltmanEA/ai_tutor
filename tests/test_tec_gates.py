@@ -217,7 +217,8 @@ class ModuleSurfaceTest(unittest.TestCase):
         self.assertIsInstance(SAJ_KINDS, tuple)
         self.assertEqual(set(SAJ_KINDS),
                          {"announced-scope", "flagged-announcement",
-                          "rejected-append", "version-token-resolution"})
+                          "rejected-append", "version-token-resolution",
+                          "purge-event"})
 
     def test_exit_class_covers_every_adr_d4_logical_class(self):
         self.assertEqual(EXIT_CLASS["tec.write.chain-verify-failed"], 5)

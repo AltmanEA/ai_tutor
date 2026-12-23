@@ -350,7 +350,7 @@ class SajKindExtensionTest(unittest.TestCase):
         # Closed enum discipline: unchanged members + exactly the new value.
         self.assertEqual(set(SAJ_KINDS), {
             "announced-scope", "flagged-announcement", "rejected-append",
-            "version-token-resolution"})
+            "version-token-resolution", "purge-event"})
 
     def test_scope_store_accepts_a_version_token_resolution_entry(self):
         d = tempfile.mkdtemp(prefix="tec-saj-kind-")
