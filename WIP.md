@@ -230,7 +230,45 @@ Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system
        correction, final 85cd5c08…); leak-probe confirmed ledger closed-schema pin non-vacuous
        (injected 6th ledger field fails the pin); cycle artifacts under
        sessions/sess-technician-impl-phase5/impl-run-2026-12-23T08-14-49-0/
-8. [ ] Phase 6 — Journals (consolidation): CJ persistent chain (per student-scope, file-based per ADR), SAJ full implementation, CRJ for correction rounds (if material-authoring active), chain verification (anchor rotation, verify-before-append), journal integrity tests
+8. [ ] Phase 6 — Journals (consolidation): CJ persistent chain (per student-scope, file-based per ADR), SAJ full implementation, CRJ for correction rounds (if material-authoring active), chain verification (anchor rotation, verify-before-append), journal integrity tests —
+       6a done 2026-12-23: Implementation Worker cycle split per operator directive into two
+       file-scoped Code Author parts (journal.py, then vocabulary.py) after the single-pass
+       author hit context compaction; 427/427 tests green in both trees; operator pre-approved
+       two sequential cycles (6a/6b), CRJ deferral (no correction-round producer in material
+       layer), whitelist as proposed; `technician/journal.py` landed rotation substrate
+       (596 lines: sealed segments cj-segment-<n>.jsonl verbatim temp->fsync->replace never
+       rewritten, rotation writes chain-verification genesis + rotation-anchor chained entry
+       carrying the sealed head in prev_segment_head, fail-closed rotate over broken chain
+       returns False with every file byte-unchanged, cross-rotation head-based continuity with
+       ordinal-gap/missing-predecessor/empty-predecessor fail-closed, plain chains verify
+       standalone exactly as before, should_rotate pure query — None ceiling no signal, bool
+       rejected, equality does not trip, rotate_chain seam returns bool never raises via
+       restore-in-finally clock hook, zero compiled-in magnitudes AC-R5 scan green, frozen
+       public surface additions only); `technician/vocabulary.py` gained CJ dispositions
+       (804 lines: every accepted load/append/revise incl. already-present no-op appends exactly
+       one computation entry on the gates-identical ten-field closed body, step_id unresolved,
+       identifiers ride only inside the INPUT_HASH_TAG pre-image — hash-vs-value scan walks
+       parsed values, every refusal exactly one refused-invocation entry with its own namespaced
+       code, best-effort never-raises gates posture, zero filesystem growth invariant preserved
+       on vocab-owned artifacts, SAJ byte-unchanged AC-V5, no new SAJ kind — Phase 5 deferral
+       closed via D-6a-1: contract §6 substrate table closes SAJ classes, vocabulary ledger
+       consumer-direction already satisfied by Phase 5 purge-survival); `tests/
+       test_tec_journal_integrity.py` landed (34 tests, 10 classes: anchor shape, continuous
+       verification with non-vacuous tamper/delete/gap fail-closed, closed special-entry body
+       sets with ADR D2 recomputation, should_rotate posture, per-act exactly-one dispositions,
+       disposition pairing, hash-vs-value, SAJ absence, frozen-surface regressions, zero-literals
+       scans); orchestrator adjudicated 6 oracle fixture defects (two linkage-key whole-dict
+       equality contradictions, three cold-created-cj.jsonl listing pins incl. one found by
+       probe in AuthenticationTest, one import-ordering class-identity ERROR resolved by dynamic
+       class resolution — pins preserved, zero real implementation defects this cycle) and ran
+       8 behavior probes beyond the oracle (pure-query zero-growth, no-op disposition, empty
+       rotate, segment delete/gap fail-closed at walk level, gates-append/replay/second-rotation
+       after rotation, should_rotate posture) plus a leak probe (real enum value injected into
+       accept body fails 4 AC-V3/V1 pins, restored green); oracle re-sealed after each
+       adjudicated correction (final integrity 17e12b4b…, vocab afd26024…); cycle artifacts under
+       sessions/sess-technician-impl-phase6a/impl-run-2026-12-23T12-00-00-6a/.
+       6b pending: CLI dispatch wiring (announce/append/lifecycle/purge/fold/vocabulary exits,
+       tec.read.* codes, SAJ integration already satisfied)
 9. [ ] Phase 7 — Telemetry (post-pilot): on-demand signal derivation (`failure-run-length`, `decay-crossing-rate`), aggregate layer (cross-student, course-bound), firewall (on-demand recomputation, zero write on read path). BLOCKER: requires first pilot course runs producing real step evidence tokens; re-evaluate at post-pilot stage per "Post-pilot calibration validation" block
 
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)

@@ -24,13 +24,44 @@ touches nothing on disk — files appear only on first accepted write):
     <data_dir>/announcements.jsonl — step-open announcement records (JSONL)
     <data_dir>/scope.json          — scope marker {"student_scope": <uuid>}
 
+Segment rotation layout (Phase 6a, journal-model §4–§5; zero compiled-in
+magnitude literals — every ceiling arrives as a caller argument):
+
+    <data_dir>/<SEGMENT_PREFIX><n>.jsonl
+                                   — sealed CJ segments, n ascending from the
+                                     named base index (one); sealed bytes are
+                                     append-frozen and never rewritten. A
+                                     rotation verifies the active chain FIRST
+                                     (fail-closed), seals it verbatim under the
+                                     next ordinal, then reinitializes the
+                                     active file with two closed-field entries:
+                                     a ``chain-verification`` genesis recording
+                                     the pre-rotation verification posture,
+                                     followed by the ``rotation-anchor``
+                                     chained entry carrying the sealed
+                                     segment's LAST entry hash in its
+                                     continuity-pin field. An empty chain
+                                     rotates True creating no artifact. With
+                                     sealed segments present, the cross-check
+                                     discipline extends verification to each
+                                     special-first file (including plain
+                                     chains' own special lines if any ever
+                                     appear there): missing predecessor files,
+                                     ordinal gaps, head mismatches and broken
+                                     pins verify False. Plain chains (nothing
+                                     ever rotated) verify standalone exactly
+                                     as before.
+
 Public surface (frozen by tests/test_tec_gates.py AC #1 — the module exports
 exactly these five names; every helper lives behind an underscore so the
 public ``vars()`` set stays exact):
 - ``ScopeStore(data_dir, clock=None, namespace_map=None)`` with read helpers
-  ``read_cj()``, ``read_saj()``, ``read_store()``, ``read_announcements()``.
-- ``CjChain(path)`` with ``append(body_without_hash) -> stored entry dict``
-  and ``verify() -> bool`` (chain file path exposed as ``.path``).
+  ``read_cj()``, ``read_saj()``, ``read_store()``, ``read_announcements()``
+  and the Phase-6a orchestration seam ``rotate_chain(ceiling) -> bool``.
+- ``CjChain(path)`` with ``append(body_without_hash) -> stored entry dict``,
+  ``verify() -> bool`` and ``.path`` (the chain file path), plus the
+  Phase-6a additions ``rotate() -> bool`` and ``should_rotate(ceiling) ->
+  bool`` (pure query; ``None`` ceiling means no automatic rotation signal).
 - ``ChainIntegrityError`` — internal fail-closed signal raised by
   verify-before-append; never a contract outcome (gates maps it to a code).
 - ``CJ_KINDS`` / ``SAJ_KINDS`` — closed kind enums.
@@ -59,6 +90,49 @@ CJ_KINDS = ("computation", "refused-invocation", "chain-verification",
 SAJ_KINDS = ("announced-scope", "flagged-announcement", "rejected-append",
              "version-token-resolution", "purge-event")
 
+# ---------------------------------------------------------------------------
+# Rotation substrate constants (Phase 6a). Identifier strings and the sealed
+# filename base index ONLY — zero compiled-in magnitude literals: every
+# rotation ceiling arrives as a caller argument (AC-R5 / contract §5 split;
+# posture analogue of vocabulary's _ENUM_CAP carve-out). The ``cj-segment``
+# prefix literal doubles as the scanner-exempt named-filename constant.
+# ---------------------------------------------------------------------------
+
+_SEGMENT_PREFIX = "cj-segment-"   # <dir>/cj-segment-<n>.jsonl (named layout)
+_SEGMENT_SUFFIX = ".jsonl"
+_SEGMENT_BASE_INDEX = 1           # first sealed ordinal n starts at 1
+_SPECIAL_VERIFICATION = "chain-verification"
+_SPECIAL_ANCHOR = "rotation-anchor"
+_PIN_FIELD = "prev_segment_head"  # continuity pin: prior segment's head hash
+
+# Reserved linkage-vocabulary keys for the closed-field-set posture of the
+# rotation specials (AC-R4): the stored special carries ONLY the ten
+# computation fields plus ``prev_segment_head`` — the ADR D2 linkage rides
+# INSIDE that pin instead of as separate top-level keys (the anchor's pin
+# value is its own ``{prev_hash, hash}`` bundle), so no separate top-level
+# linkage key ever appears on a special. The genesis pin is null; the anchor
+# pin bundle's member names are these named contract constants.
+_PREV_LINK_KEY = "prev_hash"
+_HASH_LINK_KEY = "hash"
+
+# Module-level clock hook for the entry timestamps rotate() stamps into the
+# specials: ``CjChain(path)``'s frozen constructor signature cannot carry a
+# clock, so ScopeStore swaps this hook for its injected clock when it drives
+# a rotation through rotate_chain(); standalone chains fall back to the
+# existing epoch-ms default. A broken hook degrades to the default, never a
+# raise (the CjChain.rotate posture is False-or-stamp, never traceback).
+_clock_hook = None
+
+
+def _rotate_timestamp():
+    """Timestamp for rotation special entries (see ``_clock_hook``)."""
+    try:
+        if _clock_hook is not None:
+            return _clock_hook()
+    except Exception:  # noqa: BLE001 — clock faults degrade to the default
+        pass
+    return _default_clock()
+
 
 class ChainIntegrityError(Exception):
     """Verify-before-append failure signal (fail-closed, journal-model §4).
@@ -84,6 +158,16 @@ class CjChain(object):
     first; on verification failure raises ``ChainIntegrityError`` without
     touching the file. ``verify()`` itself never raises — garbage content
     simply verifies False.
+
+    Phase-6a rotation additions (declared public surface, pinned by behavior
+    only): ``should_rotate(ceiling) -> bool`` is a PURE query against a
+    caller-supplied entries-per-segment ceiling (``None`` = no automatic
+    rotation signal; equality does NOT trip — only going over); ``rotate() ->
+    bool`` seals this active file verbatim into the next ascending sealed
+    segment and reinitializes it with the chain-verification genesis + the
+    rotation-anchor carrying the sealed segment's last entry hash (fail-closed:
+    a broken chain refuses with every file byte-unchanged, returns False,
+    never raises).
     """
 
     def __init__(self, path):
@@ -127,8 +211,19 @@ class CjChain(object):
 
         Empty chain verifies True. Any malformed JSON, missing or mislinked
         prev-hash linkage, or digest mismatch makes verification False.
-        """
+
+        Phase-6a extension (backwards-compatible): with no sealed segments in
+        the same directory this stays EXACTLY the single-file walk above —
+        plain chains (e.g. the gate layer's usage) verify standalone exactly
+        as before. With sealed segments present, files carrying an anchor
+        pair additionally cross-check continuity against their immediately
+        preceding file (ordinal-1 for sealed segments; highest ordinal for an
+        active file): a missing predecessor, an ordinal gap, a head mismatch
+        or a broken pin verifies False. An empty predecessor also fails —
+        deletion of the FIRST sealed segment leaves the next segment's pin
+        dangling and fails-closed too. Never raises."""
         expected_prev = None
+        anchor_entry = None
         for raw in self._raw_lines():
             try:
                 entry = _json.loads(raw)
@@ -150,7 +245,68 @@ class CjChain(object):
                                                _canon.CJ_ENTRY_TAG)
             if entry_hash != recomputed:
                 return False
+            if entry.get("kind") == _SPECIAL_ANCHOR and anchor_entry is None:
+                anchor_entry = entry
             expected_prev = entry_hash
+        if anchor_entry is not None \
+                and _PIN_FIELD in anchor_entry \
+                and not self._continuity_ok(anchor_entry):
+            return False
+        return True
+
+    # -- rotation (Phase 6a declared additions) -----------------------------
+
+    def should_rotate(self, ceiling):
+        """PURE query over the caller-supplied entries-per-segment ceiling
+        (contract §5 ownership split: zero compiled-in magnitude literals —
+        ``None`` means no automatic rotation signal). Equality does NOT trip:
+        only going OVER the ceiling signals rotation. Never writes."""
+        if ceiling is None:
+            return False
+        if isinstance(ceiling, bool) or not isinstance(ceiling, int):
+            return False
+        return len(self._parsed_entries()) > ceiling
+
+    def rotate(self):
+        """Seal this active chain into the next ascending segment and
+        reinitialize it with the two closed-field specials (journal-model
+        §4–§5). Fail-closed: the pre-rotation verification must pass or the
+        call returns False with EVERY file byte-unchanged (never raises).
+
+        Healthy rotation sequence: the active bytes move verbatim to
+        ``cj-segment-<n>.jsonl`` (n = existing sealed count + one), then the
+        active file is reinitialized through the storage backend's
+        temp->fsync->replace discipline with exactly two entries — the
+        ``chain-verification`` genesis recording the verified posture, then
+        the ``rotation-anchor`` chained to it carrying the sealed segment's
+        LAST entry hash in ``prev_segment_head``. Both specials carry the
+        closed computation field set plus the pin; hashes compute under the
+        CJ domain tags (genesis vs chained) exactly like ``append``. An
+        empty chain rotates True creating NO artifact (no entries exist to
+        seal or to pin, so no pair is written either)."""
+        if not self.verify():
+            return False
+        segments = _segment_paths(self.path)
+        entries = self._parsed_entries()
+        if not entries:
+            return True
+        dirpath = _os.path.dirname(_os.path.abspath(self.path))
+        seg_ordinal = len(segments) + _SEGMENT_BASE_INDEX
+        # Sealed bytes are append-frozen: verbatim copy of the pre-rotation
+        # content, atomic write (temp -> fsync -> replace), then the active
+        # file is reinitialized to EMPTY before the specials land.
+        source = b""
+        if _os.path.exists(self.path):
+            with open(self.path, "rb") as fh:
+                source = fh.read()
+        target_name = _SEGMENT_PREFIX + str(seg_ordinal) + _SEGMENT_SUFFIX
+        _atomic_write_bytes(_os.path.join(dirpath, target_name), source)
+        _atomic_write_bytes(self.path, b"")
+        ts = _rotate_timestamp()
+        last_hash = entries[-1].get("hash")
+        for body in (_verification_body(ts),
+                     _anchor_pair_body(ts, last_hash)):
+            self.append(body)
         return True
 
     def _raw_lines(self):
@@ -173,6 +329,146 @@ class CjChain(object):
                 continue
         return out
 
+    # -- rotation internals --------------------------------------------------
+
+    def _continuity_ok(self, anchor_entry):
+        """Cross-check an anchor's continuity pin against its IMMEDIATELY
+        PRECEDING file (ordinal-1 among sealed segments; highest ordinal for
+        an active file). The comparison is HEAD-based: the anchor pin must
+        equal the RECOMPUTED local chain head of that predecessor — no
+        recursive verification, so tampering with a sealed segment's linkage
+        breaks exactly THAT segment's own single-file walk while the
+        unaffected files keep verifying. False on a missing predecessor, an
+        ordinal gap, an empty predecessor or a head mismatch — fail-closed
+        (journal-model §4); deletion of the first segment fails via the
+        second segment's dangling pin."""
+        pairs = _segment_pairs(self.path)
+        if not pairs:
+            return True
+        dirpath = _os.path.dirname(_os.path.abspath(self.path))
+        self_ordinal = _ordinal_of(dirpath, self.path)
+        if self_ordinal is None:
+            pred = pairs[-1][1]
+        else:
+            preds = [(ordinal, path) for ordinal, path in pairs
+                     if ordinal < self_ordinal]
+            if not preds:
+                return False
+            highest = max(preds)[0]
+            if highest != self_ordinal - _SEGMENT_BASE_INDEX:
+                return False      # ordinal gap under this file
+            pred = [path for ordinal, path in pairs
+                    if ordinal == highest][0]
+        pred_entries = CjChain(pred)._parsed_entries()
+        if not pred_entries:
+            return False          # empty predecessor cannot carry a head
+        return pred_entries[-1].get("hash") \
+            == anchor_entry.get(_PIN_FIELD)
+
+
+def _verification_body(ts):
+    """Closed computation field set PLUS the continuity-pin field — the oracle
+    pins BOTH rotation specials on the identical closed key set (computation
+    ten + pin). The chain-verification genesis carries ``prev_segment_head``
+    as null: it precedes any anchor and therefore has no sealed head to pin.
+    The pin folds into the entry body and is hash-bound under canon like every
+    other field."""
+    return {"kind": _SPECIAL_VERIFICATION, "step_id": "unresolved",
+            "scope_class": "student", "input_hash": None,
+            "parameters_ptr": {}, "applied_rules": [], "dropped": [],
+            "reason_code": "tec.write.chain-verified-at-rotation",
+            "timestamp": ts, "retention_class": "formative",
+            _PIN_FIELD: None}
+
+
+def _anchor_pair_body(ts, prev_head):
+    """The rotation-anchor itself (chained to the verification genesis): the
+    same closed field set with the continuity pin carrying the SEALED
+    segment's LAST entry hash (None when nothing was sealed yet)."""
+    body = _verification_body(ts)
+    body["kind"] = _SPECIAL_ANCHOR
+    body["reason_code"] = "tec.write.chain-rotated"
+    body[_PIN_FIELD] = prev_head
+    return body
+
+
+def _atomic_write_bytes(path, payload):
+    """Atomic whole-file write (temp -> fsync -> replace) — the storage
+    backend's durability pattern applied to byte blobs."""
+    import tempfile as _tmpfile
+    dirpath = _os.path.dirname(_os.path.abspath(path))
+    _os.makedirs(dirpath, exist_ok=True)
+    fd, tmp_path = _tmpfile.mkstemp(dir=dirpath, prefix=".cj-segment-",
+                                    suffix=".tmp")
+    try:
+        with _os.fdopen(fd, "wb") as fh:
+            fh.write(payload)
+            fh.flush()
+            _os.fsync(fh.fileno())
+        _os.replace(tmp_path, path)
+    except BaseException:
+        try:
+            _os.unlink(tmp_path)
+        except OSError:
+            pass
+        raise
+
+
+def _ordinal_of(dirpath, path):
+    """Integer ordinal encoded by a ``cj-segment-<n>.jsonl`` name under
+    ``dirpath``, or None for foreign names / non-matching ordinals."""
+    name = _os.path.basename(path)
+    if not name.startswith(_SEGMENT_PREFIX) \
+            or not name.endswith(_SEGMENT_SUFFIX):
+        return None
+    token = name[len(_SEGMENT_PREFIX):-len(_SEGMENT_SUFFIX)]
+    try:
+        return int(token)
+    except ValueError:
+        return None
+
+
+def _segment_paths(path):
+    """Sealed CJ segments sharing this chain's directory, ascending by
+    ordinal (the layout contract: ``cj-segment-<n>.jsonl``; foreign names
+    matching the prefix are ignored). Derived from the chain FILE path only —
+    no state outside the artifact tree."""
+    dirpath = _os.path.dirname(_os.path.abspath(path))
+    found = []
+    try:
+        names = _os.listdir(dirpath)
+    except OSError:
+        return found
+    for name in names:
+        full = _os.path.join(dirpath, name)
+        if not _os.path.isfile(full):
+            continue
+        ordinal = _ordinal_of(dirpath, full)
+        if ordinal is not None:
+            found.append((ordinal, full))
+    found.sort(key=lambda pair: pair[0])
+    return [path for _ordinal, path in found]
+
+
+def _segment_pairs(path):
+    """Sealed CJ segments as (ordinal, path) pairs ascending by ordinal —
+    the internal discovery view behind ``_segment_paths``."""
+    dirpath = _os.path.dirname(_os.path.abspath(path))
+    found = []
+    try:
+        names = _os.listdir(dirpath)
+    except OSError:
+        return found
+    for name in names:
+        full = _os.path.join(dirpath, name)
+        if not _os.path.isfile(full):
+            continue
+        ordinal = _ordinal_of(dirpath, full)
+        if ordinal is not None:
+            found.append((ordinal, full))
+    found.sort(key=lambda pair: pair[0])
+    return found
+
 
 def _default_clock():
     """Epoch-ms fallback clock (int); tests always inject their own."""
@@ -193,6 +489,13 @@ class ScopeStore(object):
     Read helpers report parsed JSONL lists ([] when absent); the scope
     accessors expose the identity marker (written on the first accepted
     write, AC #8) for the gate layer's scope-validation precedence check.
+
+    Phase-6a addition: ``rotate_chain(ceiling) -> bool`` — the rotation
+    orchestration seam over this store's active cj.jsonl. ONE deterministic
+    posture: returns True/False and NEVER raises (verification refusals and
+    any unexpected fault both resolve to False); the entry timestamps of the
+    specials come from this store's injected clock through the module clock
+    hook while it drives the rotation.
     """
 
     def __init__(self, data_dir, clock=None, namespace_map=None):
@@ -207,6 +510,25 @@ class ScopeStore(object):
         self._scope_path = _os.path.join(data_dir, "scope.json")
 
     # -- read helpers ------------------------------------------------------
+
+    def rotate_chain(self, ceiling):
+        """Rotation orchestration seam (Phase 6a declared addition). Rotates
+        this store's active cj.jsonl through ``CjChain.rotate`` with the
+        module clock hook pointed at THIS store's injected clock for the
+        specials' timestamps. ONE deterministic posture: returns True/False,
+        NEVER raises (broken-chain refusals and unexpected faults alike),
+        every file byte-unchanged on refusal."""
+        chain = CjChain(_os.path.join(self.data_dir, "cj.jsonl"))
+        global _clock_hook
+        previous = _clock_hook
+        try:
+            _clock_hook = self.clock
+            result = bool(chain.rotate())
+        except Exception:  # noqa: BLE001 — seam never raises
+            return False
+        finally:
+            _clock_hook = previous
+        return result
 
     def read_cj(self):
         """Parsed CJ chain entries in order ([] when absent)."""

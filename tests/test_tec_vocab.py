@@ -277,23 +277,84 @@ class VocabTestCase(unittest.TestCase):
                              "every refusal/rejection maps to exit class 1")
 
     def snapshot(self):
-        """(data_dir listing, byte map of every file) for zero-growth pins."""
-        return dir_listing(self.data_dir), artifact_bytes(self.data_dir)
+        """(listing, byte map of every file, CJ entry count, vocab-owned
+        bytes) — zero-growth pins. The vocab-bytes leg is what AC-V2 freezes
+        across a refusal; cj_count is the exactly-one disposition baseline."""
+        return (dir_listing(self.data_dir), artifact_bytes(self.data_dir),
+                len(self.cj_disposition()), self.vocab_bytes())
+
+    def cj_disposition(self):
+        """Parsed CJ entries of data_dir (Phase 6a consolidation: every
+        vocabulary act now grows cj.jsonl by EXACTLY ONE disposition entry)."""
+        return read_lines(os.path.join(self.data_dir, "cj.jsonl"))
+
+    def vocab_bytes(self):
+        """Byte map of the vocabulary-owned store artifacts (AC-V2/V5 freeze
+        set — the ledger and enum-state files refusals must never touch)."""
+        out = {}
+        for name in ("vocab_ledger.jsonl", "vocab_enum.jsonl"):
+            out[name] = read_bytes(os.path.join(self.data_dir, name))
+        return out
 
     def assert_no_growth(self, before):
-        listing_before, bytes_before = before
-        self.assertEqual(dir_listing(self.data_dir), listing_before,
-                         "refusal must not create or rename ANY file")
-        self.assertEqual(artifact_bytes(self.data_dir), bytes_before,
-                         "refusal must leave every file byte-unchanged")
+        # Pre-6a this froze EVERY artifact across a refused vocabulary act.
+        # The Phase-6a disposition invariant replaces the byte-equality leg:
+        # a refusal grows cj.jsonl by exactly one refused-invocation entry;
+        # the directory listing stays frozen AND the vocabulary-owned store
+        # artifacts stay byte-unchanged (replaced mechanically at every call
+        # site per the pre-declared pin update).
+        listing_before, _bytes_before, cj_count_before, vocab_bytes_before = before
+        # Orchestrator correction (fixture defect, adjudicated from the Code
+        # Author's suspect report): a refusal on a COLD store legitimately
+        # creates cj.jsonl with its one disposition entry — the +1 leg below
+        # requires it — so the listing leg must exempt exactly that one
+        # filename instead of freezing it out of existence. Intent preserved:
+        # no OTHER file may appear or rename across a refusal.
+        listing_after = [n for n in dir_listing(self.data_dir)
+                         if n != "cj.jsonl"]
+        self.assertEqual(listing_after,
+                         [n for n in listing_before if n != "cj.jsonl"],
+                         "refusal must not create or rename ANY file "
+                         "besides the CJ disposition artifact")
+        self.assertEqual(self.vocab_bytes(), vocab_bytes_before,
+                         "refusal leaves the vocabulary-owned store "
+                         "artifacts byte-unchanged")
+        entries = self.cj_disposition()
+        self.assertEqual(len(entries), cj_count_before + 1,
+                         "refusal grows cj.jsonl by EXACTLY ONE entry")
+        entry = entries[-1]
+        self.assertEqual(entry["kind"], "refused-invocation")
+        self.assertEqual(entry.get("step_id"), "unresolved")
+        self.assertIsInstance(entry.get("timestamp"), int)
 
     def journal_snapshot(self):
-        """Bytes of the journal-side artifacts (AC#10 zero-growth pin)."""
+        """Bytes of the non-CJ journal-side artifacts. The CJ leg moved out:
+        Phase 6a's disposition invariant grows cj.jsonl by exactly one entry
+        per vocabulary act (pinned in test_tec_journal_integrity.py and via
+        snapshot() here), so this map covers only the artifacts the
+        vocabulary module must NOT touch."""
         out = {}
-        for name in ("cj.jsonl", "saj.jsonl", "store.jsonl",
+        for name in ("saj.jsonl", "store.jsonl",
                      "announcements.jsonl", "scope.json"):
             out[name] = read_bytes(os.path.join(self.data_dir, name))
         return out
+
+    def assert_disposition(self, result, before_cj_count):
+        """AC-V1/V2 exactly-one disposition pin for ONE vocabulary act:
+        accepted -> exactly one computation entry carrying the act's accept
+        code; refusal -> exactly one refused-invocation entry carrying the
+        act's own namespaced refusal code. Field-set/hash validation lives
+        in tests/test_tec_journal_integrity.py."""
+        after = self.cj_disposition()
+        self.assertEqual(len(after), before_cj_count + 1,
+                         "vocabulary act grows cj.jsonl by EXACTLY ONE "
+                         "disposition entry")
+        entry = after[-1]
+        if result["accepted"]:
+            self.assertEqual(entry["kind"], "computation")
+        else:
+            self.assertEqual(entry["kind"], "refused-invocation")
+        self.assertEqual(entry.get("reason_code"), result["code"])
 
 # ---------------------------------------------------------------------------
 # Module surface frozen by the target task (prompt contract).
@@ -385,7 +446,7 @@ class CapSixTest(VocabTestCase):
         seven = clean_values(6) + [make_value(VAL_SUBSTR_OK, DEF_CLEAN_1)]
         before = self.snapshot()
         r = load_vocabulary(self.store, STUDENT_A, "rev-cap", seven,
-                            self.glossary(), True)
+                            self.glossary(), True)  # refusal -> +1 CJ entry
         self.assert_outcome_shape(r)
         self.assertEqual(r["code"], "tec.write.out-of-enum")
         self.assertEqual(r["exit_class"], 1)
@@ -592,7 +653,8 @@ class AuthenticationTest(VocabTestCase):
                 store = fresh_store(tmp)
                 glos = self.glossary()
                 snapshot = dir_listing(tmp), artifact_bytes(tmp)
-                outcomes = [
+                cj_before = []          # AC-V2: every refused act journals
+                outcomes = [            # exactly one refused-invocation
                     load_vocabulary(store, STUDENT_A, "rev-auth",
                                     clean_values(2), glos, bad),
                     append_vocab_value(store, STUDENT_A,
@@ -608,9 +670,15 @@ class AuthenticationTest(VocabTestCase):
                                      "tec.write.unauthenticated")
                     self.assertEqual(outcome["exit_class"], 1)
                     self.assertFalse(outcome["accepted"])
-                self.assertEqual(dir_listing(tmp), snapshot[0],
-                                 "unauthenticated acts grow NOTHING (%r)"
-                                 % (bad,))
+                self.assertEqual(len(read_lines(
+                    os.path.join(tmp, "cj.jsonl"))), len(cj_before) + 3,
+                    "each unauthenticated act grows cj.jsonl by EXACTLY "
+                    "ONE entry (%r)" % (bad,))
+                self.assertEqual([n for n in dir_listing(tmp)
+                                  if n != "cj.jsonl"],
+                                 [n for n in snapshot[0] if n != "cj.jsonl"],
+                                 "unauthenticated acts create NO foreign "
+                                 "file beyond the CJ chain (%r)" % (bad,))
 
     def test_missing_authentication_argument_refuses_unauthenticated(self):
         # Omitted keyword rides the same posture: the acts take NO default
@@ -754,7 +822,7 @@ class EvolutionLifecycleTest(VocabTestCase):
         self.assert_outcome_shape(r)
         self.assertEqual(r["code"], "tec.write.vocab-append-only")
         self.assertEqual(r["exit_class"], 1)
-        self.assert_no_growth(before)
+        self.assert_no_growth(before)   # now: +1 refused-invocation CJ entry
 
     def test_revision_during_active_run_refuses_append_only(self):
         self.seed_active_run()
@@ -763,7 +831,7 @@ class EvolutionLifecycleTest(VocabTestCase):
                               clean_values(1), self.glossary(), True)
         self.assert_outcome_shape(r)
         self.assertEqual(r["code"], "tec.write.vocab-append-only")
-        self.assert_no_growth(before)
+        self.assert_no_growth(before)   # now: +1 refused-invocation CJ entry
 
     def test_revision_without_ever_loading_refuses_append_only(self):
         before = self.snapshot()
@@ -944,34 +1012,47 @@ class ShapeValidityTest(VocabTestCase):
 class DeterminismStatelessnessTest(VocabTestCase):
 
     VOCAB_FILES = {"vocab_ledger.jsonl", "vocab_enum.jsonl"}
+    # Phase-6a disposition invariant: an accepted vocabulary act also creates
+    # the CJ disposition artifact (one computation entry, pinned exactly in
+    # test_exactly_one_disposition_per_vocabulary_act and the integrity
+    # suite), so cj.jsonl joins the permitted-created set; nothing else may
+    # appear. (Orchestrator fixture correction, adjudicated from the Code
+    # Author's suspect report.)
+    PERMITTED_CREATED = VOCAB_FILES | {"cj.jsonl"}
 
     def test_clean_load_adds_exactly_the_vocabulary_owned_files(self):
         baseline = set(dir_listing(self.data_dir))
         r = self.load_n(3)
         self.assert_outcome_shape(r)
         added = set(dir_listing(self.data_dir)) - baseline
-        self.assertTrue(added <= self.VOCAB_FILES,
+        self.assertTrue(added <= self.PERMITTED_CREATED,
                         "module wrote foreign file(s): %s" % sorted(added))
         for name in self.VOCAB_FILES:
             self.assertIn(name, dir_listing(self.data_dir),
                           "vocabulary-owned artifact missing after load")
 
-    def test_zero_journal_growth_for_every_vocabulary_act(self):
-        # Orchestrator correction: the test's OWN execute_purge call makes
-        # retention rewrite store.jsonl (substrate destruction, None -> b'':
-        # behavior frozen under the Phase-4 oracle). Vocabulary acts must
-        # grow NOTHING; the purge's own journal effect is pinned separately
-        # via the SAJ delta. So the zero-growth pins bracket the vocabulary
-        # acts, and only the SAJ comparison spans the purge.
+    def test_exactly_one_disposition_per_vocabulary_act(self):
+        # Phase-6a mechanical pin replacement: the former zero-CJ-growth
+        # pins become AC-V1/V2 exactly-one disposition pins — every accepted
+        # vocabulary act grows cj.jsonl by exactly ONE computation entry and
+        # every refusal by exactly ONE refused-invocation entry, while ALL
+        # non-CJ journal-side artifacts stay byte-frozen. The test's OWN
+        # execute_purge still brackets its own effect (retention rewrites
+        # store.jsonl — Phase-4 frozen); its SAJ delta pin stands unchanged.
         journal_before = self.journal_snapshot()
+        cj_count = len(self.cj_disposition())
         r = self.load_n(2)
         self.assert_outcome_shape(r)
-        append_vocab_value(self.store, STUDENT_A,
-                           make_value(VAL_3, DEF_CLEAN_3),
-                           self.glossary(), True)
+        self.assert_disposition(r, cj_count)
+        cj_count += 1
+        r_app = append_vocab_value(self.store, STUDENT_A,
+                                   make_value(VAL_3, DEF_CLEAN_3),
+                                   self.glossary(), True)
+        self.assert_outcome_shape(r_app)
+        self.assert_disposition(r_app, cj_count)
+        cj_count += 1
         after_loads = self.journal_snapshot()
-        for name in ("cj.jsonl", "saj.jsonl", "store.jsonl",
-                     "announcements.jsonl"):
+        for name in ("saj.jsonl", "store.jsonl", "announcements.jsonl"):
             self.assertEqual(after_loads[name], journal_before[name],
                              "%s shows ZERO vocabulary-module write across "
                              "load+append" % name)
@@ -980,13 +1061,19 @@ class DeterminismStatelessnessTest(VocabTestCase):
         p = execute_purge(self.store, "course-end", True)
         self.assertEqual(p["exit_class"], 0)
         after_purge = self.journal_snapshot()
-        revise_vocab_enum(self.store, STUDENT_A, "rev-det",
-                          clean_values(1), self.glossary(), True)
+        r_rev = revise_vocab_enum(self.store, STUDENT_A, "rev-det",
+                                  clean_values(1), self.glossary(), True)
+        self.assert_outcome_shape(r_rev)
+        self.assert_disposition(r_rev, cj_count)
+        cj_count += 1
         after = self.journal_snapshot()
-        for name in ("cj.jsonl", "store.jsonl", "announcements.jsonl"):
+        for name in ("store.jsonl", "announcements.jsonl"):
             self.assertEqual(after[name], after_purge[name],
                              "%s shows ZERO vocabulary-module write across "
                              "revise" % name)
+        self.assertEqual(len(self.cj_disposition()), cj_count,
+                         "each of the three acts added EXACTLY ONE CJ "
+                         "disposition entry")
         sajd = [json.loads(ln) for ln in (after["saj.jsonl"] or b"")
                 .decode("utf-8").splitlines() if ln.strip()]
         base_sajd = [json.loads(ln) for ln in (journal_before["saj.jsonl"]

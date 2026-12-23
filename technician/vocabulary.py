@@ -6,12 +6,23 @@ preserved in the spec). Operator decisions for this phase are encoded directly
 in the implementation postures below.
 
 Layout (everything under ``store.data_dir``; constructing nothing touches
-disk — files appear only on the first ACCEPTED vocabulary act):
+disk — the vocabulary-owned files appear only on the first ACCEPTED act, the
+shared CJ chain artifact on the first journaled journaling of any act):
 
     <data_dir>/vocab_ledger.jsonl   — certification provenance ledger
                                       (CLOSED four-field schema, JSONL)
     <data_dir>/vocab_enum.jsonl     — enum state rows: {"values": [...],
                                       "revision": str, "ts": int}
+
+CJ pairing invariant (Phase 6a): EVERY vocabulary act grows the store's
+active chain ``cj.jsonl`` by EXACTLY ONE entry — accepted acts append one
+computation record on the same closed ten-field set gates emits; refusals
+append one minimal refused-invocation record carrying that refusal's own
+namespaced code. Journaling is best effort (the gates posture): a journal
+fault never converts an outcome into a raised exception nor alters the
+returned dict, and content values stay outside every journal — identifier
+and structural fields enter CJ only inside the pre-image of input_hash (the
+hash-vs-value rule).
 
 Public surface (frozen by tests/test_tec_vocab.py AC #11 — the module exports
 exactly these nine names; every helper lives behind an underscore so the
@@ -49,6 +60,7 @@ import re as _re
 import tempfile as _tempfile
 
 from technician import canon as _canon
+from technician.journal import CjChain as _CjChain
 
 __all__ = ["VOCAB_CODES", "EXIT_CLASS", "load_vocabulary",
            "validate_glossary", "append_vocab_value", "revise_vocab_enum",
@@ -102,6 +114,66 @@ EXIT_CLASS = {
 
 # Every code this module emits (closed set; EXIT_CLASS is total over it).
 VOCAB_CODES = frozenset(EXIT_CLASS.keys())
+
+# Structural classification carried by every vocabulary journal entry:
+# the SAME formative class string gates uses on its own entries. Declared as
+# a local module constant on purpose — gates is NOT imported here.
+_FORMATIVE_CLASS = "formative"
+
+
+def _journal_disposition(store, body):
+    """Best-effort append of ONE pairing entry onto the store's active CJ
+    chain (fresh chain object per call, gates posture). NEVER raises and
+    never mutates any returned outcome — a journal fault leaves the contract
+    result standing."""
+    try:
+        _os.makedirs(store.data_dir, exist_ok=True)
+        _CjChain(_os.path.join(store.data_dir, "cj.jsonl")).append(body)
+    except Exception:  # noqa: BLE001 — best-effort journaling, never raises
+        pass
+
+
+def _accept_body(operation, course_id, revision, accept_code, ts):
+    """Closed ten-field computation body for ONE accepted vocabulary act —
+    the gates shape with step_id pinned to the unresolved marker (a course-
+    level act has no step). Identifier/structural fields ONLY reach the
+    entry inside the pre-image of ``input_hash`` (hash-vs-value rule): the
+    course id and revision string live exclusively there, never plain."""
+    return {
+        "kind": "computation",
+        "step_id": "unresolved",
+        "scope_class": "student",
+        "input_hash": _canon.hash_payload(_canon.INPUT_HASH_TAG, {
+            "operation": operation,
+            "course_id": course_id,
+            "revision": revision,
+        }),
+        "parameters_ptr": {},
+        "applied_rules": [],
+        "dropped": [],
+        "reason_code": accept_code,
+        "timestamp": ts,
+        "retention_class": _FORMATIVE_CLASS,
+    }
+
+
+def _refusal_body(reason_code, ts):
+    """Minimal refused-invocation field set (same closed shape): kind, the
+    unresolved step marker, scope class, null input hash, empty structural
+    carriers, that refusal's OWN namespaced code, timestamp, inherited class.
+    No identity value, no content."""
+    return {
+        "kind": "refused-invocation",
+        "step_id": "unresolved",
+        "scope_class": "student",
+        "input_hash": None,
+        "parameters_ptr": {},
+        "applied_rules": [],
+        "dropped": [],
+        "reason_code": reason_code,
+        "timestamp": ts,
+        "retention_class": _FORMATIVE_CLASS,
+    }
 
 
 def _outcome(code, accepted, state):
@@ -538,19 +610,27 @@ def load_vocabulary(store, course_id, revision, values, glossary,
         refusal = _common_pre_checks(course_id, revision, values, glossary,
                                      professor_authenticated)
         if refusal is not None:
+            _journal_disposition(store,
+                                 _refusal_body(refusal["code"], store.clock()))
             return refusal
         if _rows_for_course(store, course_id):
             # Enum state for THIS course exists (alive OR dead): a run's
             # enum is append-only, never replaced by a re-load — and the
             # dead-between-runs state is the revision channel's, not load's
             # (§5: revision is a fresh authenticated act, not creation).
+            _journal_disposition(store, _refusal_body(
+                "tec.write.vocab-append-only", store.clock()))
             return _reject("tec.write.vocab-append-only")
         ts = store.clock()
         accepted, warnings = _certify_all(values, glossary, ts)
         if not accepted:
+            _journal_disposition(store, _refusal_body(
+                "tec.write.vocab-enum-empty", ts))
             return _reject("tec.write.vocab-enum-empty",
                            {"warnings": warnings, "records": []})
         if len(accepted) > _ENUM_CAP:
+            _journal_disposition(store, _refusal_body(
+                "tec.write.out-of-enum", ts))
             return _reject("tec.write.out-of-enum",
                            {"warnings": warnings, "records": []})
         enum_values = tuple(item["value"] for item in accepted)
@@ -559,6 +639,10 @@ def load_vocabulary(store, course_id, revision, values, glossary,
                                       ts)
         _commit_acts(store, records, glossary["revision_ref"], enum_values,
                      course_id)
+        # Pairing invariant: exactly one computation entry per accepted
+        # act, appended AFTER the store-side commit.
+        _journal_disposition(store, _accept_body(
+            "vocab-load", course_id, revision, "tec.write.vocab-loaded", ts))
         return _outcome("tec.write.vocab-loaded", True,
                         {"records": records, "warnings": warnings,
                          "enum": list(enum_values)})
@@ -576,43 +660,71 @@ def append_vocab_value(store, course_id, value_record, glossary,
     filesystem byte-unchanged."""
     try:
         if professor_authenticated is not True:
+            _journal_disposition(store, _refusal_body(
+                "tec.write.unauthenticated", store.clock()))
             return _reject("tec.write.unauthenticated")
         if not isinstance(course_id, str) or not course_id:
+            _journal_disposition(store, _refusal_body(
+                "tec.write.unauthenticated", store.clock()))
             return _reject("tec.write.unauthenticated")
         if validate_glossary(glossary)["code"] != _ACCEPT_CODE:
+            _journal_disposition(store, _refusal_body(
+                "tec.write.vocab-glossary-invalid", store.clock()))
             return _reject("tec.write.vocab-glossary-invalid")
         if not isinstance(value_record, dict):
-            return _reject("tec.write.vocab-not-certified",
-                           {"warnings": [], "records": []})
+            refusal = _reject("tec.write.vocab-not-certified",
+                              {"warnings": [], "records": []})
+            _journal_disposition(store, _refusal_body(
+                refusal["code"], store.clock()))
+            return refusal
         live, _ = _live_values(store, course_id)
         if not live:
+            _journal_disposition(store, _refusal_body(
+                "tec.write.vocab-append-only", store.clock()))
             return _reject("tec.write.vocab-append-only")
         ts = store.clock()
         value = _value_shape(value_record)
         if value is None:
-            return _reject("tec.write.vocab-not-certified",
-                           {"warnings": [_warn(_MALFORMED_ID,
-                                               glossary[
-                                                   "reject_criterion_ref"],
-                                               ts)],
-                            "records": []})
+            refusal = _reject(
+                "tec.write.vocab-not-certified",
+                {"warnings": [_warn(_MALFORMED_ID,
+                                    glossary[
+                                        "reject_criterion_ref"],
+                                    ts)],
+                 "records": []})
+            _journal_disposition(store, _refusal_body(refusal["code"], ts))
+            return refusal
         if value in live:
+            # Already-present no-op accept: zero vocab growth, but the
+            # pairing invariant still journals exactly ONE entry.
+            _journal_disposition(store, _accept_body(
+                "vocab-append", course_id, "",
+                "tec.write.vocab-appended", ts))
             return _outcome("tec.write.vocab-appended", True,
                             {"already_present": True, "records": [],
                              "warnings": []})
         accepted, warnings = _certify_all([value_record], glossary, ts)
         if not accepted:
-            return _reject("tec.write.vocab-not-certified",
-                           {"warnings": warnings, "records": []})
+            refusal = _reject("tec.write.vocab-not-certified",
+                              {"warnings": warnings, "records": []})
+            _journal_disposition(store, _refusal_body(refusal["code"], ts))
+            return refusal
         if len(live) >= _ENUM_CAP:
-            return _reject("tec.write.out-of-enum",
-                           {"warnings": warnings, "records": []})
+            refusal = _reject("tec.write.out-of-enum",
+                              {"warnings": warnings, "records": []})
+            _journal_disposition(store, _refusal_body(refusal["code"], ts))
+            return refusal
         enum_values = live + (accepted[0]["value"],)
         records = _provenance_records(accepted,
                                       tuple(glossary["criterion_refs"]),
                                       ts)
         _commit_acts(store, records, glossary["revision_ref"], enum_values,
                      course_id)
+        # Pairing invariant: exactly one computation entry per accepted
+        # act, appended AFTER the store-side commit.
+        _journal_disposition(store, _accept_body(
+            "vocab-append", course_id, glossary["revision_ref"],
+            "tec.write.vocab-appended", ts))
         return _outcome("tec.write.vocab-appended", True,
                         {"already_present": False, "records": records,
                          "warnings": []})
@@ -632,19 +744,29 @@ def revise_vocab_enum(store, course_id, revision, values, glossary,
         refusal = _common_pre_checks(course_id, revision, values, glossary,
                                      professor_authenticated)
         if refusal is not None:
+            _journal_disposition(store,
+                                 _refusal_body(refusal["code"], store.clock()))
             return refusal
         if not _rows_for_course(store, course_id):
             # Revision revises; it does not create (no state of THIS course).
+            _journal_disposition(store, _refusal_body(
+                "tec.write.vocab-append-only", store.clock()))
             return _reject("tec.write.vocab-append-only")
         if _live_values(store, course_id)[0]:
             # Mid-run revision would delete values: banned outright (§5).
+            _journal_disposition(store, _refusal_body(
+                "tec.write.vocab-append-only", store.clock()))
             return _reject("tec.write.vocab-append-only")
         ts = store.clock()
         accepted, warnings = _certify_all(values, glossary, ts)
         if not accepted:
+            _journal_disposition(store, _refusal_body(
+                "tec.write.vocab-enum-empty", ts))
             return _reject("tec.write.vocab-enum-empty",
                            {"warnings": warnings, "records": []})
         if len(accepted) > _ENUM_CAP:
+            _journal_disposition(store, _refusal_body(
+                "tec.write.out-of-enum", ts))
             return _reject("tec.write.out-of-enum",
                            {"warnings": warnings, "records": []})
         enum_values = tuple(item["value"] for item in accepted)
@@ -653,6 +775,11 @@ def revise_vocab_enum(store, course_id, revision, values, glossary,
                   ts)
         _commit_acts(store, records, glossary["revision_ref"], enum_values,
                      course_id)
+        # Pairing invariant: exactly one computation entry per accepted
+        # act, appended AFTER the store-side commit.
+        _journal_disposition(store, _accept_body(
+            "vocab-revise", course_id, revision, "tec.write.vocab-revised",
+            ts))
         return _outcome("tec.write.vocab-revised", True,
                         {"records": records, "warnings": warnings,
                          "enum": list(enum_values)})
