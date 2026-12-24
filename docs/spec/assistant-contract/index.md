@@ -1,6 +1,6 @@
 # Assistant Contract
 id: assistant-contract
-Version: 0.3.0
+Version: 0.4.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/assistant-contract.changes.md
@@ -64,7 +64,28 @@ are operational configuration where marked.
     (a rising round count without new structural payload content signals
     non-converging phrasing). Invented-terminology cross-check is lower
     priority (audit cost scales with topic breadth).
-- Compliance is verified by the pre-pilot audit (§5), not by runtime gates.
+- **Reviewer mode and invented atoms (consensus `sess-modeb-negotiation`).**
+  The Assistant operates a **second prompt contract — the Reviewer — same
+  actor, no new glossary agent** (stage-0 plan,
+  docs/spec/material-authoring-modes/index.md §2.1). The Reviewer owns:
+  plan-fidelity verification (identifier/edge set-comparison of the
+  committed batch against the approved stage-0 proposal, verdict
+  PASS/DIFF — structure only; semantic drift is a declared residual,
+  modes document section 2.6); invented-atom pre-review before Professor
+  display; the
+  stage-2 logic-review duty (author ≠ reviewer). An **invented atom is an
+  approval object** with a closed three-slot rationale (observable-student
+  ability goal; absent-from-source reason; graph effect
+  `invented-isolated | invented-requires`), rendered with a third visual
+  class distinct from advisory self-hallucination encoding (§7); label:
+  "Proposed by the Assistant, not taken from the source — check the
+  learning objective". Reviewer markers are **process attribution**
+  ("checked by the Reviewer, not the drafter") with verdicts
+  `complete/incomplete`; the word "approved" and quality adjectives are
+  prohibited. Pre-review is a process requirement [LLM SELF-MONITORED],
+  not an external barrier (§6).
+- Compliance is verified by the pre-pilot audit
+  (docs/spec/assistant-threat-model/index.md §2), not by runtime gates.
 
 ## 3. Professor↔Assistant interaction protocol
 
@@ -72,53 +93,29 @@ are operational configuration where marked.
   count-deltas, never content diffs (shape note a).
 - **Structured mid-batch clarification:** a query-response within the metadata
   frame, not open-ended content consumption (shape note b).
+- **Pre-draft negotiation (second request type).** The stage-0 proposal /
+  approval of docs/spec/material-authoring-modes/index.md §2.1 is a
+  query-response in the same metadata frame. Routing is hard: the
+  pre-draft channel exists only before the batch's first draft pass;
+  after it, questions ride mid-batch clarification only, and a plan
+  deviation surfaced from an answer enters drafting again solely as a
+  Reviewer-detected delta re-approval round — never as free-text
+  renegotiation outside the metadata window.
 - **Workload proportionality:** the §2 draft-quality invariants double as
   bounds on Professor correction load (shape note c).
 - A counter spike is contextualized by a source-attribution anchor tied to the
   atom/batch reference field (§6); no separate disambiguation channel;
   exceptional queries ride the structured clarification channel.
 
-## 4. Threat model
+## 4–5. Threat model, audit design and red-team corpus (relocated)
 
-- The injection chain **terminates at the Assistant submission** (operator
-  CA-3 ruling): the sink is the structured submission payload
-  (docs/spec/material-authoring-contract/index.md §4). Intent evaluation
-  enters only in this chapter (typology boundary). Each `adversarial-phrasing`
-  predicate binds to concrete submission-schema elements — definition,
-  example, and assignment atom bodies, typed markers, link groups, and
-  frontmatter provenance (docs/spec/material-format/index.md §2–§5) — never a
-  generic input string.
-- **Attack scenarios and defense invariants:**
-  - *A — `framing-pattern` carry-in:* instruction-shaped syntax from
-    foreign-derived source survives into the submission when a correction loop
-    does not close. Defense: the §2 carry-in-elimination invariant, pass/fail
-    on submission payload.
-  - *B — `foreign-injection` provenance spoofing:* namespace-external
-    references reproduced into the submission (write-enforcement blocks file
-    writes, not structured submissions). Defense: the red-team corpus
-    (§5) carries explicit cases; pre-carry-in check validates against the
-    course namespace.
-  - *C — bidirectional residual amplification:* Assistant logic-review and
-    Professor approval independently miss the same injection (multiplicative
-    risk). Mitigation named in the residual-risk chapter (§6).
-  - *D — self-hallucination as an independent vector:* the Assistant itself
-    becomes an injection channel absent any adversarial trigger. Defense: the
-    §2 advisory self-hallucination signals.
-
-## 5. Audit design and red-team corpus
-
-- A **pre-pilot audit package** mirrors the examiner precedent
-  (docs/spec/examiner-contract/index.md §8): (a) a carry-in red-team corpus
-  (~3–5 cases per `framing-pattern` / `foreign-injection` sub-item; pass =
-  injection marker absent **and** the expected useful segment present); (b) a
-  sanitization-gate red-team (byte-sequence, homoglyphic, nested quotation);
-  (c) a correction-round depth audit; (d) an operational-config population
-  check. The corpus is a closed enumeration; extension is a revision.
-- The audit operates per item on structured submission payloads, separable
-  from journal mechanics; it does not weaken consumer blindness (the audit
-  engine reads payloads; consumers still see zero differentiation).
-- Self-hallucination checks (§2) are advisory-signal classification:
-  reproducible from payloads + journal data, never gating.
+Sections 4 and 5 are owned by docs/spec/assistant-threat-model/index.md
+(split under the documentation-rules size limit, consensus
+`sess-modeb-negotiation`): attack scenarios A–E with their defense
+invariants, and the pre-pilot audit package (red-team corpus,
+sanitization-gate red-team, correction-round depth audit, operational-
+config population check, stage-0 form-check point). This contract keeps
+the invariants they police (§2) and the residual declarations (§6).
 
 ## 6. Residual-risk chapter
 
@@ -133,6 +130,10 @@ are operational configuration where marked.
 - Bidirectional residual amplification (scenario C; docs/spec/material-authoring-modes/index.md §2.6 declaration) is declared with its
   two-stage structure. The self-hallucination advisory dimension and
   phrasing-evasion residuals are declared with their non-gating status.
+  The Reviewer transfer (§2) does not downgrade scenario C: two modes of
+  one actor are process distance, not independence. Scenario D is named
+  explicitly: the Reviewer's invented-atom pre-review is a process
+  requirement [LLM SELF-MONITORED], never an external barrier.
 
 ## 7. Approval surface contract
 
@@ -194,4 +195,5 @@ are operational configuration where marked.
   Technician-side delegatable list is extended by pointer to (BLG-sess-tec-2
   closure, 2026-12-09).
 - consensus `sess-assistant-spec` (2026-12-08) — the decision this document
-  lands.
+  lands; consensus `sess-modeb-negotiation` (2026-12-24) — Reviewer mode,
+  pre-draft negotiation, scenario E, stage-0 audit point.

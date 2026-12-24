@@ -1,6 +1,6 @@
 # Material Authoring Contract
 id: material-authoring-contract
-Version: 0.2.0
+Version: 0.3.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/material-authoring-contract.changes.md
@@ -64,6 +64,12 @@ technology stack; numeric bounds are shape normative, magnitudes operational.
   failure therefore rejects the evaluated batch and preserves the
   previously committed batches (core section 7 selective recovery,
   restated at batch granularity).
+- **Stage-0 proposals are batch-transient** (consensus
+  `sess-modeb-negotiation`): an approved stage-0 proposal lives exactly
+  its batch's staging lifetime, is consumed by the pre-merge plan-fidelity
+  check (annex section 2.3) **before** the batch-commit primitive fires,
+  and is destroyed automatically at any terminal batch state; no
+  proposal outlives its batch and no separate carrier exists.
 - **Auto-discard.** A staged batch not reaching commit is discarded on
   contract-named abandonment conditions (shape normative, magnitudes
   deferred): correction-round cap reached (the mode-A round cap applies),
@@ -71,7 +77,8 @@ technology stack; numeric bounds are shape normative, magnitudes operational.
   before commit. The discard fires a `batch_discarded` journal event
   carrying the cause. No operator-reclaim surface exists; administrative
   removal of staged or journaled data is out-of-band, under the core
-  section 7 operational-controls precedent.
+  section 7 operational-controls precedent. Mode-B adds one abandonment
+  cause: `renegotiation_cap_reached` (annex section 2.1 stage-0 ceiling).
 - **Escalation does not extend lifecycle.** A task pending delegation
   escalation prevents the structured input specification from completing,
   so nothing reaches the write boundary; a staged batch awaiting an
@@ -97,7 +104,13 @@ technology stack; numeric bounds are shape normative, magnitudes operational.
   core section 3 plus `error_class` counts), `batch_discarded` (cause),
   `checkpoint_evaluation` (outcome). Payload fields stay counts-only —
   annotation categories and counts, never text; no semantic change
-  narrative (change-tracking ban).
+  narrative (change-tracking ban). Mode-B `submission` events additionally
+  carry two constant-size integers (consensus `sess-modeb-negotiation`):
+  `plan_version_seq` (the approved stage-0 plan version for this batch,
+  non-decreasing within the batch — the identity baseline surviving
+  crash-and-replay) and `renegotiation_rounds` (Professor plan
+  re-approval acts, an independent counter never consuming the
+  correction-round budget).
 - **Retention anchor.** The journal's horizon is anchored to the course
   lifecycle: entries persist through authoring and end with the course's
   audit horizon; magnitude is operational policy. The anchor is named, the

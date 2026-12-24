@@ -1,6 +1,6 @@
 # Material Authoring Modes
 id: material-authoring-modes
-Version: 0.2.0
+Version: 0.3.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/material-authoring-modes.changes.md
@@ -72,32 +72,38 @@ validation and batch writes are Technician work
 (docs/spec/material-authoring/index.md section 1). The step loop is
 external, as in section 1 above.
 
-### 2.1 Three-stage verification flow
+### 2.1 Stage-0 negotiation and the three-stage verification flow
 
-Each batch passes three named stages (a workflow flow, not a third gate —
-the two gates of docs/spec/material-authoring/index.md section 2 remain
-the sole acceptance semantics):
+Each batch passes a **stage-0 negotiation** followed by three named
+stages (a workflow flow, not a third gate — the two gates of
+docs/spec/material-authoring/index.md section 2 remain the sole
+acceptance semantics; the system carries no step state):
 
-1. **Technician deterministic validation** of the submission: per-file
+0. **Stage-0 terminology & structure negotiation**: the authoring mode
+   submits the stage-0 proposal, the Professor approves it, the plan
+   **binds** drafting (deviations run the delta re-approval round);
+   contract: docs/spec/material-authoring-negotiation/index.md.
+ 1. **Technician deterministic validation** of the submission: per-file
    conformance plus the course-wide check set of `material-format`
    section 6 **run early** against the committed course state (the
    docs/spec/material-authoring/index.md section 4 pre-merge pass is this
    stage);
-2. **Assistant logic-review**: the Assistant checks the logic of the
-   changes and marks weak spots as a **typed annotation** per the closed
-   typology of docs/spec/weak-spot-typology/index.md (categories
-   prerequisite-gap, contradiction, adversarial-phrasing, each with closed
-   typed sub-items), presented on the approval surface;
-3. **Professor verifies after the Assistant** and grants content approval
+2. **Assistant Reviewer logic-review**: the Reviewer mode
+   (docs/spec/assistant-contract/index.md section 2 — same actor, second
+   prompt contract; the drafter does not review its own work) checks the
+   logic of the changes and marks weak spots as a **typed annotation**
+   per the closed typology of docs/spec/weak-spot-typology/index.md
+   (categories prerequisite-gap, contradiction, adversarial-phrasing,
+   each with closed typed sub-items), on the approval surface;
+3. **Professor verifies after the Reviewer** and grants content approval
    (docs/spec/material-authoring/index.md section 2) over the annotation
    and the material together.
 
 The annotation is **surface-persistent within the batch**: it survives
 rejection so the Professor can compare prior flags against corrected
-material across the batch's correction rounds, and is discarded when the
-batch closes; no annotation state persists beyond the batch. The journal
-records annotation presence and per-category counts only, never text
-(consistent with the section 1 limits).
+material across correction rounds, and is discarded when the batch
+closes. The journal records annotation presence and per-category counts
+only, never text (section 1 limits).
 
 ### 2.2 Name clash and rename (OQ-C resolved)
 
@@ -127,7 +133,10 @@ enforcement is **batch-cumulative**: a reference to a term changed in an
 earlier batch is validated against accumulated committed state at the next
 pre-merge run, so a bounded validity window exists between commits —
 inherent to batch atomicity and closed for good at the Course Completion
-Checkpoint (docs/spec/material-authoring/index.md section 7).
+Checkpoint (docs/spec/material-authoring/index.md section 7). The
+Reviewer's plan-fidelity check (negotiation document section 2) runs
+**before** the batch-commit primitive fires, while the proposal still
+lives; destruction follows the terminal state, never precedes the check.
 
 ### 2.4 Foreign-link disposition
 
@@ -148,11 +157,17 @@ the write when it is missing.
 
 Mode B reuses the section 1 batch model: coherent pedagogical units,
 ceiling of at most one lecture (parity with mode A). Disposition review is
-**visibly separable** (core invariant 10) as a distinct section of the
-same approval surface, not a second queue; the normative review order is:
-disposition section (with a resolved/pending go/no-go indicator shown
-before item listing) → weak-spot annotation → batch integrity summary →
-approval act, each a distinct act of will. The integrity summary extends
+**visibly separable** (core invariant 10) as a distinct surface section,
+not a second queue; the normative review order is:
+**terms section** → disposition section (with a resolved/pending go/no-go
+indicator shown before item listing) → weak-spot annotation → batch
+integrity summary → approval act, each a distinct act of will. The terms section
+(«Terms introduced/changed in this batch»; contract:
+docs/spec/material-authoring-negotiation/index.md section 3) is an
+**independent execution check** against the approved plan. The
+plan-fidelity verdict (PASS/DIFF plus category
+divergence counts) is a constant-size field of the batch integrity
+summary, not a second surface. The integrity summary extends
 the section 1 integer summary with constant-size fields: source count,
 disposition counts by type, unresolvable-disposition count — no content
 delta, no correction-path narrative.
@@ -174,7 +189,15 @@ weak-spot typology coverage rule, docs/spec/weak-spot-typology/index.md
 section 4): (i) inter-source paraphrase variance — the same concept worded
 differently across derived materials — falls under pedagogical misfit;
 (ii) the section 2.4 carry-in latent mismatch (structurally clean borrowed
-content) falls under provenance authenticity and pedagogical misfit.
+content) falls under provenance authenticity and pedagogical misfit. Two
+stage-0 declarations bind here: **semantic drift** (content departing
+from the plan's intent while approved identifiers and edges are kept) is
+undetectable under the change-tracking ban; and the Reviewer is a
+**process distance, not independence** — the stage-2 duty transfer does
+not lower scenario C and the invented-atom pre-review is no external
+barrier against scenario D (both named in
+docs/spec/assistant-contract/index.md section 6). Category counters are
+**observability data, never controls**.
 
 ### 2.7 Escalation inventory (mode-B)
 
@@ -200,4 +223,6 @@ smooths them.
 - docs/spec/knowledge-model/index.md sections 3 and 4 — shared name space,
   link closure rule.
 - consensus `sess-material-authoring-mode-a` (mode A), consensus
-  `sess-material-authoring-mode-b` (mode B).
+  `sess-material-authoring-mode-b` (mode B), consensus
+  `sess-modeb-negotiation` (stage-0 negotiation, Reviewer mode, terms
+  section).

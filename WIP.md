@@ -394,7 +394,7 @@ buried in summary prose, not a named approval-surface section.
        into a negative probe (`function X() {` inside a marker-atom fence →
        no `mat.link.malformed`); re-run batch-01 draft with the `(){`
        glue removed — 0 diagnostics
-2. [ ] Council session `sess-modeb-negotiation` (spec): stage-0
+2. [x] Council session `sess-modeb-negotiation` (spec): stage-0
        "terminology & structure negotiation" in Mode B — before drafting
        atom bodies the Assistant submits a structured proposal (new-term
        table: term → atom type → source frequency → proposed requires;
