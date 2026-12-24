@@ -431,8 +431,8 @@ buried in summary prose, not a named approval-surface section.
 
 ## Material batch-commit primitive (gap surfaced by pilot-001, opened 2026-12-24)
 
-depends-on: operator Approve of the spec-audit finding (item 1); envelope
-transport ruling (item 2, operator decision required)
+depends-on: operator Approve of the spec-audit finding (item 1, landed);
+envelope transport ruling (item 2, landed 2026-12-24: option (c))
 
 Finding (pilot agent report 2026-12-24, confirmed): the material write path
 implements only Phase 1 checks (`parse_material`, `validate_files`); the
@@ -474,7 +474,7 @@ pass Council before code, per the boundary litmus.
        clause gained the in-process Professor-channel parenthetical; no
        guide pins technician-contract (re-pin n/a); CRJ defer re-opened as
        the obligation in item 3 below
-2. [ ] Decision consilium `sess-tec-impl-batch-decisions` (Medium) —
+2. [x] Decision consilium `sess-tec-impl-batch-decisions` (Medium) —
        decisions must land before code (precedent
        `sess-technician-impl-decisions`):
        - Batch transport: `tec.in.v1` admits strings/pointer objects only —
@@ -500,6 +500,40 @@ pass Council before code, per the boundary litmus.
        - Checkpoint evaluation §5: deterministic idempotent predicate over
          committed state, recomputed per invocation, two-valued contract
          state, Professor-explicit trigger only
+       — done 2026-12-24: session Resolved (4 roles support, 1 round +
+       Architect adjudication; consensus
+       `sessions/sess-tec-impl-batch-decisions/consensus-doc.md`; operator
+       approve + rulings same day). Bindings for item 3: transport =
+       in-process API option (c), pure library surface (`submit_batch`,
+       `evaluate_checkpoint`), no CLI operation, no envelope/FORMAT_VERSION
+       change; CRJ = per-course chain in a per-course authoring region
+       (CjChain pattern, five closed `mat.*` kinds, counts-only enforced
+       at append, no sixth `batch_committed` kind); rename-first ordering
+       (directory rename = commit = system of record, CRJ append after,
+       missing entry = audit gap never rollback — Ops CRJ-first minority
+       overridden on the §6 non-overlap rule); layout
+       `mat_staging/<batch_id>/` → atomic rename → `mat_committed/` /
+       `mat_discarded/` (location = terminal state; in-flight `meta.json`
+       only; batch_id UUID v4; supersession scope-keyed, ≤1 staged batch
+       per course, no hash comparison; rename onto existing target refuses
+       fail-closed; committed bytes per-batch dirs, never `store.jsonl`);
+       auto-discard = lazy fail-soft sweep on every authoring-region-
+       opening invocation incl. read-path, config keys
+       `mat.batch.correction_round_cap` / `mat.batch.operational_timeout_seconds`
+       / `mat.batch.renegotiation_cap` with `"pilot_placeholder"` sentinel
+       (positive int or sentinel, batch.py-side validation), Assistant-
+       triggered discard surfaces cause in the operation response; mode-B
+       provenance blocking check at the pre-commit validation gate, whole-
+       batch refusal, `mat.round.*` codes; checkpoint predicate recomputed
+       per invocation from `mat_committed/*` structural facts via
+       `material.py`, no cache/no independent storage, two-valued return,
+       `batch_id` in `submit_batch` result; auth-failure code = dedicated
+       `mat.round.checkpoint_unauthenticated` (operator tie-break of the
+       2:2 split); course-end teardown reach to CRJ + `mat_*` trees is an
+       implementation obligation (current `execute_purge` touches
+       `store.jsonl` only — Ops F3); Professor-facing vocabulary appendix
+       (rejected vs discarded + causes + committed-without-journal-entry
+       concrete observable) bound into the ADR artifact
 3. [ ] Implementation Worker cycle(s) "material batch commit": new
        `technician/batch.py` (staging lifecycle + all-or-nothing commit over
        reused gate semantics); `journal.py` CRJ substrate (defer lifted per
