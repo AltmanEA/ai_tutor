@@ -326,7 +326,7 @@ documents:
   - id: technician-contract
     path: docs/spec/technician-contract/index.md
     title: Technician Contract
-    version: 0.1.1
+    version: 0.2.0
     status: draft
     abstraction: format
     type: spec

@@ -1,11 +1,11 @@
 # Technician Contract
 id: technician-contract
-Version: 0.1.1
+Version: 0.2.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/technician-contract.changes.md
 
-Contract-level specification of the Technician (`project-concept` §3: supporting software, not an agent) as a composition shell over `technician-write-gates` §1–§8, `technician-read-path` §1–§7, `technician-retention-dynamics` §1–§9, `calibration-telemetry` §1–§6, `professor-vocabulary` (boundary only), `learning-process` §1–§4, `material-format` §6 and `material-authoring-contract` §2/§4/§6, cited by pointer — never restated. Form per consensus `sess-technician-form` (2026-11-30); skeleton and two-tier enforcement per `sess-technician-spec-readiness` (2026-12-09, operator rulings D2/D4/D7); journal model and lifecycle per `sess-technician-journal-model` (2026-12-09); shell resolutions per `sess-technician-spec` (2026-12-09). Magnitudes are calibration/operations-owned configuration: named as bounds and invariants, never valued.
+Contract-level specification of the Technician (`project-concept` §3: supporting software, not an agent) as a composition shell over `technician-write-gates` §1–§8, `technician-read-path` §1–§7, `technician-retention-dynamics` §1–§9, `calibration-telemetry` §1–§6, `professor-vocabulary` (boundary only), `learning-process` §1–§4, `material-format` §6 and `material-authoring-contract` §2–§6, cited by pointer — never restated. Form per consensus `sess-technician-form` (2026-11-30); skeleton and two-tier enforcement per `sess-technician-spec-readiness` (2026-12-09, operator rulings D2/D4/D7); journal model and lifecycle per `sess-technician-journal-model` (2026-12-09); shell resolutions per `sess-technician-spec` (2026-12-09). Magnitudes are calibration/operations-owned configuration: named as bounds and invariants, never valued.
 
 ## 1. Scope
 
@@ -25,7 +25,7 @@ Contract-level specification of the Technician (`project-concept` §3: supportin
 | `professor-vocabulary` §§2–3, 5–8 | boundary and governance only; enum values outside |
 | `learning-process` §1–§4 | channels; step model; modes; stored inventory, token schema, no-new-stored-categories rule |
 | `material-format` §6 | validation errors (errors, not warnings) |
-| `material-authoring-contract` §2, §4, §6 | write enforcement; CRJ ownership; crash-and-replay residual |
+| `material-authoring-contract` §2, §3, §4, §5, §6 | write enforcement; batch-commit primitive and staging lifecycle; CRJ ownership; checkpoint trigger obligation; crash-and-replay residual |
 | `assistant-contract` §7 | label and progressive-disclosure pattern (consumed by pointer) |
 | `project-concept` §3 | Technician is software; material-as-data; roles |
 | `learning-process` §2 | step announcement, context finalization and progress call points |
@@ -36,7 +36,7 @@ Contract-level specification of the Technician (`project-concept` §3: supportin
 
 ## 3. Component shell
 
-One deterministic Python-CLI tooling package (zero-install bundle, stdlib only, no daemon): stateless, one process per call, JSON stdin/stdout, no LLM inside (`sess-technician-form`). Delivered from Core as a versioned bundle; the core version is the sole compatibility artifact. Each inventory entry labels a call point it realizes (`learning-process` §2 announcement and progress points, per `sess-technician-form` SUBJ-004) or an owning annex's behavior it executes, and adds no format and no behavior beyond that label. Callers and consumers are only Docent and Assistant (`sess-technician-form` SUBJ-004):
+One deterministic Python-CLI tooling package (zero-install bundle, stdlib only, no daemon): stateless, one process per call, JSON stdin/stdout, no LLM inside (`sess-technician-form`). Delivered from Core as a versioned bundle; the core version is the sole compatibility artifact. Each inventory entry labels a call point it realizes (`learning-process` §2 announcement and progress points, per `sess-technician-form` SUBJ-004) or an owning annex's behavior it executes, and adds no format and no behavior beyond that label. Callers and consumers are only Docent and Assistant (`sess-technician-form` SUBJ-004); Professor-authenticated in-process operations (purge, vocabulary, retention-fold, checkpoint evaluation) are Professor-channel operations outside the agent-path caller taxonomy (operator rulings, `sess-technician-impl-phase6b`):
 
 | Function | Caller → consumer | Label (call point / owning behavior) |
 | --- | --- | --- |
@@ -46,6 +46,7 @@ One deterministic Python-CLI tooling package (zero-install bundle, stdlib only, 
 | Progress write | Docent → Docent | `learning-process` §2 progress points; `write-gates` §2–§8 |
 | Progress read (mastery picture) | Docent → Docent | `read-path` §2–§7 |
 | Memory/forgetting computation, candidate selection | Docent → Docent | `read-path` §2; `retention-dynamics` §2–§4; the pedagogical choice stays with the Docent |
+| Material batch commit & checkpoint evaluation | Assistant → Assistant | `material-authoring-contract` §2 write-boundary reuse; §3 batch-commit primitive (staging, atomic commit, discard); §5 checkpoint evaluation (Professor-triggered, Technician-executed, Professor-authenticated in-process channel) |
 
 Agent-facing output is strictly machine JSON plus exit code, never natural language (`sess-technician-form` SUBJ-005 — extends the material-as-data invariant to the Technician's output). Idempotency is keyed by `step_id`; the inventory carries no magnitude, by value or by name.
 

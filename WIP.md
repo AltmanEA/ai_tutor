@@ -414,10 +414,109 @@ buried in summary prose, not a named approval-surface section.
        and weak-spot resolutions are escalated to the Professor BEFORE
        applying, never patched silently; add the stage-0 step once item 2
        lands (interim wording optional per operator)
-4. [ ] Retro-apply to batch-01: route through stage-0 (Professor approves
-       term table + atom inventory incl. the two invented assignments and
-       the JSX-bridge weak-spot), remove `(){` glue after item 1, re-issue
-       batch summary — first live exercise of the new contour
+4. [ ] Superseded 2026-12-24 (operator deleted batch-01; RU translation
+       produced in pilot-course `translations/ru/` + `glossary/` — the
+       separate translation task, per Professor ruling). First batch is
+       now built FORWARD through the new contour: Mode B per
+       `pilot-course/AGENTS.md` 0.2.0 from `translations/ru/` (RU is the
+       authoring source; EN snapshot stays provenance), starting with
+       stage-0 proposal → Professor approval → drafting → validation →
+       Reviewer logic-review → batch approval → submission path.
+       Prerequisite: operator settles the translation/glossary work
+       (uncommitted `glossary/source-en-ru.json`, untracked
+       `translations/`, `glossary/PROMPT-glossary-session.md`).
+       BLOCKER: the submission path does not exist — see task
+       "Material batch-commit primitive" below; re-evaluate here when that
+       task lands.
+
+## Material batch-commit primitive (gap surfaced by pilot-001, opened 2026-12-24)
+
+depends-on: operator Approve of the spec-audit finding (item 1); envelope
+transport ruling (item 2, operator decision required)
+
+Finding (pilot agent report 2026-12-24, confirmed): the material write path
+implements only Phase 1 checks (`parse_material`, `validate_files`); the
+batch-commit primitive of `material-authoring-contract` §3 has no code.
+Root cause is a planning gap, not an implementation defect: the
+`technician-contract` §3 component-shell inventory has no row for material
+batch commit, and the implementation-track phases were each labeled on an
+inventory row or owning-annex behavior — the primitive was labeled nowhere.
+The Phase 6 CRJ deferral masked the gap (circular: no CRJ producer because
+no batch; no batch because deferred CRJ obviates). §4 (CRJ) and §5
+(checkpoint trigger) are likewise unimplemented and blocked behind the
+primitive. Gates P1–P5 (`gates.py`) are reusable only semantically
+("additive over write-gates" per contract §2), not as the batch surface.
+
+Plan: canonical session prefix `sess-tec-impl-batch-*`. Component decisions
+pass Council before code, per the boundary litmus.
+
+1. [x] Spec-audit (Council, short): confirm `technician-contract` §3 is the
+       exhaustive inventory and is missing the material batch-commit row
+       (proposed: "Material batch commit | Assistant → Assistant |
+       `material-authoring-contract` §2–§3") and the §5 checkpoint-evaluation
+       call point (Professor-invoked); if confirmed, minor bump of the
+       inventory via Documentation Worker after operator Approve (one table
+       edit + changelog + re-pin guides); Phase 6 "CRJ deferral stands"
+       re-opened as an explicit deferred obligation, not a closure —
+       done 2026-12-24: session `sess-tec-impl-batch-spec-audit` Resolved
+       (3 Core roles, 1 round, all agree; consensus
+       `sessions/sess-tec-impl-batch-spec-audit/consensus-doc.md`); gap
+       confirmed as pointer-without-label spec defect; SUBJ-002 resolved by
+       option (b) — checkpoint folded into the single row's label, Professor
+       invocation rides the in-process authenticated channel (Phase 6b
+       precedent; Security's option-(a) gate-bypass finding retracted);
+       ladder question closed: FORMAT_VERSION is the envelope/data pair, not
+       the spec version — spec bump adds no ladder rung; operator Approve
+       given; `technician-contract` 0.1.1 → 0.2.0 landed via Documentation
+       Worker: §3 row added (compound label §2 reuse / §3 primitive / §5
+       checkpoint Professor-triggered), §2 pointer extended to
+       `material-authoring-contract` §2–§6 (+ intro clause line), caller
+       clause gained the in-process Professor-channel parenthetical; no
+       guide pins technician-contract (re-pin n/a); CRJ defer re-opened as
+       the obligation in item 3 below
+2. [ ] Decision consilium `sess-tec-impl-batch-decisions` (Medium) —
+       decisions must land before code (precedent
+       `sess-technician-impl-decisions`):
+       - Batch transport: `tec.in.v1` admits strings/pointer objects only —
+         an atom/file array is unrepresentable (same wall as Phase 6b
+         vocabulary). Operator ruling among: (a) pointer-object to a
+         staging artifact (check against the `material-authoring-contract` §2
+         sole-write-boundary invariant); (b) envelope contract cycle
+         (schema + arrays); (c) in-process API for material write (precedent:
+         vocabulary/purge Phase 6b ruling)
+       - CRJ carrier + lift of the Phase 6 defer (journal-model substrate
+         already described, never landed); CRJ event inventory per
+         `material-authoring-contract` §4 (submission / rejection /
+         correction_round / batch_discarded / checkpoint_evaluation;
+         payload counts-only, hash-vs-value scan applies)
+       - Staging region layout and batch_id format; state machine
+         `submitted`/`in-rounds`/`committed`/`discarded` with torn-partial
+         commit structurally excluded (§3 state construction)
+       - Auto-discard abandonment causes as config magnitudes (round cap,
+         operational timeout, supersession, course abandoned; mode-B
+         `renegotiation_cap_reached`)
+       - Mode-B blocking provenance check at commit (core §4: source identity
+         + foreign-link disposition per atom, refuse write when missing)
+       - Checkpoint evaluation §5: deterministic idempotent predicate over
+         committed state, recomputed per invocation, two-valued contract
+         state, Professor-explicit trigger only
+3. [ ] Implementation Worker cycle(s) "material batch commit": new
+       `technician/batch.py` (staging lifecycle + all-or-nothing commit over
+       reused gate semantics); `journal.py` CRJ substrate (defer lifted per
+       item 2 ruling — CRJ substrate + event inventory land SIMULTANEOUSLY
+       with the primitive, per spec-audit consensus, capping the
+       crash-and-replay ambiguity window); oracle tests per prior-phase
+       precedent — torn-batch
+       unreachable, auto-discard with cause-carrying `batch_discarded`, zero
+       FS growth on refusal, CRJ payload counts-only (injected-text leak
+       probe), replay-after-crash posture per §6 residual risk.
+       Bound condition (spec-audit consensus): if the transport decision
+       selects CLI envelope with arrays (a `tec.in.v1` schema change), a
+       `FORMAT_VERSION` bump is mandatory in the same atomic changeset
+4. [ ] Return to pilot: run the forward-built first batch through the real
+       submission path (unblocks "Pilot probe remediation" item 4 and
+       "Pilot course creation" item 3 submission step); remove the pilot
+       agent's workaround need
 
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)
 
