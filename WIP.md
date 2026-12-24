@@ -534,19 +534,40 @@ pass Council before code, per the boundary litmus.
        `store.jsonl` only — Ops F3); Professor-facing vocabulary appendix
        (rejected vs discarded + causes + committed-without-journal-entry
        concrete observable) bound into the ADR artifact
-3. [ ] Implementation Worker cycle(s) "material batch commit": new
+3. [x] Implementation Worker cycle(s) "material batch commit": new
        `technician/batch.py` (staging lifecycle + all-or-nothing commit over
        reused gate semantics); `journal.py` CRJ substrate (defer lifted per
        item 2 ruling — CRJ substrate + event inventory land SIMULTANEOUSLY
        with the primitive, per spec-audit consensus, capping the
        crash-and-replay ambiguity window); oracle tests per prior-phase
-       precedent — torn-batch
-       unreachable, auto-discard with cause-carrying `batch_discarded`, zero
-       FS growth on refusal, CRJ payload counts-only (injected-text leak
-       probe), replay-after-crash posture per §6 residual risk.
-       Bound condition (spec-audit consensus): if the transport decision
-       selects CLI envelope with arrays (a `tec.in.v1` schema change), a
-       `FORMAT_VERSION` bump is mandatory in the same atomic changeset
+       precedent — torn-batch unreachable, auto-discard with
+       cause-carrying `batch_discarded`, zero FS growth on refusal, CRJ
+       payload counts-only (injected-text leak probe), replay-after-crash
+       posture per §6 residual risk. Bound condition (spec-audit
+       consensus): if the transport decision selects CLI envelope with
+       arrays (a `tec.in.v1` schema change), a `FORMAT_VERSION` bump is
+       mandatory in the same atomic changeset — done 2026-12-24: cycle
+       `impl-run-2026-12-24T19-43-53-1` (roles qwen4-35b-a3b) GREEN
+       iteration 1; decision block `sess-tec-impl-batch-decisions`
+       realized verbatim — pure in-process API
+       (`submit_batch`/`commit_batch`/`discard_batch`/
+       `record_correction_round`/`sweep_abandoned`/`evaluate_checkpoint`),
+       no CLI/envelope/FORMAT_VERSION change (bound condition not
+       triggered); directory-location state with atomic rename +
+       refuse-on-target-exists; CRJ per-course chain in `journal.py`
+       (CrjChain over CjChain machinery, counts-only refuse-before-grow,
+       closed five kinds, no commit event); dedicated
+       `mat.round.checkpoint_unauthenticated` (operator tie-break);
+       sentinel config `pilot_placeholder` (cap 3 / 604800s / reneg 2);
+       fail-soft sweep; 52 new tests green, full suite 522 green.
+       Recorded deviation: checkpoint CRJ records written plain (no hash
+       linkage) to keep counts-only string leaves — tampered linkage still
+       verifies False (fail-closed preserved).
+ 3a. [ ] Follow-up wiring (outside cycle whitelist): piggyback
+       `sweep_abandoned` onto ordinary Technician invocations touching the
+       course authoring region (cli.py dispatch / gates entry points),
+       fail-soft per SUBJ-004; authoring-region course-end teardown reach
+       (CRJ chain + mat_* trees) per decision-block retention item
 4. [ ] Return to pilot: run the forward-built first batch through the real
        submission path (unblocks "Pilot probe remediation" item 4 and
        "Pilot course creation" item 3 submission step); remove the pilot

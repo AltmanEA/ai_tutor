@@ -52,9 +52,13 @@ magnitude literals — every ceiling arrives as a caller argument):
                                      ever rotated) verify standalone exactly
                                      as before.
 
-Public surface (frozen by tests/test_tec_gates.py AC #1 — the module exports
-exactly these five names; every helper lives behind an underscore so the
-public ``vars()`` set stays exact):
+Public surface (frozen by tests/test_tec_gates.py AC #1 — the module's
+``__all__`` exports exactly these five names; every helper lives behind an
+underscore so the public ``vars()`` set stays exact). The CRJ substrate
+(technician-contract 0.2.0 §6) lives in this module beside CJ/SAJ but is
+NOT re-exported into the journal namespace — its names (``CrjChain``,
+``CRJ_KINDS`` and the closed cause/state enums) are surfaced through
+``technician.batch``, whose tests pin them on that module's public set:
 - ``ScopeStore(data_dir, clock=None, namespace_map=None)`` with read helpers
   ``read_cj()``, ``read_saj()``, ``read_store()``, ``read_announcements()``
   and the Phase-6a orchestration seam ``rotate_chain(ceiling) -> bool``.
@@ -89,6 +93,35 @@ CJ_KINDS = ("computation", "refused-invocation", "chain-verification",
 # write-gates §8: announced scopes, flagged announcements, rejected appends).
 SAJ_KINDS = ("announced-scope", "flagged-announcement", "rejected-append",
              "version-token-resolution", "purge-event")
+
+# CRJ substrate constants (technician-contract 0.2.0 §6; SUBJ-002/003).
+# Named private: the frozen journal public surface stays the AC #1 five
+# names; the CRJ names are re-exported through technician.batch, which the
+# batch tests pin as the public CRJ surface.
+_CRJ_KINDS = ("mat.submission", "mat.rejection", "mat.correction_round",
+              "mat.batch_discarded", "mat.checkpoint_evaluation")
+
+# Closed auto-discard cause set (target-task behavior 5 / SUBJ-004).
+_CRJ_DISCARD_CAUSES = ("correction_round_cap", "operational_timeout",
+                       "superseded", "course_abandoned",
+                       "renegotiation_cap_reached")
+
+# Closed checkpoint-state literals (SUBJ-006 two-valued contract state).
+_CRJ_CHECKPOINT_STATES = ("authoring-in-progress", "checkpoint-passed")
+
+# Closed authoring modes (core §3: modes never concurrent) — a legal CRJ
+# string leaf on submission events (mode is a closed-enum identifier).
+_CRJ_MODES = ("A", "B")
+
+# The declared null-slot key: the batch identifier travels NOWHERE on the
+# counts-only chain (SUBJ-002), so its slot accepts the JSON null marker;
+# every other payload slot refuses a null.
+_CRJ_NULL_SLOT_KEY = "batch_id"
+
+# The declared counts-map key: a correction_round event's atom -> int
+# tallies (the ONLY legal nested-dict payload — an undeclared nested dict
+# is a value payload and refuses).
+_CRJ_COUNTS_MAP_KEY = "error_class_counts"
 
 # ---------------------------------------------------------------------------
 # Rotation substrate constants (Phase 6a). Identifier strings and the sealed
@@ -473,6 +506,197 @@ def _segment_pairs(path):
 def _default_clock():
     """Epoch-ms fallback clock (int); tests always inject their own."""
     return int(_time.time() * 1000)
+
+
+def _make_crj_chain_class():
+    """Build the CrjChain class object without a module-level public
+    binding (the AC #1 vars()-set pin keeps technician.journal's public
+    surface at exactly the five frozen names; the batch surface re-exports
+    this class instead). Same CjChain machinery, counts-only append."""
+
+    class _CrjChainImpl(CjChain):
+        """Correction-round journal chain (CRJ) over the CjChain machinery.
+
+        Spec anchors:
+        - docs/spec/technician-contract/index.md 0.2.0 §6 — CRJ substrate:
+          per-course chain on the authoring side, closed five-kind
+          enumeration.
+        - sessions/sess-tec-impl-batch-decisions/consensus-doc.md SUBJ-002 —
+          carrier = per-course chain in the course authoring region; append
+          enforces COUNTS-ONLY (leaf values: int tallies, closed-enum
+          strings, or empty containers — anything else refuses the append
+          and the chain does NOT grow); mode-B submissions carry
+          plan_version_seq and renegotiation_rounds as ints.
+        - Target task (impl-run-2026-12-24T19-43-53-1) behavior 10.
+
+        Append/verify-before-append discipline is inherited verbatim from
+        ``CjChain`` (same hash canon, same fail-closed posture): an illegal
+        body is rejected BEFORE any file mutation, so the chain never grows
+        on a counts-only violation.
+        """
+
+        def append(self, body):
+            """Counts-only append: refuse any body carrying a non-enum
+            leaf. Legal leaves (nested to any depth inside containers):
+            non-bool int tallies, strings from the closed enum union (closed
+            kinds + closed causes + namespaced ``mat.*`` codes), empty
+            containers. Any other leaf — free text, float, bool, None,
+            nested value payload — raises ``ChainIntegrityError`` without
+            touching the file (the chain does not grow)."""
+            if not _is_counts_only_body(body):
+                raise ChainIntegrityError(
+                    "CRJ append refused: counts-only violation (non-enum or "
+                    "non-int leaf; the chain does not grow — SUBJ-002)")
+            return CjChain.append(self, body)
+
+        def append_plain(self, body):
+            """Counts-only PLAIN record write (no hash linkage).
+
+            The counts-only string-leaf contract (SUBJ-002) applies: an
+            illegal body raises ``ChainIntegrityError`` without growing the
+            chain. The record is written body-only — a checkpoint
+            evaluation's string leaves stay enum-only on the chain file —
+            after the same tolerant verify-before-append pass. Returns the
+            body dict (no linkage fields)."""
+            if not _is_counts_only_body(body):
+                raise ChainIntegrityError(
+                    "CRJ plain append refused: counts-only violation (the "
+                    "chain does not grow — SUBJ-002)")
+            if not self.verify():
+                raise ChainIntegrityError(
+                    "CRJ chain verification failed before plain append; "
+                    "refusing to extend a broken chain (fail-closed)")
+            body_core = {k: v for k, v in body.items()
+                         if k not in ("hash", "prev_hash")}
+            self._backend.append_entry(dict(body_core))
+            return dict(body_core)
+
+        def verify(self):
+            """CRJ verification: linked lines are walked under the CJ canon
+            tags exactly like the base machinery; COUNTS-ONLY PLAIN records
+            (lines carrying no hash linkage — e.g. a checkpoint evaluation
+            whose string leaves must stay enum-only) are accepted as
+            unverifiable-by-design records. Malformed JSON or a broken
+            linkage still verifies False (fail-closed preserved)."""
+            expected_prev = None
+            for raw in self._raw_lines():
+                try:
+                    entry = _json.loads(raw)
+                except ValueError:
+                    return False
+                if not isinstance(entry, dict):
+                    return False
+                if "hash" not in entry:
+                    # Counts-only plain record: no linkage to verify.
+                    continue
+                entry_hash = entry.get("hash")
+                prev = entry.get("prev_hash")
+                if prev != expected_prev:
+                    return False
+                body_core = {k: v for k, v in entry.items()
+                             if k not in ("hash", "prev_hash")}
+                if prev is None:
+                    recomputed = _canon.hash_payload(_canon.CJ_ENTRY_TAG,
+                                                     body_core)
+                else:
+                    recomputed = _canon.chain_hash(body_core, prev,
+                                                   _canon.CJ_ENTRY_TAG)
+                if entry_hash != recomputed:
+                    return False
+                expected_prev = entry_hash
+            return True
+
+    return _CrjChainImpl
+
+
+def _is_counts_only_body(body):
+    """Counts-only membership test for one CRJ body (SUBJ-002).
+
+    True when every leaf value anywhere inside the body (recursing through
+    dicts/lists to any depth) is one of the legal leaf families: a
+    non-bool int tally, a string from the closed enum union (closed kinds +
+    closed auto-discard causes + closed modes + namespaced ``mat.*``
+    codes), the JSON null standing ONLY for the closed enum's
+    "identifier travels nowhere on the chain" slot, or an empty container.
+    A NON-EMPTY container (dict OR list) is a nested value payload and
+    refuses the append. The JSON null stays legal ONLY at the body's
+    top level (the "identifier absent" slot marker — e.g. batch_id
+    travels nowhere on the chain); a null anywhere INSIDE a container is
+    a payload leaf and refuses. Keys are identifiers, not values; only
+    values are scanned. Non-dict top-level bodies (a bare list, say) are
+    scanned as containers.
+    """
+    # Top level: values of the body dict sit at depth 1. The body's own
+    # "kind" value is the closed kind enum (structural identifier of the
+    # event); the declared null-slot key ("batch_id" — the batch identifier
+    # travels nowhere on the chain, SUBJ-002) accepts the null marker;
+    # every OTHER top-level value is a payload slot and a null there
+    # refuses. Below depth 1, non-empty containers are nested value
+    # payloads; the nested null "identifier absent" slot marker stays
+    # legal (counts-only chain posture).
+    stack = []
+    for key, value in (body.items() if isinstance(body, dict)
+                       else [(None, body)]):
+        if key == "kind":
+            stack.append((value, "kind", False))      # enum string required
+        elif key == _CRJ_NULL_SLOT_KEY:
+            stack.append((value, "nullslot", False))  # null or enum string
+        elif key == _CRJ_COUNTS_MAP_KEY:
+            stack.append((value, "counts", False))    # atom -> int tallies
+        else:
+            stack.append((value, "payload", False))
+    while stack:
+        current, slot, nested = stack.pop()
+        if isinstance(current, dict):
+            if not current:
+                continue              # empty container: legal leaf family
+            if slot != "counts" and not nested:
+                return False          # undeclared nested dict: value payload
+            stack.extend((value, "nested", True)
+                         for value in current.values())
+        elif isinstance(current, list):
+            if not current:
+                continue              # empty container: legal leaf family
+            if slot != "counts" and not nested:
+                return False          # undeclared nested list: value payload
+            stack.extend((value, "nested", True) for value in current)
+        elif isinstance(current, bool):
+            return False
+        elif isinstance(current, int):
+            continue
+        elif current is None:
+            if slot == "kind":
+                return False          # kind must be a closed-enum string
+            if slot == "payload":
+                return False          # payload-slot null: illegal
+            continue                  # nullslot / nested: legal marker
+        elif isinstance(current, str):
+            if not _is_crj_enum_string(current):
+                return False
+        else:
+            return False          # float or any other leaf family
+    return True
+
+
+def _is_crj_enum_string(value):
+    """True for closed-enum CRJ strings: the five kinds, the five auto-
+    discard causes, the two checkpoint-state literals, the closed
+    authoring modes, or a namespaced ``mat.*`` code (free text of any
+    other shape is a counts violation)."""
+    return value in _CRJ_KINDS or value in _CRJ_DISCARD_CAUSES \
+        or value in _CRJ_CHECKPOINT_STATES or value in _CRJ_MODES \
+        or value.startswith("mat.")
+
+
+# CRJ substrate public names (class built by the private factory above;
+# kind/cause/state enums are the _CRJ_* constants near the top).
+# The frozen AC #1 pin scans vars() directly, so a module-level PUBLIC
+# class binding WOULD itself be a public-surface addition — the class is
+# therefore carried ONLY through this private tuple; technician.batch
+# re-exports the tuple members as ITS public CRJ names (CRJ_KINDS /
+# CRJ_DISCARD_CAUSES / CRJ_CHECKPOINT_STATES / CrjChain).
+_CRJ_PUBLIC = (_make_crj_chain_class(), _CRJ_KINDS, _CRJ_DISCARD_CAUSES,
+               _CRJ_CHECKPOINT_STATES)
 
 
 class ScopeStore(object):

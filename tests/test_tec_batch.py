@@ -1,0 +1,1172 @@
+"""Behavioral tests for the material batch-commit primitive (technician/batch.py
++ the CRJ substrate additions in technician/journal.py).
+
+Spec anchors (binding for this suite):
+- Target task (impl-run-2026-12-24T19-43-53-1) §"Binding API" + §"Behaviors"
+  (11 items) — the contract implemented against.
+- sessions/sess-tec-impl-batch-decisions/consensus-doc.md SUBJ-001…SUBJ-006
+  (transport = option (c) pure in-process API; CRJ carrier per-course;
+  ordering directory-rename-first; counts-only enforcement; dedicated
+  mat.round.checkpoint_unauthenticated; sentinel config posture).
+- docs/spec/material-authoring-contract/index.md §2–§6 and
+  docs/spec/technician-contract/index.md 0.2.0 §6 (CRJ substrate, namespace
+  registration) as normative context.
+
+Import convention: every name imports from `technician.batch` at module
+import time; against the pre-implementation tree this suite fails with
+ModuleNotFoundError — the expected red baseline (anti-reversed-TDD). The
+`tests` package is a plain directory (unittest discovery namespace), so no
+__init__.py shim is created here.
+
+CrjChain / CRJ_KINDS are expected on the technician.batch surface: the
+frozen tests/test_tec_gates.py surface test pins technician.journal's PUBLIC
+namespace to exactly the five pre-existing names, and that suite is
+read-only here — so the CRJ additions must re-export through batch.py to
+keep the regression green (target task: "must not alter existing CjChain/SAJ
+behavior or existing tests' expectations").
+
+Behavior coverage map (target-task §Behaviors):
+  1  submit accepted            -> SubmitAcceptTest
+  2  submit refused             -> SubmitRefusalTest
+  3  supersession               -> SupersessionTest
+  4  commit (incl. fail-closed) -> CommitTest
+  5  discard / closed causes    -> DiscardTest (+ SweepTest causes)
+  6  correction rounds          -> CorrectionRoundTest
+  7  sweep (fail-soft)          -> SweepTest
+  8  checkpoint                 -> CheckpointTest
+  9  config / sentinels         -> ConfigValidationTest
+ 10  CRJ substrate              -> CrjSubstrateTest
+ 11  consumer blindness         -> ConsumerBlindnessSurfaceTest
+plus the acceptance leak probe -> LeakProbeTest.
+"""
+import json
+import os
+import tempfile
+import unittest
+import uuid
+from datetime import datetime, timedelta
+
+# Existing surface must stay green (regression anchor for the CRJ additions).
+from technician.journal import CjChain
+
+# New surface — absent before implementation (expected red baseline).
+from technician.batch import (CRJ_KINDS, CrjChain, commit_batch,
+                              discard_batch, evaluate_checkpoint,
+                              record_correction_round, submit_batch,
+                              sweep_abandoned, validate_batch_config)
+
+# ---------------------------------------------------------------------------
+# Deterministic time (role prompt: constant datetimes injected via now=;
+# sleeping is forbidden).
+# ---------------------------------------------------------------------------
+
+NOW = datetime(2026, 1, 1, 12, 0, 0)
+LATER = NOW + timedelta(hours=1)
+T_PLUS_50S = NOW + timedelta(seconds=50)
+T_PLUS_150S = NOW + timedelta(seconds=150)
+T_PLUS_604799S = NOW + timedelta(seconds=604799)
+T_PLUS_604801S = NOW + timedelta(seconds=604801)
+
+# Closed auto-discard cause set (target-task behavior 5).
+CLOSED_CAUSES = ("correction_round_cap", "operational_timeout", "superseded",
+                 "course_abandoned", "renegotiation_cap_reached")
+
+# Documented pilot values for the "pilot_placeholder" sentinel (behavior 9).
+PILOT_ROUND_CAP = 3
+PILOT_TIMEOUT_SECONDS = 604800
+
+SENTINEL = "pilot_placeholder"
+
+COURSE = "course-batch-1"
+
+
+# ---------------------------------------------------------------------------
+# Material fixtures — valid documents in the technician.material format.
+# ---------------------------------------------------------------------------
+
+FRONTMATTER_OK = "---\nformat_version: 1.0.0\n---\n"
+TOPIC_HEADER = "# Тема курса\n\n## Сегмент\n\n"
+DEF_ALPHA = "**Алгебра** — наука о структурах и операциях над ними.\n"
+DEF_BETA = "**Геометрия** — наука о пространствах и формах.\n"
+
+VALID_DOC_1 = FRONTMATTER_OK + TOPIC_HEADER + DEF_ALPHA
+VALID_DOC_2 = FRONTMATTER_OK + TOPIC_HEADER + DEF_BETA
+
+# Syntactically invalid material (no frontmatter) — refusal paths.
+BAD_DOC = "Это просто текст без frontmatter и темы.\n"
+
+# Leak-probe token planted in material body text (must never reach the CRJ).
+LEAK_PROBE_TOKEN = "LEAKPROBE-UNIQUE-TOKEN-9931"
+PROBE_DOC = (FRONTMATTER_OK + TOPIC_HEADER
+             + "**Функция** — %s описание внутри тела материала.\n"
+             % LEAK_PROBE_TOKEN)
+
+
+def make_contents(mode="A", files=None, atoms=None, provenance=None,
+                  plan_version_seq=None, renegotiation_rounds=None):
+    """Build a contents dict per the binding API contract.
+
+    ``atoms`` is a list of atom identifier strings; ``provenance`` maps each
+    atom id to its blocking set {source_identity, foreign_link_disposition}
+    (mode B requires the full set for every atom).
+    """
+    if files is None:
+        files = {"lecture.md": VALID_DOC_1}
+    if atoms is None:
+        atoms = ["atom-alpha", "atom-beta"]
+    contents = {"mode": mode, "files": files, "atoms": atoms}
+    if mode == "B":
+        if provenance is None:
+            provenance = full_provenance(atoms)
+        contents["provenance"] = provenance
+        if plan_version_seq is not None:
+            contents["plan_version_seq"] = plan_version_seq
+        if renegotiation_rounds is not None:
+            contents["renegotiation_rounds"] = renegotiation_rounds
+    return contents
+
+
+def full_provenance(atoms):
+    """Complete blocking provenance set: every atom gets a legal entry."""
+    return {atom_id: {"source_identity": "source-%s" % atom_id,
+                      "foreign_link_disposition": "linked"}
+            for atom_id in atoms}
+
+
+def make_config(cap=2, timeout=3600, reneg=2):
+    """Flat config dict with the three recognized mat.batch.* keys."""
+    return {"mat.batch.correction_round_cap": cap,
+            "mat.batch.operational_timeout_seconds": timeout,
+            "mat.batch.renegotiation_cap": reneg}
+
+
+# ---------------------------------------------------------------------------
+# Filesystem / CRJ inspection helpers (behavior-level only).
+# ---------------------------------------------------------------------------
+
+_MISSING = object()
+
+
+def read_json(path):
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def read_bytes(path):
+    if not os.path.exists(path):
+        return None
+    with open(path, "rb") as fh:
+        return fh.read()
+
+
+def crj_file(region):
+    """Locate the per-course CRJ chain file inside the region.
+
+    The target task names it ``crj.jsonl``; the binding decision allows
+    ``crj-<course_id>.jsonl`` as well, so fall back to a crj* glob.
+    """
+    exact = os.path.join(region, "crj.jsonl")
+    if os.path.exists(exact):
+        return exact
+    import glob
+    candidates = sorted(glob.glob(os.path.join(region, "crj*.jsonl")))
+    return candidates[0] if candidates else exact
+
+
+def crj_entries(region):
+    path = crj_file(region)
+    if not os.path.exists(path):
+        return []
+    entries = []
+    with open(path, encoding="utf-8") as fh:
+        for raw in fh:
+            stripped = raw.strip()
+            if stripped:
+                entries.append(json.loads(stripped))
+    return entries
+
+
+def crj_kinds(region):
+    return [entry.get("kind") for entry in crj_entries(region)]
+
+
+def subtree_ids(region, subtree):
+    """Batch directory names present under one of mat_staging|mat_committed|
+    mat_discarded ([] when the subtree is absent or empty)."""
+    root = os.path.join(region, "mat_%s" % subtree)
+    if not os.path.isdir(root):
+        return []
+    return sorted(entry.name for entry in os.scandir(root) if entry.is_dir())
+
+
+def batch_dir(region, subtree, batch_id):
+    return os.path.join(region, "mat_%s" % subtree, batch_id)
+
+
+def read_meta(region, subtree, batch_id):
+    return read_json(os.path.join(batch_dir(region, subtree, batch_id),
+                                  "meta.json"))
+
+
+def region_tree(region):
+    """Full byte snapshot: every file under the region plus the directory set.
+    Used for zero-side-effect / zero-FS-change assertions."""
+    files = {}
+    dirs = set()
+    for root, dirnames, filenames in os.walk(region):
+        for name in dirnames:
+            dirs.add(os.path.relpath(os.path.join(root, name), region))
+        for name in filenames:
+            path = os.path.join(root, name)
+            rel = os.path.relpath(path, region)
+            files[rel] = read_bytes(path)
+    return {"dirs": sorted(dirs), "files": files}
+
+
+def iter_strings(obj):
+    """Yield every string value nested anywhere in a parsed JSON structure."""
+    if isinstance(obj, dict):
+        for value in obj.values():
+            yield from iter_strings(value)
+    elif isinstance(obj, list):
+        for value in obj:
+            yield from iter_strings(value)
+    elif isinstance(obj, str):
+        yield obj
+
+
+def find_key(obj, key):
+    """Recursively locate ``key`` inside nested dicts; _MISSING when absent."""
+    if isinstance(obj, dict):
+        if key in obj:
+            return obj[key]
+        for value in obj.values():
+            found = find_key(value, key)
+            if found is not _MISSING:
+                return found
+    return _MISSING
+
+
+def parse_iso_ts(value):
+    """Parse an ISO timestamp string (tolerating a trailing Z); None on fail."""
+    if not isinstance(value, str):
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+# ---------------------------------------------------------------------------
+# Base fixture: fresh TemporaryDirectory region per test.
+# ---------------------------------------------------------------------------
+
+class BatchTestCase(unittest.TestCase):
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="tec-batch-")
+        self.addCleanup(self.tmp.cleanup)
+        self.region = self.tmp.name
+
+    # -- convenience -------------------------------------------------------
+
+    def submit_ok(self, contents=None, config=None, now=NOW):
+        result = submit_batch(self.region, COURSE,
+                              contents if contents is not None
+                              else make_contents(),
+                              config if config is not None else make_config(),
+                              now=now)
+        self.assertEqual(result["result"], "accepted")
+        self.assertIn("batch_id", result)
+        return result["batch_id"]
+
+    def submit_mode_b(self, **kwargs):
+        kwargs.setdefault("plan_version_seq", 7)
+        kwargs.setdefault("renegotiation_rounds", 1)
+        return self.submit_ok(make_contents(mode="B", **kwargs))
+
+    def commit_ok(self, batch_id, config=None):
+        return commit_batch(self.region, COURSE, batch_id,
+                            config if config is not None else make_config(),
+                            now=NOW)
+
+
+# ---------------------------------------------------------------------------
+# Behavior 1 — submit_batch accepted.
+# ---------------------------------------------------------------------------
+
+class SubmitAcceptTest(BatchTestCase):
+
+    def test_accepted_submit_stages_batch_and_returns_uuid4_id(self):
+        contents = make_contents(files={"lecture.md": VALID_DOC_1,
+                                        "second.md": VALID_DOC_2})
+        batch_id = self.submit_ok(contents)
+        # batch_id is a UUID v4 (SUBJ-003).
+        parsed = uuid.UUID(batch_id)
+        self.assertEqual(parsed.version, 4,
+                         "batch_id must be a UUID v4")
+        # Material files land at their relative paths inside the staging dir.
+        staged = batch_dir(self.region, "staging", batch_id)
+        self.assertTrue(os.path.isdir(staged))
+        self.assertTrue(os.path.isfile(os.path.join(staged, "lecture.md")))
+        self.assertTrue(os.path.isfile(os.path.join(staged, "second.md")))
+        with open(os.path.join(staged, "lecture.md"), encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), VALID_DOC_1)
+        # meta.json: state "submitted", mode, ISO submitted_at.
+        meta = read_meta(self.region, "staging", batch_id)
+        self.assertIsInstance(meta, dict)
+        self.assertEqual(meta.get("state"), "submitted")
+        self.assertEqual(meta.get("mode"), "A")
+        submitted_at = parse_iso_ts(meta.get("submitted_at"))
+        self.assertIsNotNone(
+            submitted_at,
+            "meta.json submitted_at must be an ISO timestamp, got %r"
+            % (meta.get("submitted_at"),))
+        # CRJ: exactly one mat.submission event for the accepted submit.
+        kinds = crj_kinds(self.region)
+        self.assertEqual(kinds.count("mat.submission"), 1)
+
+    def test_mode_b_submission_event_carries_integer_counters(self):
+        self.submit_mode_b(plan_version_seq=7, renegotiation_rounds=1)
+        submissions = [entry for entry in crj_entries(self.region)
+                       if entry.get("kind") == "mat.submission"]
+        self.assertTrue(submissions)
+        seq = find_key(submissions[-1], "plan_version_seq")
+        rounds = find_key(submissions[-1], "renegotiation_rounds")
+        self.assertIsInstance(seq, int,
+                              "mode-B submission must carry plan_version_seq "
+                              "as an int")
+        self.assertIsInstance(rounds, int,
+                              "mode-B submission must carry "
+                              "renegotiation_rounds as an int")
+        self.assertNotIsInstance(seq, bool)
+        self.assertNotIsInstance(rounds, bool)
+        self.assertEqual(seq, 7)
+        self.assertEqual(rounds, 1)
+
+    def test_mode_b_full_provenance_is_accepted(self):
+        atoms = ["atom-alpha", "atom-beta"]
+        batch_id = self.submit_ok(make_contents(
+            mode="B", atoms=atoms, provenance=full_provenance(atoms)))
+        self.assertIn(batch_id, subtree_ids(self.region, "staging"))
+
+
+# ---------------------------------------------------------------------------
+# Behavior 2 — submit_batch refused (pre-validation before any FS mutation).
+# ---------------------------------------------------------------------------
+
+class SubmitRefusalTest(BatchTestCase):
+
+    def assert_refusal_shape(self, result, exact_code=None):
+        self.assertEqual(result.get("result"), "refused")
+        code = result.get("code")
+        self.assertIsInstance(code, str)
+        self.assertTrue(code.startswith("mat.round."),
+                        "refusal code must be namespaced mat.round.*, got %r"
+                        % (code,))
+        if exact_code is not None:
+            self.assertEqual(code, exact_code)
+
+    def test_invalid_material_refused_with_zero_staging_creation(self):
+        contents = make_contents(files={"broken.md": BAD_DOC})
+        before = region_tree(self.region)
+        result = submit_batch(self.region, COURSE, contents, make_config(),
+                              now=NOW)
+        self.assert_refusal_shape(result)
+        # ZERO staging dir creation: no batch directory appeared anywhere.
+        self.assertEqual(subtree_ids(self.region, "staging"), [])
+        self.assertEqual(subtree_ids(self.region, "discarded"), [])
+        self.assertEqual(subtree_ids(self.region, "committed"), [])
+        # A mat.rejection CRJ event was journaled with the namespaced code.
+        self.assertIn("mat.rejection", crj_kinds(self.region))
+        entry = [e for e in crj_entries(self.region)
+                 if e.get("kind") == "mat.rejection"][-1]
+        codes = [v for v in iter_strings(entry) if v.startswith("mat.round.")]
+        self.assertTrue(codes,
+                        "rejection event must carry a mat.round.* code value")
+        # No filesystem mutation beyond the CRJ chain itself.
+        after = region_tree(self.region)
+        self.assertEqual(after["dirs"], before["dirs"])
+        self.assertEqual(sorted(f for f in after["files"]),
+                         ["crj.jsonl"],
+                         "only the CRJ chain may grow on refusal")
+
+    def test_mode_b_missing_provenance_entry_refuses_whole_batch(self):
+        atoms = ["atom-alpha", "atom-beta"]
+        provenance = full_provenance(atoms)
+        del provenance["atom-beta"]          # one atom uncovered
+        result = submit_batch(self.region, COURSE,
+                              make_contents(mode="B", atoms=atoms,
+                                            provenance=provenance),
+                              make_config(), now=NOW)
+        self.assert_refusal_shape(result,
+                                  exact_code="mat.round.provenance-missing")
+        self.assertEqual(subtree_ids(self.region, "staging"), [])
+
+    def test_mode_b_empty_provenance_refuses(self):
+        atoms = ["atom-alpha"]
+        result = submit_batch(self.region, COURSE,
+                              make_contents(mode="B", atoms=atoms,
+                                            provenance={}),
+                              make_config(), now=NOW)
+        self.assert_refusal_shape(result,
+                                  exact_code="mat.round.provenance-missing")
+        self.assertEqual(subtree_ids(self.region, "staging"), [])
+
+    def test_mode_b_illegal_disposition_refuses(self):
+        atoms = ["atom-alpha"]
+        provenance = full_provenance(atoms)
+        provenance["atom-alpha"]["foreign_link_disposition"] = "maybe"
+        result = submit_batch(self.region, COURSE,
+                              make_contents(mode="B", atoms=atoms,
+                                            provenance=provenance),
+                              make_config(), now=NOW)
+        self.assert_refusal_shape(result)
+        self.assertEqual(subtree_ids(self.region, "staging"), [])
+
+    def test_refused_submit_never_partial(self):
+        # A mixed batch (one valid + one invalid file) never partially stages.
+        contents = make_contents(files={"good.md": VALID_DOC_1,
+                                        "bad.md": BAD_DOC})
+        result = submit_batch(self.region, COURSE, contents, make_config(),
+                              now=NOW)
+        self.assert_refusal_shape(result)
+        self.assertEqual(subtree_ids(self.region, "staging"), [])
+        self.assertEqual(subtree_ids(self.region, "committed"), [])
+
+
+# ---------------------------------------------------------------------------
+# Behavior 3 — supersession (at most one staged batch; committed never moved).
+# ---------------------------------------------------------------------------
+
+class SupersessionTest(BatchTestCase):
+
+    def test_submit_supersedes_staged_predecessor(self):
+        old_id = self.submit_ok()
+        result = submit_batch(self.region, COURSE, make_contents(),
+                              make_config(), now=LATER)
+        self.assertEqual(result["result"], "accepted")
+        new_id = result["batch_id"]
+        self.assertNotEqual(old_id, new_id)
+        # Predecessor moved to mat_discarded with cause "superseded".
+        self.assertEqual(subtree_ids(self.region, "staging"), [new_id])
+        self.assertEqual(subtree_ids(self.region, "discarded"), [old_id])
+        self.assertEqual(subtree_ids(self.region, "committed"), [])
+        # CRJ: batch_discarded(cause superseded) precedes the new submission.
+        kinds = crj_kinds(self.region)
+        self.assertIn("mat.batch_discarded", kinds)
+        self.assertIn("mat.submission", kinds)
+        discarded_at = [i for i, k in enumerate(kinds)
+                        if k == "mat.batch_discarded"]
+        submission_at = len(kinds) - 1 - kinds[::-1].index("mat.submission")
+        self.assertLess(discarded_at[-1], submission_at,
+                        "predecessor discard is journaled BEFORE the new "
+                        "batch stages")
+        # The discard event carries the cause "superseded".
+        entry = crj_entries(self.region)[discarded_at[-1]]
+        self.assertIn("superseded", list(iter_strings(entry)))
+
+    def test_committed_batch_is_never_superseded(self):
+        committed_id = self.submit_ok()
+        self.commit_ok(committed_id)
+        self.assertIn(committed_id, subtree_ids(self.region, "committed"))
+        # A fresh submission stages normally; the committed batch stays put.
+        new_id = self.submit_ok(now=LATER)
+        self.assertEqual(subtree_ids(self.region, "staging"), [new_id])
+        self.assertEqual(subtree_ids(self.region, "committed"),
+                         [committed_id])
+        self.assertEqual(subtree_ids(self.region, "discarded"), [],
+                         "a committed batch is NEVER superseded/discarded")
+
+
+# ---------------------------------------------------------------------------
+# Behavior 4 — commit_batch (single atomic rename; fail-closed branches).
+# ---------------------------------------------------------------------------
+
+class CommitTest(BatchTestCase):
+
+    def test_commit_moves_whole_batch_dir_to_committed(self):
+        batch_id = self.submit_ok(
+            make_contents(files={"a.md": VALID_DOC_1, "b.md": VALID_DOC_2}))
+        self.commit_ok(batch_id)
+        self.assertEqual(subtree_ids(self.region, "staging"), [])
+        self.assertIn(batch_id, subtree_ids(self.region, "committed"))
+        # Torn partial commit unobservable: the committed dir is WHOLE —
+        # every material file plus meta.json landed together.
+        committed = batch_dir(self.region, "committed", batch_id)
+        self.assertTrue(os.path.isfile(os.path.join(committed, "a.md")))
+        self.assertTrue(os.path.isfile(os.path.join(committed, "b.md")))
+        self.assertTrue(os.path.isfile(os.path.join(committed, "meta.json")))
+
+    def test_commit_missing_batch_refused_batch_not_found(self):
+        self.submit_ok()
+        result = commit_batch(self.region, COURSE,
+                              "00000000-0000-4000-8000-000000000000",
+                              make_config(), now=NOW)
+        self.assertEqual(result.get("result"), "refused")
+        self.assertEqual(result.get("code"), "mat.round.batch-not-found")
+        # Zero FS change: the staged batch is untouched.
+        self.assertEqual(len(subtree_ids(self.region, "staging")), 1)
+
+    def test_commit_already_committed_batch_refused_batch_not_found(self):
+        batch_id = self.submit_ok()
+        self.commit_ok(batch_id)
+        result = commit_batch(self.region, COURSE, batch_id, make_config(),
+                              now=LATER)
+        self.assertEqual(result.get("result"), "refused")
+        self.assertEqual(result.get("code"), "mat.round.batch-not-found")
+        self.assertEqual(subtree_ids(self.region, "committed"), [batch_id])
+
+    def test_commit_revalidation_failure_refuses_staging_untouched(self):
+        batch_id = self.submit_ok()
+        # Corrupt the staged material AFTER submission; the commit gate
+        # re-validates before the rename.
+        staged_file = os.path.join(batch_dir(self.region, "staging", batch_id),
+                                   "lecture.md")
+        with open(staged_file, "w", encoding="utf-8") as fh:
+            fh.write(BAD_DOC)
+        before = region_tree(self.region)
+        result = commit_batch(self.region, COURSE, batch_id, make_config(),
+                              now=NOW)
+        self.assertEqual(result.get("result"), "refused")
+        self.assertTrue(str(result.get("code", "")).startswith("mat.round."))
+        self.assertEqual(subtree_ids(self.region, "staging"), [batch_id],
+                         "refused commit leaves the batch in staging")
+        after = region_tree(self.region)
+        self.assertEqual(after["dirs"], before["dirs"])
+        self.assertEqual(after["files"], before["files"],
+                         "refused commit writes no CRJ entry and changes "
+                         "nothing else")
+
+    def test_commit_rename_target_exists_refuses_fail_closed(self):
+        batch_id = self.submit_ok()
+        # Plant the rename target BEFORE the commit (id known after submit).
+        target = batch_dir(self.region, "committed", batch_id)
+        os.makedirs(target)
+        with open(os.path.join(target, "stale.txt"), "w",
+                  encoding="utf-8") as fh:
+            fh.write("planted stale content")
+        result = commit_batch(self.region, COURSE, batch_id, make_config(),
+                              now=NOW)
+        self.assertEqual(result.get("result"), "refused")
+        self.assertEqual(result.get("code"),
+                         "mat.round.commit-target-exists")
+        # Fail-closed: never overwrite — the planted target stays intact.
+        self.assertEqual(read_bytes(os.path.join(target, "stale.txt")),
+                         b"planted stale content")
+        # Staging untouched: the batch is still staged.
+        self.assertEqual(subtree_ids(self.region, "staging"), [batch_id])
+
+    def test_commit_writes_no_crj_entry_directory_is_the_record(self):
+        batch_id = self.submit_ok()
+        before_entries = crj_entries(self.region)
+        self.commit_ok(batch_id)
+        after_entries = crj_entries(self.region)
+        self.assertEqual(after_entries, before_entries,
+                         "commit itself writes NO CRJ entry (five-class "
+                         "enumeration is closed; the directory IS the record)")
+        self.assertNotIn("mat.batch_committed", CRJ_KINDS,
+                         "no sixth 'batch_committed' kind exists")
+
+
+# ---------------------------------------------------------------------------
+# Behavior 5 — discard_batch (explicit discard + closed cause set).
+# ---------------------------------------------------------------------------
+
+class DiscardTest(BatchTestCase):
+
+    def test_explicit_discard_moves_batch_and_journals_cause(self):
+        batch_id = self.submit_ok()
+        discard_batch(self.region, COURSE, batch_id, "course_abandoned",
+                      None, now=NOW)
+        self.assertEqual(subtree_ids(self.region, "staging"), [])
+        self.assertEqual(subtree_ids(self.region, "discarded"), [batch_id])
+        events = [e for e in crj_entries(self.region)
+                  if e.get("kind") == "mat.batch_discarded"]
+        self.assertEqual(len(events), 1)
+        self.assertIn("course_abandoned", list(iter_strings(events[0])))
+
+    def test_every_closed_cause_is_accepted(self):
+        # Each cause of the closed set drives a clean discard.
+        for cause in CLOSED_CAUSES:
+            with self.subTest(cause=cause):
+                tmp = tempfile.TemporaryDirectory(prefix="tec-batch-cause-")
+                self.addCleanup(tmp.cleanup)
+                region = tmp.name
+                batch_id = submit_batch(region, COURSE, make_contents(),
+                                        make_config(), now=NOW)["batch_id"]
+                discard_batch(region, COURSE, batch_id, cause, None, now=NOW)
+                self.assertEqual(subtree_ids(region, "staging"), [])
+                self.assertEqual(subtree_ids(region, "discarded"), [batch_id])
+                events = [e for e in crj_entries(region)
+                          if e.get("kind") == "mat.batch_discarded"]
+                self.assertEqual(len(events), 1)
+                self.assertIn(cause, list(iter_strings(events[0])))
+
+    def test_unknown_cause_refused_zero_fs_change(self):
+        batch_id = self.submit_ok()
+        before = region_tree(self.region)
+        result = discard_batch(self.region, COURSE, batch_id,
+                               "not-a-cause", make_config(), now=NOW)
+        self.assertEqual(result.get("result"), "refused")
+        self.assertTrue(str(result.get("code", "")).startswith("mat.round."),
+                        "unknown-cause refusal stays under mat.round.*")
+        after = region_tree(self.region)
+        self.assertEqual(after, before,
+                         "refused discard changes ZERO filesystem state "
+                         "(no CRJ entry either)")
+
+    def test_discarding_committed_batch_refused_zero_change(self):
+        batch_id = self.submit_ok()
+        self.commit_ok(batch_id)
+        before = region_tree(self.region)
+        result = discard_batch(self.region, COURSE, batch_id,
+                               "course_abandoned", None, now=NOW)
+        self.assertEqual(result.get("result"), "refused")
+        after = region_tree(self.region)
+        self.assertEqual(after, before,
+                         "discarding a committed batch: zero FS change")
+
+    def test_discarding_absent_batch_refused_zero_change(self):
+        before = region_tree(self.region)
+        result = discard_batch(self.region, COURSE,
+                               "00000000-0000-4000-8000-000000000000",
+                               "course_abandoned", None, now=NOW)
+        self.assertEqual(result.get("result"), "refused")
+        after = region_tree(self.region)
+        self.assertEqual(after, before,
+                         "discarding an absent batch: zero FS change")
+
+
+# ---------------------------------------------------------------------------
+# Behavior 6 — record_correction_round.
+# ---------------------------------------------------------------------------
+
+class CorrectionRoundTest(BatchTestCase):
+
+    def test_record_round_appends_counts_event_and_updates_meta(self):
+        batch_id = self.submit_ok()
+        meta_before = read_meta(self.region, "staging", batch_id)
+        counts = {"atom-alpha": 2, "atom-beta": 1}
+        record_correction_round(self.region, COURSE, batch_id, counts,
+                                make_config(cap=5), now=NOW)
+        # CRJ: a mat.correction_round event carrying the atom→int tallies.
+        events = [e for e in crj_entries(self.region)
+                  if e.get("kind") == "mat.correction_round"]
+        self.assertEqual(len(events), 1)
+        stored = find_key(events[0], "error_class_counts")
+        self.assertIsNot(stored, _MISSING,
+                         "correction_round event carries error_class_counts")
+        self.assertIsInstance(stored, dict)
+        self.assertEqual(stored, counts)
+        for value in stored.values():
+            self.assertIsInstance(value, int,
+                                  "error_class_counts values are int tallies")
+            self.assertNotIsInstance(value, bool)
+        # meta.json: state flips to "in-rounds", a counter incremented.
+        meta_after = read_meta(self.region, "staging", batch_id)
+        self.assertEqual(meta_after.get("state"), "in-rounds")
+        self._assert_counter_incremented(meta_before, meta_after)
+
+    def test_round_cap_one_discards_immediately(self):
+        batch_id = self.submit_ok()
+        record_correction_round(self.region, COURSE, batch_id,
+                                {"atom-alpha": 1}, make_config(cap=1),
+                                now=NOW)
+        self.assertEqual(subtree_ids(self.region, "staging"), [],
+                         "rounds >= cap auto-discards with cause "
+                         "correction_round_cap")
+        self.assertEqual(subtree_ids(self.region, "discarded"), [batch_id])
+        events = [e for e in crj_entries(self.region)
+                  if e.get("kind") == "mat.batch_discarded"]
+        self.assertEqual(len(events), 1)
+        self.assertIn("correction_round_cap", list(iter_strings(events[0])))
+
+    def test_sentinel_round_cap_fires_at_pilot_value_three(self):
+        batch_id = self.submit_ok()
+        config = make_config(cap=SENTINEL)
+        # Rounds below the pilot cap: the batch stays staged.
+        for _ in range(PILOT_ROUND_CAP - 1):
+            record_correction_round(self.region, COURSE, batch_id,
+                                    {"atom-alpha": 1}, config, now=NOW)
+        self.assertEqual(subtree_ids(self.region, "staging"), [batch_id],
+                         "below the sentinel pilot cap the batch stays staged")
+        # Round 3 (= pilot cap): the bound fires exactly at the documented
+        # pilot value, never earlier.
+        record_correction_round(self.region, COURSE, batch_id,
+                                {"atom-alpha": 1}, config, now=NOW)
+        self.assertEqual(subtree_ids(self.region, "staging"), [])
+        self.assertEqual(subtree_ids(self.region, "discarded"), [batch_id])
+        events = [e for e in crj_entries(self.region)
+                  if e.get("kind") == "mat.batch_discarded"]
+        self.assertEqual(len(events), 1)
+        self.assertIn("correction_round_cap", list(iter_strings(events[0])))
+
+    def test_integer_cap_overrides_sentinel_semantics(self):
+        # cap=1 discards at the FIRST round (integer override of the
+        # sentinel's pilot value 3).
+        batch_id = self.submit_ok()
+        record_correction_round(self.region, COURSE, batch_id,
+                                {"atom-alpha": 1}, make_config(cap=1),
+                                now=NOW)
+        self.assertEqual(subtree_ids(self.region, "discarded"), [batch_id])
+
+    def _assert_counter_incremented(self, meta_before, meta_after):
+        increased = any(
+            isinstance(before, int) and not isinstance(before, bool)
+            and isinstance(meta_after.get(key), int)
+            and not isinstance(meta_after.get(key), bool)
+            and meta_after[key] > before
+            for key, before in meta_before.items())
+        self.assertTrue(increased,
+                        "record_correction_round must increment a counter "
+                        "in meta.json (rounds counter)")
+
+
+# ---------------------------------------------------------------------------
+# Behavior 7 — sweep_abandoned (lazy piggyback, fail-soft).
+# ---------------------------------------------------------------------------
+
+class SweepTest(BatchTestCase):
+
+    def test_clean_region_sweeps_to_empty_list(self):
+        self.assertEqual(
+            sweep_abandoned(self.region, COURSE, make_config(), now=NOW), [])
+
+    def test_absent_staging_subtree_sweeps_to_empty_list(self):
+        self.assertEqual(
+            sweep_abandoned(self.region, COURSE, make_config(), now=NOW), [])
+
+    def test_timeout_discards_aged_batches_with_cause(self):
+        batch_id = self.submit_ok()
+        # Age 0: fresh batch survives.
+        self.assertEqual(
+            sweep_abandoned(self.region, COURSE, make_config(timeout=100),
+                            now=NOW), [])
+        self.assertEqual(subtree_ids(self.region, "staging"), [batch_id])
+        # Age 50s < timeout 100: still survives.
+        self.assertEqual(
+            sweep_abandoned(self.region, COURSE, make_config(timeout=100),
+                            now=T_PLUS_50S), [])
+        # Age 150s > timeout: discarded with cause operational_timeout.
+        result = sweep_abandoned(self.region, COURSE,
+                                 make_config(timeout=100), now=T_PLUS_150S)
+        self.assertIsInstance(result, list)
+        self.assertEqual(result, [(batch_id, "operational_timeout")])
+        self.assertEqual(subtree_ids(self.region, "staging"), [])
+        self.assertEqual(subtree_ids(self.region, "discarded"), [batch_id])
+        events = [e for e in crj_entries(self.region)
+                  if e.get("kind") == "mat.batch_discarded"]
+        self.assertEqual(len(events), 1)
+        self.assertIn("operational_timeout", list(iter_strings(events[0])))
+
+    def test_sentinel_timeout_fires_at_documented_pilot_value(self):
+        batch_id = self.submit_ok()
+        config = make_config(timeout=SENTINEL)
+        # Just under the pilot timeout (604800 s): survives.
+        self.assertEqual(
+            sweep_abandoned(self.region, COURSE, config, now=T_PLUS_604799S),
+            [])
+        self.assertEqual(subtree_ids(self.region, "staging"), [batch_id])
+        # Just over: the bound fires at the documented pilot value.
+        result = sweep_abandoned(self.region, COURSE, config,
+                                 now=T_PLUS_604801S)
+        self.assertEqual(result, [(batch_id, "operational_timeout")])
+        self.assertEqual(subtree_ids(self.region, "discarded"), [batch_id])
+
+    def test_round_cap_exceeded_batch_discarded_by_sweep(self):
+        # The record path already auto-discards at the cap; the sweep's
+        # round-cap clause is its re-check over whatever remains staged.
+        # Drive the batch to the cap and confirm the sweep afterwards finds
+        # nothing (staging clean) — the piggyback never resurrects or
+        # double-discards.
+        batch_id = self.submit_ok()
+        record_correction_round(self.region, COURSE, batch_id,
+                                {"atom-alpha": 1}, make_config(cap=2),
+                                now=NOW)
+        self.assertEqual(subtree_ids(self.region, "staging"), [batch_id])
+        record_correction_round(self.region, COURSE, batch_id,
+                                {"atom-alpha": 1}, make_config(cap=2),
+                                now=NOW)
+        self.assertEqual(subtree_ids(self.region, "discarded"), [batch_id])
+        # A later sweep over the now-clean staging finds nothing.
+        self.assertEqual(
+            sweep_abandoned(self.region, COURSE, make_config(cap=2),
+                            now=LATER), [])
+
+    def test_sweep_never_raises_on_internal_fault(self):
+        # Fail-soft: corrupting the staging root (a file where the tree
+        # should be) must not escape as an exception; the sweep swallows
+        # internal faults.
+        batch_id = self.submit_ok()
+        staging_root = os.path.join(self.region, "mat_staging")
+        import shutil
+        shutil.rmtree(staging_root)
+        with open(staging_root, "w", encoding="utf-8") as fh:
+            fh.write("not a directory")
+        try:
+            result = sweep_abandoned(self.region, COURSE, make_config(),
+                                     now=NOW)
+            self.assertIsInstance(result, list,
+                                  "sweep returns a list even under fault")
+        except Exception as exc:  # noqa: BLE001 — fail-soft contract
+            self.fail("sweep_abandoned must never raise (got %r)" % (exc,))
+
+    def test_sweep_returns_empty_on_region_without_any_batch_dirs(self):
+        # Unrelated region content present, no batch dirs at all.
+        with open(os.path.join(self.region, "readme.txt"), "w",
+                  encoding="utf-8") as fh:
+            fh.write("unrelated")
+        self.assertEqual(
+            sweep_abandoned(self.region, COURSE, make_config(), now=NOW), [])
+
+
+# ---------------------------------------------------------------------------
+# Behavior 8 — evaluate_checkpoint (auth gate + recompute-only predicate).
+# ---------------------------------------------------------------------------
+
+class CheckpointTest(BatchTestCase):
+
+    def test_unauthenticated_refusal_with_dedicated_code_zero_side_effects(self):
+        batch_id = self.submit_ok()
+        self.commit_ok(batch_id)
+        before = region_tree(self.region)
+        result = evaluate_checkpoint(self.region, COURSE, False,
+                                     make_config(), now=NOW)
+        self.assertEqual(result.get("result"), "refused")
+        self.assertEqual(result.get("code"),
+                         "mat.round.checkpoint_unauthenticated")
+        after = region_tree(self.region)
+        self.assertEqual(after, before,
+                         "unauthenticated checkpoint has ZERO side effects "
+                         "(no CRJ entry, no FS change)")
+
+    def test_non_true_auth_value_refused(self):
+        # "professor_authenticated is not True" — 1, "yes" and None all fail.
+        for bad_value in (1, "yes", None):
+            with self.subTest(value=bad_value):
+                result = evaluate_checkpoint(self.region, COURSE, bad_value,
+                                             make_config(), now=NOW)
+                self.assertEqual(result.get("result"), "refused")
+                self.assertEqual(result.get("code"),
+                                 "mat.round.checkpoint_unauthenticated")
+
+    def test_authenticated_empty_region_authoring_in_progress(self):
+        result = evaluate_checkpoint(self.region, COURSE, True,
+                                     make_config(), now=NOW)
+        self.assertEqual(result.get("result"), "accepted")
+        self.assertEqual(result.get("checkpoint_state"),
+                         "authoring-in-progress")
+        # The evaluation is journaled (counts-only checkpoint_evaluation).
+        kinds = crj_kinds(self.region)
+        self.assertIn("mat.checkpoint_evaluation", kinds)
+
+    def test_committed_passing_batch_passes_checkpoint(self):
+        batch_id = self.submit_ok()
+        self.commit_ok(batch_id)
+        result = evaluate_checkpoint(self.region, COURSE, True,
+                                     make_config(), now=NOW)
+        self.assertEqual(result.get("result"), "accepted")
+        self.assertEqual(result.get("checkpoint_state"), "checkpoint-passed")
+        kinds = crj_kinds(self.region)
+        self.assertIn("mat.checkpoint_evaluation", kinds)
+
+    def test_idempotent_repeated_calls_return_same_state(self):
+        batch_id = self.submit_ok()
+        self.commit_ok(batch_id)
+        first = evaluate_checkpoint(self.region, COURSE, True,
+                                    make_config(), now=NOW)
+        second = evaluate_checkpoint(self.region, COURSE, True,
+                                     make_config(), now=LATER)
+        self.assertEqual(first.get("checkpoint_state"),
+                         second.get("checkpoint_state"))
+
+    def test_state_flips_by_recomputation_not_stored_cache(self):
+        # No commits yet: authoring-in-progress.
+        first = evaluate_checkpoint(self.region, COURSE, True,
+                                    make_config(), now=NOW)
+        self.assertEqual(first.get("checkpoint_state"),
+                         "authoring-in-progress")
+        # Commit a valid batch: recomputation flips to checkpoint-passed.
+        batch_id = self.submit_ok()
+        self.commit_ok(batch_id)
+        second = evaluate_checkpoint(self.region, COURSE, True,
+                                     make_config(), now=LATER)
+        self.assertEqual(second.get("checkpoint_state"),
+                         "checkpoint-passed",
+                         "PASS is recomputed from committed state, never "
+                         "served from a stored result")
+        # Plant a CORRUPT batch directly in the committed tree (bypassing
+        # the commit gate): a later evaluation must flip back by
+        # revalidation. This proves no stored cache exists.
+        rogue_id = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2"
+        rogue_dir = batch_dir(self.region, "committed", rogue_id)
+        os.makedirs(rogue_dir)
+        with open(os.path.join(rogue_dir, "meta.json"), "w",
+                  encoding="utf-8") as fh:
+            json.dump({"state": "submitted", "mode": "A"}, fh)
+        with open(os.path.join(rogue_dir, "broken.md"), "w",
+                  encoding="utf-8") as fh:
+            fh.write(BAD_DOC)
+        third = evaluate_checkpoint(self.region, COURSE, True,
+                                    make_config(), now=LATER)
+        self.assertEqual(third.get("checkpoint_state"),
+                         "authoring-in-progress",
+                         "a committed batch that fails revalidation flips "
+                         "the state back (recompute-only contract)")
+
+    def test_checkpoint_result_carries_no_batch_enumeration(self):
+        batch_id = self.submit_ok()
+        self.commit_ok(batch_id)
+        result = evaluate_checkpoint(self.region, COURSE, True,
+                                     make_config(), now=NOW)
+        self.assertEqual(set(result.keys()),
+                         {"result", "checkpoint_state"},
+                         "checkpoint returns ONLY the two-valued state — "
+                         "no committed/discarded batch enumeration")
+
+    def test_checkpoint_event_is_counts_only(self):
+        batch_id = self.submit_ok()
+        self.commit_ok(batch_id)
+        evaluate_checkpoint(self.region, COURSE, True, make_config(), now=NOW)
+        events = [e for e in crj_entries(self.region)
+                  if e.get("kind") == "mat.checkpoint_evaluation"]
+        self.assertTrue(events)
+        for value in iter_strings(events[-1]):
+            # Counts-only: every string leaf is an enum member (closed kinds,
+            # closed causes, mat.round.* codes) or a checkpoint-state literal
+            # — no free text.
+            self.assertTrue(
+                value in CRJ_KINDS
+                or value in CLOSED_CAUSES
+                or value.startswith("mat.")
+                or value in ("checkpoint-passed", "authoring-in-progress"),
+                "checkpoint_evaluation event must be counts-only/enum, got %r"
+                % value)
+
+
+# ---------------------------------------------------------------------------
+# Behavior 9 — validate_batch_config / sentinel posture.
+# ---------------------------------------------------------------------------
+
+class ConfigValidationTest(BatchTestCase):
+
+    def test_clean_config_returns_no_errors(self):
+        self.assertEqual(validate_batch_config(make_config()), [])
+
+    def test_recognized_keys_accept_positive_integers(self):
+        errors = validate_batch_config(
+            {"mat.batch.correction_round_cap": 5,
+             "mat.batch.operational_timeout_seconds": 60,
+             "mat.batch.renegotiation_cap": 2})
+        self.assertEqual(errors, [])
+
+    def test_recognized_keys_accept_the_pilot_sentinel(self):
+        errors = validate_batch_config(
+            {"mat.batch.correction_round_cap": SENTINEL,
+             "mat.batch.operational_timeout_seconds": SENTINEL,
+             "mat.batch.renegotiation_cap": SENTINEL})
+        self.assertEqual(errors, [])
+
+    def test_illegal_values_report_errors(self):
+        for key in ("mat.batch.correction_round_cap",
+                    "mat.batch.operational_timeout_seconds",
+                    "mat.batch.renegotiation_cap"):
+            for bad in ("not-a-number", 0, -1, 3.5, "", None, True):
+                with self.subTest(key=key, value=bad):
+                    errors = validate_batch_config({key: bad})
+                    self.assertIsInstance(errors, list)
+                    self.assertTrue(errors,
+                                    "illegal value %r for %s must error"
+                                    % (bad, key))
+                    for err in errors:
+                        self.assertIn("code", err)
+                        self.assertIn("message", err)
+
+    def test_unknown_mat_batch_keys_report_errors(self):
+        errors = validate_batch_config({"mat.batch.unknown_key": 1})
+        self.assertTrue(errors, "unknown mat.batch.* keys must error")
+        for err in errors:
+            self.assertIn("code", err)
+            self.assertIn("message", err)
+
+
+# ---------------------------------------------------------------------------
+# Behavior 10 — CRJ substrate (CrjChain counts-only append, closed kinds).
+# ---------------------------------------------------------------------------
+
+class CrjSubstrateTest(BatchTestCase):
+
+    def chain_path(self):
+        return os.path.join(self.region, "crj.jsonl")
+
+    def legal_submissions(self):
+        # Legal bodies: int leaves, closed-enum strings, empty containers.
+        return [
+            {"kind": "mat.submission", "batch_id": None},   # batch id travels
+            {"kind": "mat.submission",                      # nowhere on the
+             "plan_version_seq": 7,                         # chain: counts
+             "renegotiation_rounds": 1},                    # only
+            {"kind": "mat.correction_round",
+             "error_class_counts": {"atom-alpha": 2}},
+            {"kind": "mat.checkpoint_evaluation",
+             "committed_count": 0, "empty": {}, "empty_list": []},
+        ]
+
+    def illegal_bodies(self):
+        # Each body carries exactly one illegal leaf.
+        return [
+            {"kind": "mat.submission", "note": "free text body content"},
+            {"kind": "mat.submission", "ratio": 1.5},
+            {"kind": "mat.submission", "flag": True},
+            {"kind": "mat.submission", "nothing": None},
+            {"kind": "mat.submission", "payload": {"inner": {"deep": 3}}},
+            {"kind": "mat.correction_round",
+             "error_class_counts": {"atom-alpha": "two"}},
+        ]
+
+    def test_crj_kinds_is_the_closed_five_member_enum(self):
+        self.assertIsInstance(CRJ_KINDS, tuple)
+        self.assertEqual(set(CRJ_KINDS),
+                         {"mat.submission", "mat.rejection",
+                          "mat.correction_round", "mat.batch_discarded",
+                          "mat.checkpoint_evaluation"})
+
+    def test_legal_bodies_append_and_chain_verifies(self):
+        chain = CrjChain(self.chain_path())
+        for body in self.legal_submissions():
+            stored = chain.append(dict(body))
+            self.assertIsInstance(stored, dict)
+            self.assertIn("hash", stored)
+        entries = crj_entries(self.region)
+        self.assertEqual(len(entries), len(self.legal_submissions()))
+        self.assertTrue(chain.verify(),
+                        "CRJ chain verifies after legal appends")
+
+    def test_illegal_leaf_bodies_are_refused_chain_not_grown(self):
+        chain = CrjChain(self.chain_path())
+        # Grow a valid baseline first so "not grown" is observable.
+        chain.append({"kind": "mat.submission",
+                      "plan_version_seq": 1,
+                      "renegotiation_rounds": 0})
+        size_before = os.path.getsize(self.chain_path())
+        for body in self.illegal_bodies():
+            with self.subTest(body=body.get("kind")):
+                refused = False
+                try:
+                    chain.append(dict(body))
+                except Exception:
+                    refused = True
+                self.assertTrue(
+                    refused or not os.path.exists(self.chain_path())
+                    or os.path.getsize(self.chain_path()) == size_before,
+                    "counts-only violation must refuse the append")
+                self.assertEqual(
+                    os.path.getsize(self.chain_path()), size_before,
+                    "refused append leaves the chain NOT grown")
+
+    def test_crjchain_is_a_cjchain_compatible_substrate(self):
+        # CrjChain reuses the CjChain append/verify-before-append machinery:
+        # the same chain file written through CrjChain still verifies under
+        # the existing CjChain verifier when the entry shape is legal there
+        # (behavior reuse, not implementation detail).
+        crj = CrjChain(self.chain_path())
+        crj.append({"kind": "mat.submission", "plan_version_seq": 3,
+                    "renegotiation_rounds": 0})
+        cj = CjChain(self.chain_path())
+        self.assertTrue(cj.verify(),
+                        "CRJ chain content verifies under the existing "
+                        "CjChain machinery")
+
+    def test_append_on_broken_crj_chain_fails_closed(self):
+        crj = CrjChain(self.chain_path())
+        crj.append({"kind": "mat.submission", "plan_version_seq": 1,
+                    "renegotiation_rounds": 0})
+        # Tamper with a stored line (break the hash linkage).
+        with open(self.chain_path(), encoding="utf-8") as fh:
+            lines = fh.read().strip().split("\n")
+        entry = json.loads(lines[0])
+        entry["kind"] = "mat.tampered"
+        with open(self.chain_path(), "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry) + "\n")
+        self.assertFalse(crj.verify())
+        size_before = os.path.getsize(self.chain_path())
+        raised = False
+        try:
+            crj.append({"kind": "mat.submission", "plan_version_seq": 2,
+                        "renegotiation_rounds": 0})
+        except Exception:
+            raised = True
+        self.assertTrue(raised, "verify-before-append fails closed")
+        self.assertEqual(os.path.getsize(self.chain_path()), size_before)
+
+
+# ---------------------------------------------------------------------------
+# Behavior 11 — consumer blindness support (no enumeration surface).
+# ---------------------------------------------------------------------------
+
+class ConsumerBlindnessSurfaceTest(unittest.TestCase):
+    """batch.py exposes NO API enumerating committed/discarded batches to
+    student/docent surfaces; the checkpoint returns only the two-valued
+    state; no list_* helpers exist for committed content."""
+
+    def test_no_public_enumeration_helpers_in_batch_surface(self):
+        import technician.batch as mod
+        forbidden = {name for name in vars(mod)
+                     if not name.startswith("_")
+                     and (name.startswith("list_")
+                          or name.startswith("enumerate_")
+                          or "committed" in name.lower()
+                          or "discarded" in name.lower()
+                          or "batches" in name.lower())}
+        self.assertEqual(forbidden, set(),
+                         "no enumeration helpers may be exposed on the "
+                         "batch surface: %s" % sorted(forbidden))
+
+
+# ---------------------------------------------------------------------------
+# Acceptance criterion — leak probe: planted text never appears in crj.jsonl.
+# ---------------------------------------------------------------------------
+
+class LeakProbeTest(BatchTestCase):
+
+    def test_planted_material_text_never_reaches_the_crj(self):
+        # Full lifecycle with the probe token planted in material bodies.
+        batch_id = self.submit_ok(
+            make_contents(files={"probe.md": PROBE_DOC}))
+        record_correction_round(self.region, COURSE, batch_id,
+                                {"atom-alpha": 1}, make_config(cap=5),
+                                now=NOW)
+        discard_batch(self.region, COURSE, batch_id, "course_abandoned",
+                      None, now=NOW)
+        evaluate_checkpoint(self.region, COURSE, True, make_config(),
+                            now=NOW)
+        # The planted text lives in the committed material (positive control
+        # would need a commit; here assert absence across the whole chain
+        # AND that a submission carrying the probe file never leaks it).
+        batch2 = self.submit_ok(make_contents(files={"probe.md": PROBE_DOC}))
+        commit_batch(self.region, COURSE, batch2, make_config(), now=NOW)
+        evaluate_checkpoint(self.region, COURSE, True, make_config(),
+                            now=LATER)
+        entries = crj_entries(self.region)
+        self.assertGreaterEqual(len(entries), 4,
+                                "non-vacuous scan: the lifecycle journaled "
+                                "real entries")
+        for lineno, entry in enumerate(entries):
+            for value in iter_strings(entry):
+                self.assertNotIn(LEAK_PROBE_TOKEN, value,
+                                 "CRJ line %d leaks planted material text"
+                                 % lineno)
+        # Positive control: the scan CAN see planted text — the committed
+        # material file carries the probe token right now.
+        committed_file = os.path.join(
+            batch_dir(self.region, "committed", batch2), "probe.md")
+        self.assertTrue(os.path.isfile(committed_file))
+        with open(committed_file, encoding="utf-8") as fh:
+            self.assertIn(LEAK_PROBE_TOKEN, fh.read())
+
+
+if __name__ == "__main__":
+    unittest.main()
