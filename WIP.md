@@ -408,7 +408,7 @@ buried in summary prose, not a named approval-surface section.
        disposition section (normative order of §2.5 preserved); land via
        Documentation Worker after operator approve, one atomic commit,
        guides re-pinned, manifest regen
-3. [ ] `pilot-course/AGENTS.md` (course repo, coordinated act per its rule
+3. [x] `pilot-course/AGENTS.md` (course repo, coordinated act per its rule
        4): add to the Mode B contour — format/parser workarounds that
        change approvable content (code style, line breaks, dropped atoms)
        and weak-spot resolutions are escalated to the Professor BEFORE
