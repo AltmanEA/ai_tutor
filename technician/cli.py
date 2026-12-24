@@ -120,6 +120,23 @@ def _parse_data_dir(argv):
     return first
 
 
+def _parse_authoring_dir(argv):
+    """Parse the optional ``--authoring-dir <path>`` argv flag (follow-up
+    obligation 1: the piggyback sweep's course authoring region). EXACT
+    sibling mirror of ``_parse_data_dir``: any malformed/unknown argv falls
+    through safely — no value follows the flag, or unknown tokens present ->
+    None (a fail-closed direction: None means NO sweep and zero side
+    effects, rather than guessing)."""
+    if argv is None or len(argv) < 2:
+        return None
+    head, first = argv[0], argv[1]
+    if head != "--authoring-dir" or not first or first.startswith("--"):
+        return None
+    if any(token.startswith("--") for token in argv[2:]):
+        return None
+    return first
+
+
 def _typed_int(value):
     """Trusted-boundary typed parse (D-6b-2): digit-string -> int; absent or
     non-digit -> None. Bools are never strings here (the envelope admits only
@@ -129,7 +146,7 @@ def _typed_int(value):
     return None
 
 
-def _dispatch(envelope, data_dir):
+def _dispatch(envelope, data_dir, authoring_dir=None):
     """Dispatch one validated envelope onto the landed libraries (D-6b-1).
 
     Returns ``(exit_value, out_envelope)`` where exit_value is the library's
@@ -138,6 +155,18 @@ def _dispatch(envelope, data_dir):
     --data-dir for a store operation, or an unknown operation string, fails
     closed at the internal catch-all WITHOUT constructing a store (no
     filesystem growth anywhere; D-6b-5 / AC-C7).
+
+    Follow-up obligation 1 (target-task impl-run-2026-12-24T22-14-15-1):
+    when ``authoring_dir`` is not None and the operation is store-class
+    (announce/append/picture/version_token — NEVER echo), the lazy
+    auto-discard sweep ``batch.sweep_abandoned`` runs over the course
+    authoring region BEFORE the primary operation. The sweep is fail-soft
+    (SUBJ-004): ANY exception inside it is swallowed and the result is
+    ignored — the primary operation's exit and output are bit-identical to
+    the no-sweep path. ``None`` (flag absent or malformed) means NO sweep and
+    zero side effects. The batch import is lazy inside the hook to avoid any
+    import-cycle coupling (batch.py is the batch surface's home; cli.py
+    stays import-light at module level).
     """
     data = envelope["data"]
     operation = data.get("operation")
@@ -150,6 +179,18 @@ def _dispatch(envelope, data_dir):
         # namespaced internal catch-all, NO store constructed, zero writes.
         return 6, _build_output(6, "rejected",
                                 entry_hash=_identity_digest(envelope))
+
+    # Piggyback sweep hook (SUBJ-004 fail-soft): store-class operation with
+    # a caller-supplied authoring region — sweep the staging subtree before
+    # the primary operation. course_id is a label only (the CRJ chain path is
+    # region-local and no event body carries it), so None is passed; config
+    # is None (the landed sentinel posture governs — no config plumbing here).
+    if authoring_dir is not None and operation in _STORE_OPS:
+        try:
+            from technician import batch as _batch
+            _batch.sweep_abandoned(authoring_dir, None, None)
+        except Exception:  # noqa: BLE001 — SUBJ-004 fail-soft: any sweep
+            pass          # fault is swallowed; the primary path is untouched
 
     store = ScopeStore(data_dir)  # default clock, default namespace map
     student_scope = envelope["scope"]["student_scope"]
@@ -266,9 +307,13 @@ def _invoke(payload_text, argv=None):
     if validate_input(envelope):
         return 2, _build_output(2, "rejected")
 
-    # Operation dispatch onto the landed libraries (Phase 6b, D-6b-1).
+    # Operation dispatch onto the landed libraries (Phase 6b, D-6b-1). The
+    # optional --authoring-dir flag (follow-up obligation 1) is parsed here
+    # and forwarded as the sweep's region: malformed/absent -> None -> the
+    # dispatch runs the NO-sweep path (bit-identical to today).
     try:
-        exit_value, out = _dispatch(envelope, _parse_data_dir(argv))
+        exit_value, out = _dispatch(envelope, _parse_data_dir(argv),
+                                    authoring_dir=_parse_authoring_dir(argv))
     except Exception:  # noqa: BLE001 — torn-dispatch posture: never raise
         return 6, _build_output(6, "rejected",
                                 entry_hash=_identity_digest(envelope))

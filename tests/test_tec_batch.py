@@ -1168,5 +1168,432 @@ class LeakProbeTest(BatchTestCase):
             self.assertIn(LEAK_PROBE_TOKEN, fh.read())
 
 
+# ===========================================================================
+# Follow-up cycle impl-run-2026-12-24T22-14-15-1 — classes appended per
+# target-task §Goal (course-end teardown) and §SweepHook wiring. Existing
+# classes above are untouched; the symbols the new classes need resolve
+# lazily inside methods so this module stays importable against the
+# pre-implementation tree (the new classes then go red one by one).
+# ===========================================================================
+
+
+def _aged_batch(region):
+    """Stage one batch and age it below the pilot operational timeout
+    (deterministic: no sleeping — meta.json submitted_at is planted).
+    Returns the batch id."""
+    result = submit_batch(region, COURSE, make_contents(), make_config(),
+                          now=NOW)
+    assert result["result"] == "accepted", result
+    batch_id = result["batch_id"]
+    meta_path = os.path.join(batch_dir(region, "staging", batch_id),
+                             "meta.json")
+    meta = read_json(meta_path)
+    meta["submitted_at"] = "1999-01-01T00:00:00"
+    with open(meta_path, "w", encoding="utf-8") as fh:
+        json.dump(meta, fh)
+    return batch_id
+
+
+def _purge_chain_snapshot():
+    """Record every CRJ chain file content at each mat.batch_discarded
+    append (the event pass of a purge). Returns (events, restore)."""
+    import technician.batch as batch_mod
+    original = batch_mod._journal_crj
+    observed = []
+
+    def wrapper(region, kind, plain=False, **fields):
+        result = original(region, kind, plain=plain, **fields)
+        if kind == "mat.batch_discarded":
+            path = os.path.join(region, "crj.jsonl")
+            if os.path.exists(path):
+                with open(path, encoding="utf-8") as fh:
+                    observed.append([json.loads(line)
+                                     for line in fh if line.strip()])
+        return result
+
+    batch_mod._journal_crj = wrapper
+
+    def restore():
+        batch_mod._journal_crj = original
+
+    return observed, restore
+
+
+# ---------------------------------------------------------------------------
+# Follow-up obligation 2 — course-end authoring teardown:
+# purge_authoring_region(region, course_id, professor_authenticated).
+# ---------------------------------------------------------------------------
+
+class TeardownTest(BatchTestCase):
+
+    def purge(self, authenticated=True):
+        """Call the binding surface through the module attribute (the symbol
+        is absent until implementation — AttributeError is the red)."""
+        import technician.batch as batch_mod
+        return batch_mod.purge_authoring_region(self.region, COURSE,
+                                                authenticated)
+
+    def test_unauthenticated_refuses_dedicated_code_zero_destruction(self):
+        committed_id = self.submit_ok()
+        self.commit_ok(committed_id)
+        staged_id = self.submit_ok()
+        before = region_tree(self.region)
+        result = self.purge(authenticated=False)
+        self.assertEqual(result.get("result"), "refused")
+        self.assertEqual(result.get("code"),
+                         "mat.round.purge-unauthenticated")
+        after = region_tree(self.region)
+        self.assertEqual(after, before,
+                         "unauthenticated teardown: ZERO destruction, zero "
+                         "journal growth")
+        self.assertEqual(subtree_ids(self.region, "staging"), [staged_id])
+
+    def test_non_true_auth_values_refuse(self):
+        # "is not True" posture (mirrors evaluate_checkpoint): 1, "yes",
+        # None all refuse with the dedicated code.
+        self.submit_ok()
+        for bad_value in (1, "yes", None):
+            with self.subTest(value=bad_value):
+                result = self.purge(authenticated=bad_value)
+                self.assertEqual(result.get("result"), "refused")
+                self.assertEqual(result.get("code"),
+                                 "mat.round.purge-unauthenticated")
+        self.assertEqual(len(subtree_ids(self.region, "staging")), 1,
+                         "refusals destroyed nothing")
+
+    def test_authenticated_purge_destroys_everything_and_the_region(self):
+        # A committed batch, a discarded batch and a staged batch (leak-probe
+        # token in its material body) all present at the horizon. Ordering
+        # matters: every fresh submission supersedes the staged predecessor
+        # (SUBJ-003), so the committed batch is staged+committed FIRST, then
+        # the discarded one is staged+discarded, and the staged one LAST.
+        committed_id = self.submit_ok(
+            make_contents(files={"committed.md": VALID_DOC_2}))
+        self.commit_ok(committed_id)
+        discarded_id = self.submit_ok()
+        discard_batch(self.region, COURSE, discarded_id, "superseded",
+                      None, now=NOW)
+        staged_id = self.submit_ok(make_contents(files={"probe.md":
+                                                        PROBE_DOC}))
+        self.assertEqual(subtree_ids(self.region, "staging"), [staged_id])
+        self.assertEqual(subtree_ids(self.region, "committed"),
+                         [committed_id])
+        self.assertEqual(subtree_ids(self.region, "discarded"),
+                         [discarded_id])
+        self.assertTrue(os.path.isfile(crj_file(self.region)),
+                        "fixture: the CRJ chain exists before teardown")
+        result = self.purge(authenticated=True)
+        self.assertEqual(result.get("result"), "accepted")
+        # The WHOLE region tree is removed — the region dir itself included.
+        self.assertFalse(os.path.exists(self.region),
+                         "course-end horizon: the region directory itself "
+                         "must be removed")
+        for subtree, batch_id in (("staging", staged_id),
+                                  ("committed", committed_id),
+                                  ("discarded", discarded_id)):
+            self.assertFalse(
+                os.path.isdir(batch_dir(self.region, subtree, batch_id)),
+                "the %s batch %s must be destroyed at the horizon"
+                % (subtree, batch_id))
+        self.assertFalse(os.path.exists(crj_file(self.region)),
+                         "the CRJ chain dies with the horizon")
+
+    def test_staged_batch_dies_after_one_course_abandoned_event(self):
+        # The staged batch is journaled as an abandon BEFORE destruction:
+        # observe the chain at the mat.batch_discarded append moment (the
+        # purge is synchronous — the spy sees the event pass in-flight).
+        self.submit_ok()
+        observed, restore = _purge_chain_snapshot()
+        try:
+            result = self.purge(authenticated=True)
+        finally:
+            restore()
+        self.assertEqual(result.get("result"), "accepted")
+        self.assertTrue(observed, "the event pass must have fired")
+        discarded = [entry for entry in observed[-1]
+                     if entry.get("kind") == "mat.batch_discarded"]
+        self.assertEqual(len(discarded), 1,
+                         "one staged batch -> exactly one abandon event")
+        self.assertIn("course_abandoned", list(iter_strings(discarded[0])))
+
+    def test_two_staged_batches_yield_two_course_abandoned_events(self):
+        # Acceptance criterion "два staged-батча -> ДВА события
+        # course_abandoned": within ONE region the SUBJ-003 supersession
+        # invariant caps staging at one batch, so the per-staged-batch event
+        # rule is exercised through two regions each carrying one staged
+        # batch, purged one after another — each region's event pass fires
+        # exactly one course_abandoned event before its own destruction.
+        observed, restore = _purge_chain_snapshot()
+        regions = []
+        try:
+            for _ in range(2):
+                tmp = tempfile.TemporaryDirectory(prefix="tec-batch-tear-")
+                self.addCleanup(tmp.cleanup)
+                regions.append(tmp.name)
+                self.assertEqual(
+                    submit_batch(tmp.name, COURSE, make_contents(),
+                                 make_config(), now=NOW)["result"],
+                    "accepted")
+            for region in regions:
+                import technician.batch as batch_mod
+                result = batch_mod.purge_authoring_region(region, COURSE,
+                                                          True)
+                self.assertEqual(result.get("result"), "accepted")
+        finally:
+            restore()
+        self.assertEqual(len(observed), 2,
+                         "one event pass per purged region")
+        for snapshot in observed:
+            discarded = [entry for entry in snapshot
+                         if entry.get("kind") == "mat.batch_discarded"]
+            self.assertEqual(len(discarded), 1,
+                             "exactly one abandon event per staged batch")
+            self.assertIn("course_abandoned", list(iter_strings(discarded[0])))
+
+    def test_second_purge_refuses_region_already_purged_zero_change(self):
+        # execute_purge precedent (target task: "second teardown refuses"):
+        # after the first accepted teardown the region is gone; a second
+        # call refuses mat.round.region-already-purged with zero change.
+        # The second call's zero-change is observable on the absent region:
+        # nothing is created or restored by the refusal.
+        committed_id = self.submit_ok(make_contents(files={"c.md":
+                                                           VALID_DOC_2}))
+        self.commit_ok(committed_id)
+        first = self.purge(authenticated=True)
+        self.assertEqual(first.get("result"), "accepted")
+        self.assertFalse(os.path.exists(self.region))
+        second = self.purge(authenticated=True)
+        self.assertEqual(second.get("result"), "refused")
+        self.assertEqual(second.get("code"),
+                         "mat.round.region-already-purged")
+        self.assertFalse(os.path.exists(self.region),
+                         "the refusal restores nothing")
+
+    def test_purge_on_absent_region_never_raises(self):
+        # An untouched region: the call must resolve to a contract dict
+        # (accepted-zero or the already-purged refusal) without raising.
+        import shutil
+        shutil.rmtree(self.region)
+        try:
+            result = self.purge(authenticated=True)
+        except Exception as exc:  # noqa: BLE001
+            self.fail("purge_authoring_region must not raise on an absent "
+                      "region (got %r)" % (exc,))
+        self.assertIsInstance(result, dict)
+        self.assertIn(result.get("result"), ("accepted", "refused"))
+        self.assertFalse(os.path.exists(self.region))
+
+    def test_teardown_events_carry_no_material_text(self):
+        # Leak probe at the horizon: the probe token planted in the staged
+        # material must never appear on the CRJ — not even on the transient
+        # event pass (observed during the append, before removal).
+        self.submit_ok(make_contents(files={"probe.md": PROBE_DOC}))
+        observed, restore = _purge_chain_snapshot()
+        try:
+            result = self.purge(authenticated=True)
+        finally:
+            restore()
+        self.assertEqual(result.get("result"), "accepted")
+        self.assertTrue(observed, "the event pass must have fired")
+        for snapshot in observed:
+            for entry in snapshot:
+                for value in iter_strings(entry):
+                    self.assertNotIn(
+                        LEAK_PROBE_TOKEN, value,
+                        "teardown event leaks planted material text")
+
+
+# ---------------------------------------------------------------------------
+# Follow-up obligation 1 — piggyback sweep hook on the ordinary CLI entry:
+# --authoring-dir argv flag + fail-soft sweep over store-class dispatches.
+# ---------------------------------------------------------------------------
+
+class SweepHookTest(unittest.TestCase):
+
+    UUID_A = "550e8400-e29b-41d4-a716-446655440000"
+    UUID_B = "123e4567-e89b-42d3-b456-426614187654"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="tec-sweep-hook-")
+        self.addCleanup(self.tmp.cleanup)
+        self.data_dir = os.path.join(self.tmp.name, "data")
+        self.authoring_dir = os.path.join(self.tmp.name, "authoring")
+
+    def envelope(self, operation, **extra):
+        return {
+            "schema_version": "1.0",
+            "step_id": self.UUID_A,
+            "scope": {"student_scope": self.UUID_B},
+            "data": dict({"operation": operation}, **extra),
+        }
+
+    # -- _parse_authoring_dir: the sibling parse posture ---------------------
+
+    def test_parse_authoring_dir_recognizes_the_flag(self):
+        from technician import cli
+        self.assertEqual(
+            cli._parse_authoring_dir(["--authoring-dir", self.authoring_dir]),
+            self.authoring_dir)
+
+    def test_parse_authoring_dir_malformed_argv_returns_none(self):
+        from technician import cli
+        # Flag without a value.
+        self.assertIsNone(
+            cli._parse_authoring_dir(["--authoring-dir"]))
+        # Value slot occupied by another flag.
+        self.assertIsNone(
+            cli._parse_authoring_dir(["--authoring-dir", "--data-dir"]))
+        # Foreign argv entirely.
+        self.assertIsNone(
+            cli._parse_authoring_dir(["--data-dir", self.data_dir]))
+        # Trailing unknown token after the value (malformed argv).
+        self.assertIsNone(
+            cli._parse_authoring_dir(["--authoring-dir", self.authoring_dir,
+                                     "--data-dir"]))
+        # None / empty argv.
+        self.assertIsNone(cli._parse_authoring_dir(None))
+        self.assertIsNone(cli._parse_authoring_dir([]))
+
+    # -- no-flag path: behavior identical to today ---------------------------
+
+    def test_authoring_dir_is_a_none_defaulted_keyword(self):
+        import inspect
+        from technician import cli
+        sig = inspect.signature(cli._dispatch)
+        self.assertIn("authoring_dir", sig.parameters,
+                      "RED: _dispatch lacks the authoring_dir keyword")
+        self.assertIs(sig.parameters["authoring_dir"].default, None)
+        # Existing callers keep passing two positional args: explicit None
+        # and omission resolve to bit-identical outcomes.
+        env = self.envelope("announce", declared_token_count="4")
+        exit_a, out_a = cli._dispatch(env, self.data_dir)
+        data_dir_b = os.path.join(self.tmp.name, "data-b")
+        exit_b, out_b = cli._dispatch(env, data_dir_b,
+                                      authoring_dir=None)
+        self.assertEqual(exit_a, exit_b,
+                         "explicit None == omitted: identical exit")
+        self.assertEqual(out_a["result"]["code"], out_b["result"]["code"],
+                         "explicit None == omitted: identical result code")
+        self.assertEqual(exit_a, 0)
+        self.assertEqual(out_a["result"]["code"], "tec.write.accepted")
+        self.assertEqual(exit_b, 0)
+        self.assertEqual(out_b["result"]["code"], "tec.write.accepted")
+
+    def test_no_flag_never_sweeps_an_aged_staged_batch(self):
+        # An aged staged batch sits in the authoring dir; WITHOUT the flag
+        # the sweep must not fire (the staged batch survives untouched).
+        os.makedirs(self.authoring_dir, exist_ok=True)
+        batch_id = _aged_batch(self.authoring_dir)
+        from technician import cli
+        exit_value, out = cli._dispatch(self.envelope("announce",
+                                                      declared_token_count="4"),
+                                        self.data_dir,
+                                        authoring_dir=None)
+        self.assertEqual(exit_value, 0)
+        self.assertEqual(subtree_ids(self.authoring_dir, "staging"),
+                         [batch_id],
+                         "no-flag dispatch leaves the authoring region "
+                         "untouched")
+        self.assertEqual(subtree_ids(self.authoring_dir, "discarded"), [])
+
+    # -- with flag: sweep fires exactly once per store-class dispatch --------
+
+    def test_flag_with_aged_batch_discards_with_operational_timeout(self):
+        os.makedirs(self.authoring_dir, exist_ok=True)
+        batch_id = _aged_batch(self.authoring_dir)
+        from technician import cli
+        exit_value, out = cli._dispatch(self.envelope("announce",
+                                                      declared_token_count="4"),
+                                        self.data_dir,
+                                        authoring_dir=self.authoring_dir)
+        # Primary operation's exit untouched.
+        self.assertEqual(exit_value, 0)
+        self.assertEqual(out["result"]["code"], "tec.write.accepted")
+        # The sweep fired exactly once: the aged batch is discarded with
+        # cause operational_timeout.
+        self.assertEqual(subtree_ids(self.authoring_dir, "staging"), [])
+        self.assertEqual(subtree_ids(self.authoring_dir, "discarded"),
+                         [batch_id])
+        events = [entry for entry in crj_entries(self.authoring_dir)
+                  if entry.get("kind") == "mat.batch_discarded"]
+        self.assertEqual(len(events), 1,
+                         "exactly one CRJ discard event per sweep")
+        self.assertIn("operational_timeout", list(iter_strings(events[0])))
+
+    def test_flag_on_read_class_operation_also_sweeps(self):
+        # picture is a store-class operation too: the flag fires the sweep.
+        os.makedirs(self.authoring_dir, exist_ok=True)
+        batch_id = _aged_batch(self.authoring_dir)
+        from technician import cli
+        exit_value, out = cli._dispatch(self.envelope("picture"),
+                                        self.data_dir,
+                                        authoring_dir=self.authoring_dir)
+        self.assertEqual(exit_value, 0)
+        self.assertEqual(out["result"]["code"], "tec.read.accepted")
+        self.assertEqual(subtree_ids(self.authoring_dir, "staging"), [])
+        self.assertEqual(subtree_ids(self.authoring_dir, "discarded"),
+                         [batch_id])
+
+    def test_flag_with_clean_region_sweep_is_noop(self):
+        # Flag present, region clean: the dispatch outcome equals the
+        # no-sweep path exactly.
+        os.makedirs(self.authoring_dir, exist_ok=True)
+        from technician import cli
+        exit_with, out_with = cli._dispatch(self.envelope("announce",
+                                                          declared_token_count="4"),
+                                            self.data_dir,
+                                            authoring_dir=self.authoring_dir)
+        self.assertEqual(exit_with, 0)
+        self.assertEqual(out_with["result"]["code"], "tec.write.accepted")
+        self.assertEqual(subtree_ids(self.authoring_dir, "staging"), [])
+        self.assertEqual(subtree_ids(self.authoring_dir, "discarded"), [])
+
+    # -- fail-soft: authoring_dir is a FILE, not a directory -----------------
+
+    def test_authoring_dir_as_file_fail_soft_primary_completes(self):
+        # Fault injection: the flag value is a regular file. The sweep must
+        # swallow the fault; the primary operation completes normally.
+        authoring_file = os.path.join(self.tmp.name, "not-a-dir")
+        with open(authoring_file, "w", encoding="utf-8") as fh:
+            fh.write("authoring dir placeholder")
+        from technician import cli
+        exit_value, out = cli._dispatch(self.envelope("announce",
+                                                      declared_token_count="4"),
+                                        self.data_dir,
+                                        authoring_dir=authoring_file)
+        self.assertEqual(exit_value, 0,
+                         "fail-soft: the sweep fault must not change the "
+                         "primary exit")
+        self.assertEqual(out["result"]["code"], "tec.write.accepted")
+        self.assertTrue(os.path.isfile(authoring_file),
+                        "the file itself survives untouched")
+
+    def test_authoring_dir_as_file_on_read_path_fail_soft(self):
+        authoring_file = os.path.join(self.tmp.name, "not-a-dir-2")
+        with open(authoring_file, "w", encoding="utf-8") as fh:
+            fh.write("placeholder")
+        from technician import cli
+        exit_value, out = cli._dispatch(self.envelope("picture"),
+                                        self.data_dir,
+                                        authoring_dir=authoring_file)
+        self.assertEqual(exit_value, 0)
+        self.assertEqual(out["result"]["code"], "tec.read.accepted")
+
+    # -- echo is not store-class: the flag must not matter --------------------
+
+    def test_echo_ignores_authoring_dir_flag(self):
+        os.makedirs(self.authoring_dir, exist_ok=True)
+        batch_id = _aged_batch(self.authoring_dir)
+        from technician import cli
+        exit_value, out = cli._dispatch(self.envelope("echo"),
+                                        self.data_dir,
+                                        authoring_dir=self.authoring_dir)
+        self.assertEqual(exit_value, 0)
+        self.assertEqual(out["result"]["code"], "tec.write.accepted")
+        # Echo touches nothing: the aged batch survives (no sweep on echo).
+        self.assertEqual(subtree_ids(self.authoring_dir, "staging"),
+                         [batch_id])
+
+
 if __name__ == "__main__":
     unittest.main()

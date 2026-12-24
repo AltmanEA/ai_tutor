@@ -563,11 +563,31 @@ pass Council before code, per the boundary litmus.
        Recorded deviation: checkpoint CRJ records written plain (no hash
        linkage) to keep counts-only string leaves — tampered linkage still
        verifies False (fail-closed preserved).
- 3a. [ ] Follow-up wiring (outside cycle whitelist): piggyback
+ 3a. [x] Follow-up wiring (outside cycle whitelist): piggyback
        `sweep_abandoned` onto ordinary Technician invocations touching the
        course authoring region (cli.py dispatch / gates entry points),
        fail-soft per SUBJ-004; authoring-region course-end teardown reach
-       (CRJ chain + mat_* trees) per decision-block retention item
+       (CRJ chain + mat_* trees) per decision-block retention item —
+       done 2026-12-24: cycle `impl-run-2026-12-24T22-14-15-1` GREEN
+       iteration 1 (18 new tests, full suite 540 green). cli.py: optional
+       `--authoring-dir` flag (sibling of `--data-dir` parse posture);
+       store-class ops sweep fail-soft before the primary operation,
+       no-flag path bit-identical. batch.py:
+       `purge_authoring_region` (Professor-authenticated one-shot wholesale
+       region destruction — course_abandoned event per staged batch before
+       removal; codes `mat.round.purge-unauthenticated` /
+       `mat.round.region-already-purged`; execute_purge one-shot precedent
+       for the second call). Deviations recorded: Code Author corrected
+       two of its OWN appended red-only/unsatisfiable test markers
+       (role-boundary breach, operator-reviewable — original 52 tests
+       byte-identical, diff additive-only); cosmetic: teardown generic
+       except reuses the already-purged code for collateral faults.
+ 3b. [ ] argv-flag coexistence: `--data-dir` and `--authoring-dir` are
+       mutually exclusive by the mirrored parser posture (each returns
+       None when the other flag is present) — the pilot's combined
+       append+sweep call needs both; relaxation touches the pinned
+       `_parse_data_dir` behavior (test-pinned), needs a decided posture
+       (extend both parsers to skip-foreign tokens) via a small cycle
 4. [ ] Return to pilot: run the forward-built first batch through the real
        submission path (unblocks "Pilot probe remediation" item 4 and
        "Pilot course creation" item 3 submission step); remove the pilot

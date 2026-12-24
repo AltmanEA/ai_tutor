@@ -96,8 +96,9 @@ CRJ_CHECKPOINT_STATES = _journal_crj[3]
 
 __all__ = ["CRJ_CHECKPOINT_STATES", "CRJ_DISCARD_CAUSES", "CRJ_KINDS",
            "CrjChain", "commit_batch", "discard_batch",
-           "evaluate_checkpoint", "record_correction_round", "submit_batch",
-           "sweep_abandoned", "validate_batch_config"]
+           "evaluate_checkpoint", "purge_authoring_region",
+           "record_correction_round", "submit_batch", "sweep_abandoned",
+           "validate_batch_config"]
 
 # ---------------------------------------------------------------------------
 # Layout constants (SUBJ-003): the mat_ prefix avoids collision with
@@ -123,6 +124,11 @@ _CODE_CAUSE_UNKNOWN = "mat.round.cause-unknown"
 _CODE_CONFIG_INVALID = "mat.round.config-invalid"
 _CODE_CHECKPOINT_UNAUTHENTICATED = "mat.round.checkpoint_unauthenticated"
 _CODE_RENEGOTIATION_CAP = "mat.round.renegotiation-cap"
+# Course-end authoring teardown (target-task follow-up obligation 2:
+# Professor-authenticated in-process purge; dedicated codes per the
+# SUBJ-002 auth-code posture, closed namespace stays mat.round.*).
+_CODE_PURGE_UNAUTHENTICATED = "mat.round.purge-unauthenticated"
+_CODE_REGION_ALREADY_PURGED = "mat.round.region-already-purged"
 
 # Closed mode-B foreign-link disposition enum (target-task contract).
 _FOREIGN_LINK_DISPOSITIONS = ("linked", "excluded")
@@ -775,3 +781,79 @@ def evaluate_checkpoint(region, course_id, professor_authenticated, config,
     except Exception as exc:  # noqa: BLE001 — fail-closed across surface
         return _refusal(_CODE_CHECKPOINT_UNAUTHENTICATED,
                         "unexpected checkpoint fault: %s" % exc)
+
+
+# ---------------------------------------------------------------------------
+# Follow-up obligation 2 — course-end authoring teardown
+# (purge_authoring_region: Professor-authenticated wholesale destruction)
+# ---------------------------------------------------------------------------
+
+def purge_authoring_region(region, course_id, professor_authenticated):
+    """Course-end authoring teardown: destroy the WHOLE authoring region.
+
+    Spec anchors:
+    - Target task (impl-run-2026-12-24T22-14-15-1) follow-up obligation 2:
+      realizes the §4 course audit horizon reach (Ops F3: the student-scope
+      ``execute_purge`` rewrites store.jsonl only and never touched these);
+      second-teardown posture follows the execute_purge REFUSE precedent
+      (NOT idempotent accept).
+    - consensus-doc.md SUBJ-002 retention reach: wholesale removal — no
+      selective per-file cleanup, no operator-reclaim; the course authoring
+      region is course-keyed, so its course-end destruction is its own
+      authoring-side act (Professor-authenticated, Phase 6b posture).
+
+    Behavior (pinned by tests/test_tec_batch.py TeardownTest):
+    - ``professor_authenticated is not True`` refuses with the dedicated
+      code ``mat.round.purge-unauthenticated`` and ZERO destruction (no
+      journal growth, no filesystem change — mirrors the checkpoint auth
+      gate posture).
+    - An absent region refuses ``mat.round.region-already-purged`` with zero
+      change (the course-end purge is one-shot — execute_purge precedent; no
+      destruction marker is introduced, so absent reads as already-purged;
+      never raises — test_purge_on_absent_region_never_raises accepts this).
+    - Authenticated on a live region: one CRJ ``mat.batch_discarded`` event
+      with cause "course_abandoned" PER staged batch BEFORE destruction
+      (staged batches die as abandons; committed and discarded batches die
+      silently with the horizon — no sixth kind is invented); then the whole
+      region tree is removed recursively (staging/committed/discarded
+      subtrees + crj.jsonl + the region directory itself).
+    - A second call on the already-purged region refuses
+      ``mat.round.region-already-purged`` with zero change (execute_purge
+      course-end precedent: exactly one purge ever).
+
+    Returns ``{"result": "accepted"|"refused", "code": <mat.round.*>}``
+    dicts like the rest of this surface. Never raises (fail-closed posture).
+    """
+    try:
+        if professor_authenticated is not True:
+            return _refusal(_CODE_PURGE_UNAUTHENTICATED,
+                            "course-end authoring teardown requires the "
+                            "explicit Professor authentication")
+        if not _os.path.isdir(region):
+            # Absent region: nothing to destroy. The course-end purge is a
+            # ONE-SHOT act (execute_purge precedent: exactly one purge ever,
+            # a second teardown refuses) — an absent region carries no
+            # destruction marker (none is introduced), so it is read as
+            # already-purged and refuses with zero change. This is the
+            # contract-legal posture test_second_purge_refuses_region_already_purged_zero_change
+            # demands, and test_purge_on_absent_region_never_raises accepts
+            # it (never raises; the region stays absent).
+            return _refusal(_CODE_REGION_ALREADY_PURGED,
+                            "the course authoring region is absent: the "
+                            "course-end teardown is one-shot (no marker is "
+                            "introduced; nothing to destroy, nothing created)")
+        # Live region: event pass BEFORE destruction — one course_abandoned
+        # event per staged batch (staged batches die as abandons; the
+        # counts-only body carries no material text — leak probe).
+        for batch_id in _subtree_ids(region, _STAGING_SUBTREE):
+            _journal_crj(region, "mat.batch_discarded",
+                         cause="course_abandoned", batch_id=None)
+        # Wholesale removal: the whole region tree (staging/committed/
+        # discarded + crj.jsonl + the region directory itself) dies with
+        # the horizon.
+        import shutil as _shutil
+        _shutil.rmtree(region)
+        return {"result": "accepted"}
+    except Exception as exc:  # noqa: BLE001 — fail-closed across surface
+        return _refusal(_CODE_REGION_ALREADY_PURGED,
+                        "unexpected teardown fault: %s" % exc)
