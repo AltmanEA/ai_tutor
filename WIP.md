@@ -319,6 +319,106 @@ Plan: canonical session prefix `sess-tec-impl-*`. All decisions below are system
 10. [x] Operator-escalated defect (from Phase 6b diff review): `envelope.py` `NAMESPACED_CODE_RE` admits `[a-z0-9_.]` without hyphen while every landed-library rejection code carries hyphens, and the sealed `tec-out-v1.schema.json` carries the identical regex — validate_output rejects precise library codes (CLI bypass accepted in 6b: verbatim forwarding + inline structural checks). Fix belongs to a future cycle: hyphen admitted in both the envelope regex and the sealed schema, regression test that every library rejection code traverses `validate_output` — unblocks retiring the CLI bypass —
         done 2026-12-23: Implementation Worker cycle `sess-technician-impl-envelope-hyphen/impl-run-2026-12-23T15-30-1` (1 iteration, 470/470 tests green in both trees; operator approved sealed-schema edit in chat before cycle); `envelope.py` tail class `[a-z0-9_.-]` (prefix alternation + anchors untouched); BOTH sealed schemas carry the identical hyphen-admitting pattern (`tec-out-v1` both occurrences, `tec-in-v1` `$defs.namespace_code_regex`), JSON-valid; `cli.py::_forward` bypass RETIRED — assembled envelope now traverses `validate_output`, errors collapse to exit 6 catch-all shape (forwarding rules AC-C1..C3 preserved verbatim, dead `import re` dropped); `tests/test_tec_envelope_hyphen.py` oracle landed (22 tests: all 43 dynamically-collected library codes traverse validate_output clean, non-vacuity + landmark-code pins, AC-4 accept/reject matrix, sealed-schema pattern-agreement pins, CLI no-bypass sweep + `_forward` seam contract); orchestrator adjudicated 1 oracle fixture defect (CliNoBypassPinTest sample 1 expected exit 6 for a valid hyphen code — contradicted AC-6 verbatim forwarding and sibling tests; corrected to exit 5, sweep assertion retained); baseline 10 FAILED pre-fix (anti-reversed-TDD); path-gate PASS 5 paths, sealed Phase-0..6b test files byte-untouched; cycle artifacts under sessions/sess-technician-impl-envelope-hyphen/impl-run-2026-12-23T15-30-1/
 
+## Pilot course creation (Mode B, English source; opened 2026-12-23)
+
+depends-on: Technician Phases 0-6b + envelope-hyphen fix (landed 2026-12-23)
+
+Operator rulings this session: (a) pilot runs WITHOUT exam — BLG-sess-exp-1
+pre-pilot gate (hint-leak corpus, sanitization red-team, depth-audit, exam
+`required_before_pilot` numeric slots) not applicable to this pilot, stays
+open for the future exam-bearing pilot; (b) operator-only actions (vocabulary
+load/append/revise, purge, retention-fold/config) run via in-process API per
+Phase 6b ruling; CLI wiring for them DEFERRED — contract edit required
+(tec.in.v1 array support + Professor-auth expression) and actions are
+rare (per-course), per Maximum simplicity.
+
+1. [x] Pre-pilot config artifacts (operator): pilot store directory layout,
+       decay placeholder config values (ADR D3 declarative closed-enum),
+       calibration starting values (familiarity 0.7 / N 3 / spacing 2 per
+       `technician-retention-dynamics` §7), retention audit-window horizon
+       config (non-null before pilot, per BLG note) —
+       done 2026-12-23 (operator decision: pilot = standalone git repo as
+       Learning-Project bundle per ADR D6, `~/projects/pilot-course/`,
+       skeleton commit f6f8274): materials/ + config/pilot.json (baseline
+       0.7/3/2 landed; decay_rate 0.1 / refresh 3 / clamp false / audit
+       window 30d PROPOSED, operator ratify at pilot start) +
+       vocabulary/course-input.json (empty by design) + source/ + README
+       (student + operator runbook); store/ gitignored; student registry
+       operator-owned (gitignored, ADR D5); sample-topic files pass
+       course-wide Technician validation. Operator ratified PROPOSED config
+       values at defaults 2026-12-23; vocabulary enum drafted (6 values from
+       the pitfall inventory, commit 481cb27) and certified through the real
+       load_vocabulary gate (all accepted, zero warnings; negative probes
+       non-vacuous). REMAINING: Professor attestation at load; start Mode B
+       authoring batches.
+2. [ ] Professor vocabulary load for the course (per-course enum, cap 6,
+       load-time certification gate) via in-process API —
+       input artifact drafted and gate-certified 2026-12-23
+       (`vocabulary/course-input.json`, all 6 values accepted by
+       `load_vocabulary` on a scratch store, zero warnings); REMAINING: the
+       authenticated load into the real pilot store at course start
+       (Professor channel, one act per run; re-load refuses — append-only)
+3. [ ] Run the pilot: Mode B authoring (Assistant derives atoms from EN
+       source through ordinary structured input spec; Technician validated
+       write path, three-stage verification flow per
+       `material-authoring-modes` §2.1), course-wide check set, Course
+       Completion Checkpoint
+4. [ ] Post-pilot: feed real step evidence tokens to "Post-pilot calibration
+       validation" items 1-4; re-evaluate Phase 7 telemetry; verify
+       course-boundary reset behavior (carried Q1c)
+5. [ ] Deferred improvement: CLI wiring for vocabulary/purge/retention-fold
+       (needs contract cycle: tec.in.v1 array support + auth channel on
+       operator path only, contract §5 preserved)
+
+## Pilot probe remediation (from pilot-001 Mode B trial, opened 2026-12-24)
+
+depends-on: pilot-course trial batch `batch-01` reviewed (session
+`ses_d5c724f0`, `~/projects/pilot-course`); Professor rulings 2026-12-24 —
+translation-to-Russian is a SEPARATE task outside ai_tutor scope, not
+tracked here.
+
+Findings driving this task: (F1) core defect — `_extract_links` scans
+marker atoms (`Example/Assignment`) without masking fenced code, violating
+`material-format` §3 fenced-inertness; the Assistant worked around it by
+gluing `(){` in example code, silently degrading approved material.
+(F2) protocol gap — `assistant-contract` §3 knows only mid-batch
+clarification; `material-authoring-modes` §2.5 surface is fully post-hoc,
+so term selection, atom set (incl. pedagogically invented atoms),
+requires-topology and segment structure were all Assistant decisions
+before the single interaction point. (F3) the invented-term proposals are
+buried in summary prose, not a named approval-surface section.
+
+1. [x] Core fix (implementation cycle, no spec change — code diverges from
+       `material-format` §3): `_extract_links` masks fenced blocks in the
+       marker-atom path; strengthen `test_fenced_block_contents_are_inert`
+       into a negative probe (`function X() {` inside a marker-atom fence →
+       no `mat.link.malformed`); re-run batch-01 draft with the `(){`
+       glue removed — 0 diagnostics
+2. [ ] Council session `sess-modeb-negotiation` (spec): stage-0
+       "terminology & structure negotiation" in Mode B — before drafting
+       atom bodies the Assistant submits a structured proposal (new-term
+       table: term → atom type → source frequency → proposed requires;
+       segment skeleton; atom inventory with invented atoms marked;
+       contested items listed for Professor decision); Professor approves
+       the term/structure skeleton, then drafting proceeds. Landings:
+       `material-authoring-modes` §2 (stage-0), `assistant-contract` §3
+       (pre-draft negotiation as second protocol request type) + §2
+       (invented atoms are approval objects), and approval-surface section
+       "Terms introduced/changed in this batch" placed before the
+       disposition section (normative order of §2.5 preserved); land via
+       Documentation Worker after operator approve, one atomic commit,
+       guides re-pinned, manifest regen
+3. [ ] `pilot-course/AGENTS.md` (course repo, coordinated act per its rule
+       4): add to the Mode B contour — format/parser workarounds that
+       change approvable content (code style, line breaks, dropped atoms)
+       and weak-spot resolutions are escalated to the Professor BEFORE
+       applying, never patched silently; add the stage-0 step once item 2
+       lands (interim wording optional per operator)
+4. [ ] Retro-apply to batch-01: route through stage-0 (Professor approves
+       term table + atom inventory incl. the two invented assignments and
+       the JSX-bridge weak-spot), remove `(){` glue after item 1, re-issue
+       batch summary — first live exercise of the new contour
+
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)
 
 depends-on: calibration telemetry contract (closed 2026-12-06 — annex

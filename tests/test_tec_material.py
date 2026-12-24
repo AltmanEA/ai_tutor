@@ -405,6 +405,20 @@ class CodeFenceTest(unittest.TestCase):
         for atom in m.atoms:
             for link in atom.links:
                 self.assertNotIn("призрак", link.targets)
+        # Negative probe (material-format §3 fenced-inertness, pilot-001
+        # finding F1): braces inside a MARKER atom's fence must not even
+        # trigger mat.link.malformed — ordinary code like `function X() {`
+        # has to parse clean, no glue workarounds in material text.
+        probe = FRONTMATTER_OK + SEG_HEADER + (
+            "Example (probe-fence; термин): код:\n\n"
+            "```js\nfunction X() {\n  return 1\n}\n```\n")
+        m2 = parse_material(probe, file="probe.md")  # raises on false positive
+        (atom,) = m2.atoms
+        self.assertEqual(atom.type, "example")
+        self.assertEqual(atom.name, "probe-fence")
+        # Only the implicit marker-term requires link survives.
+        self.assertEqual([(l.type, tuple(l.targets)) for l in atom.links],
+                         [("requires", ("термин",))])
 
     def test_blank_line_inside_fence_does_not_split_atom(self):
         doc = FRONTMATTER_OK + SEG_HEADER + (

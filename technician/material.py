@@ -247,6 +247,34 @@ def _mask_inline_codes(text):
     return _INLINE_CODE_RE.sub(_blank, text)
 
 
+def _mask_fenced_lines(text):
+    """Blank every line inside (and including) fenced code blocks (§3).
+
+    Fence-aware line pass for the joined-atom text: once a fence opens,
+    each line — content and delimiter lines alike — is replaced by
+    same-length underscores so markers, bold runs, backticks and braces in
+    code (`function X() {`) stay inert to link scanning. Offsets and line
+    breaks are preserved so columns keep pointing at the raw source. Fence
+    state follows the same opener/closer rules as _scan_structure.
+    """
+    out = []
+    fence_open = None                     # (char, run_length) or None
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if fence_open is not None:
+            out.append("_" * len(line))
+            if _is_fence_closer(stripped, fence_open[0], fence_open[1]):
+                fence_open = None
+            continue
+        fence_m = _FENCE_OPEN_RE.match(line)
+        if fence_m:
+            out.append("_" * len(line))
+            fence_open = (fence_m.group(1)[0], len(fence_m.group(1)))
+            continue
+        out.append(line)
+    return "\n".join(out)
+
+
 def _is_fence_closer(stripped_line, char, length):
     """True when a stripped line closes a fence opened with char/length (§3).
 
@@ -509,6 +537,9 @@ def _extract_links(block, file):
     identical to the raw source so columns stay meaningful; the mask is
     applied to the joined text, so column numbers refer to the joined
     string while line numbers point at the atom's first line (deterministic).
+    Fenced code blocks are blanked before scanning (pilot-001 finding F1):
+    per §3 fenced content is fully inert, so braces in code such as
+    ``function X() {`` never reach the link grammar.
     One flat braces set may hold several typed groups: commas separate
     targets WITHIN one type group, which becomes a single Link; each
     ``type:`` introduction opens a new group. Nesting, unknown types, empty
@@ -522,7 +553,7 @@ def _extract_links(block, file):
     # atom's own text; masks preserve length so columns keep pointing at
     # the raw source characters.
     text = "\n".join(raw for _, raw in block)
-    masked = _mask_inline_codes(text)
+    masked = _mask_inline_codes(_mask_fenced_lines(text))
     start_line = block[0][0] + 1
 
     pos = 0
