@@ -613,6 +613,62 @@ pass Council before code, per the boundary litmus.
        read it for diagnostics and prepare runnable snippets for the
        operator to execute.
 
+## Material publish/promotion gap (surfaced by pilot-001, opened 2026-12-25)
+
+ depends-on: none (gap confirmed by operator report + code inspection
+ 2026-12-25); blocked behind this track: "Material batch-commit primitive"
+ item 4 (the published-by path is the missing half of "return to pilot")
+
+ Finding (pilot-001 2026-12-25, confirmed): after `commit_batch` the only
+ copy of the batch lives in the authoring region
+ (`pilot-course/.technician/mat_committed/<batch_id>/`), which the pilot
+ bundle deliberately gitignores (ADR D6, приватное состояние Technician).
+ `materials/` — the git-tracked course-materials folder of the
+ Learning-Project bundle — is produced by NOTHING: the
+ `technician-contract` §3 inventory has no publish/promotion row, and no
+ annex norm makes committed bytes a Learning-Project artifact. The pilot
+ Technician correctly reported "no function to publish to the materials
+ folder" — the gap is a spec-level planning omission of the same class as
+ the batch-commit gap (pointer-without-label / unmodeled behavior), not an
+ implementation defect. Evidence: `mat_committed/d58c8732-…` present,
+ `materials/` empty; checkpoint predicate reads `mat_committed/*` only.
+
+ Plan: canonical session prefix `sess-tec-material-publish-*`. Component
+ decisions pass Council before code, per the boundary litmus. No workaround
+ (operator ruling 2026-12-25: обход не нужен).
+
+ RESOLVED 2026-12-25: Council `sess-tec-material-publish-v2` Resolved
+ (4 roles support; first run voided by operator — brief pre-cut options;
+ v2 derived from operator requirements R1–R7). Consensus
+ `sessions/sess-tec-material-publish-v2/consensus-doc.md`; operator
+ rulings 1А–5: single-location canonical `materials/` (per-file atomic
+ landing by the Technician inside the commit flow; `mat_committed/`
+ retires; predicate rebinds to `materials/`), collision = refuse at
+ submit + explicit supersession, git act = external flow executor with
+ legal-transient + re-presented reconcile, slug rule = implementation
+ (collision refusal contract-normative), «публикация» retired
+ (зафиксировано vs закоммичено в git).
+
+ 1. [x] Council session (see RESOLVED note above) — done 2026-12-25
+ 2. [ ] Spec delta landing via Documentation Worker after operator Approve
+        (Approve given in consensus session; one atomic commit):
+        `material-authoring-contract` §3+§5, `material-format` collision
+        norm, `technician-contract` provenance annotation (NO new
+        inventory row), ADR D6 narrowing, guide re-pin + manifest
+        regeneration — per consensus Landing obligations 1
+ 3. [ ] Implementation Worker cycle: batch.py per-file landing + slug +
+        collision/supersession gate, evaluate_checkpoint rebind to
+        materials/, reconcile/re-presentation; oracle tests per batch.py
+        precedent (no torn file, idempotent re-run, zero service bytes
+        in git, collision refusal, re-presentation line)
+ 4. [ ] Operator-owned pilot-repo follow (agent executes nothing in
+        pilot-course; prepares snippets only): runbook lines, AGENTS.md
+        rule re materials/, retirement line
+ 5. [ ] Return to pilot: forward-built first batch through the real path;
+        acceptance = `materials/` non-empty in git with pedagogical file
+        names, `.technician/` fully ignored, operator commits personally
+        (2026-12-25 read-only ruling stays binding)
+
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)
 
 depends-on: calibration telemetry contract (closed 2026-12-06 — annex

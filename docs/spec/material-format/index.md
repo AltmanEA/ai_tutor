@@ -1,6 +1,6 @@
 # Material Format
 id: material-format
-Version: 0.2.1
+Version: 0.3.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/material-format.changes.md
@@ -104,7 +104,11 @@ invariant), detected at two levels:
   block; duplicate name inside the file.
 - **Semantic (course-wide)**: duplicate name across the shared name
   space; unresolvable link target; self-link; `refines`/`extends` with
-  more than one target.
+  more than one target; a topic whose file name collides with a published
+  file in the course `materials/` namespace — refused at the gate;
+  replacement proceeds only through an approved batch in explicit
+  supersession mode (consensus `sess-tec-material-publish-v2`; the name
+  derivation itself is implementation, not this format's norm).
 
 Diagnostics name file, line and column, and tag scope
 (`per-file` | `cross-file`). Per-file checks run on every commit

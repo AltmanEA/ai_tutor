@@ -1,3 +1,4 @@
+<!-- CHANGES v0.5.0: публикация материалов в materials (consensus sess-tec-material-publish-v2) -->
 <!-- CHANGES v0.4.0: rename term 'stage-0' to 'terminology negotiation' (operator approve 2026-12-25) -->
 <!-- CHANGES v0.3.0: stage-0 proposals batch-transient in §3 with renegotiation_cap_reached discard cause; submission event carries plan_version_seq and renegotiation_rounds counters in §4 (consensus sess-modeb-negotiation) -->
 <!-- CHANGES v0.2.0: Cross-references the weak-spot typology spec whose category-level totals the section 4 payload fields count (consensus sess-assistant-weak-spot-typology, operator approve 2026-12-08) -->

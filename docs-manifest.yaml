@@ -162,7 +162,7 @@ documents:
   - id: guide-material-authoring
     path: docs/guide/material-authoring/index.md
     title: Создание учебных материалов
-    version: 0.1.1
+    version: 0.2.0
     status: draft
     abstraction: reference
     type: guide
@@ -170,9 +170,9 @@ documents:
       - id: material-authoring
         version: 0.4.0
       - id: material-authoring-modes
-        version: 0.2.0
+        version: 0.4.0
       - id: material-authoring-contract
-        version: 0.2.0
+        version: 0.5.0
       - id: glossary
         version: 0.17.0
     changelog-path: CHANGELOGS/guide-material-authoring.changes.md
@@ -256,7 +256,7 @@ documents:
   - id: material-authoring-contract
     path: docs/spec/material-authoring-contract/index.md
     title: Material Authoring Contract
-    version: 0.4.0
+    version: 0.5.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -283,7 +283,7 @@ documents:
   - id: material-format
     path: docs/spec/material-format/index.md
     title: Material Format
-    version: 0.2.1
+    version: 0.3.0
     status: draft
     abstraction: format
     type: spec
@@ -326,7 +326,7 @@ documents:
   - id: technician-contract
     path: docs/spec/technician-contract/index.md
     title: Technician Contract
-    version: 0.2.0
+    version: 0.3.0
     status: draft
     abstraction: format
     type: spec

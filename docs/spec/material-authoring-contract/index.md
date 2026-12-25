@@ -1,6 +1,6 @@
 # Material Authoring Contract
 id: material-authoring-contract
-Version: 0.4.0
+Version: 0.5.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/material-authoring-contract.changes.md
@@ -55,8 +55,27 @@ technology stack; numeric bounds are shape normative, magnitudes operational.
   pre-merge batches); the modes never run concurrently on one course, so no
   sub-region split exists.
 - **Batch states:** `submitted`, `in-rounds`, `committed`, `discarded`;
-  the latter two terminal. Torn partial commits are structurally excluded
-  by state construction — no partial intermediate observable.
+  the latter two terminal. The all-or-nothing promise binds **at the
+  gate**: a batch is accepted whole or rejected whole, and no unvalidated
+  byte ever lands (consensus `sess-tec-material-publish-v2`). Landing
+  itself is per-file atomic (canonical-home bullet below): an interrupted
+  landing leaves only whole, gate-validated files and is completed by
+  idempotent re-invocation — never observable as partial success.
+- **Canonical home of committed bytes: the bundle's git-tracked
+  `materials/` folder**, addressed by pedagogical structure (one topic per
+  file per `material-format` §1). The commit lands gate-validated bytes
+  directly at `materials/`; authoring-internal identifiers (`batch_id`,
+  `meta.json` and any service identifier) never enter published paths or
+  payloads. Authoring-internal state — staging, discarded, per-batch
+  metadata, the correction-round journal (§4) — stays in the service
+  region, wholly untracked (consensus `sess-tec-material-publish-v2`,
+  operator requirements R2/R4). Git fixation of `materials/` (add +
+  commit) is bundle policy executed by an external flow actor, never by
+  the Technician; the per-batch git commit (message naming the batch
+  identity) is the rollback unit (`git revert`) and the correspondence
+  carrier on the history plane. Superseding a published file happens only
+  through a Professor-approved batch carrying an explicit supersession
+  mode (collision refusal: `material-format` §6).
 - **Rename mappings are batch-transient:** the transitive rename state
   required by the annex pre-merge ordering property (annex section 2.3)
   lives only within its batch's staging and commits or is discarded
@@ -123,8 +142,11 @@ technology stack; numeric bounds are shape normative, magnitudes operational.
 - The Course Completion Checkpoint evaluation is invoked **by the
   Professor explicitly**; no automatic on-commit trigger exists.
 - Guarantees fixed here: the evaluation is the core section 7 deterministic
-  predicate over committed state — **idempotent and re-runnable**;
-  repeated or interleaved invocations cannot flip visibility spuriously.
+  predicate over committed state — the published `materials/` tree
+  (§3 canonical home): the certified artifact **is** the consumed artifact
+  (consensus `sess-tec-material-publish-v2`) — **idempotent and
+  re-runnable**; repeated or interleaved invocations cannot flip
+  visibility spuriously.
   The state signal is **recomputed per invocation** from committed state
   and never stored independently of the predicate result.
 - The contract-visible checkpoint state is **two-valued**:

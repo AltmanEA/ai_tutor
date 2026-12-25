@@ -1,6 +1,6 @@
 # Technician Contract
 id: technician-contract
-Version: 0.2.0
+Version: 0.3.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/technician-contract.changes.md
@@ -46,7 +46,9 @@ One deterministic Python-CLI tooling package (zero-install bundle, stdlib only, 
 | Progress write | Docent → Docent | `learning-process` §2 progress points; `write-gates` §2–§8 |
 | Progress read (mastery picture) | Docent → Docent | `read-path` §2–§7 |
 | Memory/forgetting computation, candidate selection | Docent → Docent | `read-path` §2; `retention-dynamics` §2–§4; the pedagogical choice stays with the Docent |
-| Material batch commit & checkpoint evaluation | Assistant → Assistant | `material-authoring-contract` §2 write-boundary reuse; §3 batch-commit primitive (staging, atomic commit, discard); §5 checkpoint evaluation (Professor-triggered, Technician-executed, Professor-authenticated in-process channel) |
+| Material batch commit & checkpoint evaluation | Assistant → Assistant | `material-authoring-contract` §2 write-boundary reuse; §3 batch-commit primitive (staging, atomic commit, discard; landing at the canonical `materials/` home); §5 checkpoint evaluation (Professor-triggered, Technician-executed, Professor-authenticated in-process channel) |
+
+External-actor provenance annotation (consensus `sess-tec-material-publish-v2`): git fixation of published `materials/` bytes (`material-authoring-contract` §3 canonical home) is performed by the flow-executing principal outside this tooling; the tool never invokes `git` and holds no versioning authority — the annotation records an external workflow, it is not a call point.
 
 Agent-facing output is strictly machine JSON plus exit code, never natural language (`sess-technician-form` SUBJ-005 — extends the material-as-data invariant to the Technician's output). Idempotency is keyed by `step_id`; the inventory carries no magnitude, by value or by name.
 
