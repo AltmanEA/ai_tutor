@@ -1,6 +1,6 @@
 # Material Authoring Modes
 id: material-authoring-modes
-Version: 0.3.0
+Version: 0.4.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/material-authoring-modes.changes.md
@@ -72,15 +72,15 @@ validation and batch writes are Technician work
 (docs/spec/material-authoring/index.md section 1). The step loop is
 external, as in section 1 above.
 
-### 2.1 Stage-0 negotiation and the three-stage verification flow
+### 2.1 Terminology negotiation and the three-stage verification flow
 
-Each batch passes a **stage-0 negotiation** followed by three named
+Each batch passes a **terminology negotiation** followed by three named
 stages (a workflow flow, not a third gate — the two gates of
 docs/spec/material-authoring/index.md section 2 remain the sole
 acceptance semantics; the system carries no step state):
 
-0. **Stage-0 terminology & structure negotiation**: the authoring mode
-   submits the stage-0 proposal, the Professor approves it, the plan
+0. **Terminology negotiation (stage 0 of the flow)**: the authoring mode
+   submits the negotiation proposal, the Professor approves it, the plan
    **binds** drafting (deviations run the delta re-approval round);
    contract: docs/spec/material-authoring-negotiation/index.md.
  1. **Technician deterministic validation** of the submission: per-file
@@ -190,7 +190,7 @@ section 4): (i) inter-source paraphrase variance — the same concept worded
 differently across derived materials — falls under pedagogical misfit;
 (ii) the section 2.4 carry-in latent mismatch (structurally clean borrowed
 content) falls under provenance authenticity and pedagogical misfit. Two
-stage-0 declarations bind here: **semantic drift** (content departing
+negotiation declarations bind here: **semantic drift** (content departing
 from the plan's intent while approved identifiers and edges are kept) is
 undetectable under the change-tracking ban; and the Reviewer is a
 **process distance, not independence** — the stage-2 duty transfer does
@@ -224,5 +224,5 @@ smooths them.
   link closure rule.
 - consensus `sess-material-authoring-mode-a` (mode A), consensus
   `sess-material-authoring-mode-b` (mode B), consensus
-  `sess-modeb-negotiation` (stage-0 negotiation, Reviewer mode, terms
+  `sess-modeb-negotiation` (terminology negotiation, Reviewer mode, terms
   section).

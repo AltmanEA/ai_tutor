@@ -1,6 +1,6 @@
 # Material Authoring Contract
 id: material-authoring-contract
-Version: 0.3.0
+Version: 0.4.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/material-authoring-contract.changes.md
@@ -64,8 +64,8 @@ technology stack; numeric bounds are shape normative, magnitudes operational.
   failure therefore rejects the evaluated batch and preserves the
   previously committed batches (core section 7 selective recovery,
   restated at batch granularity).
-- **Stage-0 proposals are batch-transient** (consensus
-  `sess-modeb-negotiation`): an approved stage-0 proposal lives exactly
+- **Negotiation proposals are batch-transient** (consensus
+  `sess-modeb-negotiation`): an approved negotiation proposal lives exactly
   its batch's staging lifetime, is consumed by the pre-merge plan-fidelity
   check (annex section 2.3) **before** the batch-commit primitive fires,
   and is destroyed automatically at any terminal batch state; no
@@ -78,7 +78,8 @@ technology stack; numeric bounds are shape normative, magnitudes operational.
   carrying the cause. No operator-reclaim surface exists; administrative
   removal of staged or journaled data is out-of-band, under the core
   section 7 operational-controls precedent. Mode-B adds one abandonment
-  cause: `renegotiation_cap_reached` (annex section 2.1 stage-0 ceiling).
+  cause: `renegotiation_cap_reached` (annex section 2.1 terminology
+  negotiation ceiling).
 - **Escalation does not extend lifecycle.** A task pending delegation
   escalation prevents the structured input specification from completing,
   so nothing reaches the write boundary; a staged batch awaiting an
@@ -106,7 +107,7 @@ technology stack; numeric bounds are shape normative, magnitudes operational.
   annotation categories and counts, never text; no semantic change
   narrative (change-tracking ban). Mode-B `submission` events additionally
   carry two constant-size integers (consensus `sess-modeb-negotiation`):
-  `plan_version_seq` (the approved stage-0 plan version for this batch,
+  `plan_version_seq` (the approved negotiation plan version for this batch,
   non-decreasing within the batch — the identity baseline surviving
   crash-and-replay) and `renegotiation_rounds` (Professor plan
   re-approval acts, an independent counter never consuming the

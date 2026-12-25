@@ -1,6 +1,6 @@
 # Assistant Contract
 id: assistant-contract
-Version: 0.4.0
+Version: 0.5.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/assistant-contract.changes.md
@@ -66,10 +66,10 @@ are operational configuration where marked.
     priority (audit cost scales with topic breadth).
 - **Reviewer mode and invented atoms (consensus `sess-modeb-negotiation`).**
   The Assistant operates a **second prompt contract — the Reviewer — same
-  actor, no new glossary agent** (stage-0 plan,
+  actor, no new glossary agent** (negotiation plan,
   docs/spec/material-authoring-modes/index.md §2.1). The Reviewer owns:
   plan-fidelity verification (identifier/edge set-comparison of the
-  committed batch against the approved stage-0 proposal, verdict
+  committed batch against the approved negotiation proposal, verdict
   PASS/DIFF — structure only; semantic drift is a declared residual,
   modes document section 2.6); invented-atom pre-review before Professor
   display; the
@@ -93,7 +93,7 @@ are operational configuration where marked.
   count-deltas, never content diffs (shape note a).
 - **Structured mid-batch clarification:** a query-response within the metadata
   frame, not open-ended content consumption (shape note b).
-- **Pre-draft negotiation (second request type).** The stage-0 proposal /
+- **Pre-draft negotiation (second request type).** The negotiation proposal /
   approval of docs/spec/material-authoring-modes/index.md §2.1 is a
   query-response in the same metadata frame. Routing is hard: the
   pre-draft channel exists only before the batch's first draft pass;
@@ -114,7 +114,7 @@ Sections 4 and 5 are owned by docs/spec/assistant-threat-model/index.md
 `sess-modeb-negotiation`): attack scenarios A–E with their defense
 invariants, and the pre-pilot audit package (red-team corpus,
 sanitization-gate red-team, correction-round depth audit, operational-
-config population check, stage-0 form-check point). This contract keeps
+config population check, negotiation form-check point). This contract keeps
 the invariants they police (§2) and the residual declarations (§6).
 
 ## 6. Residual-risk chapter
@@ -196,4 +196,4 @@ the invariants they police (§2) and the residual declarations (§6).
   closure, 2026-12-09).
 - consensus `sess-assistant-spec` (2026-12-08) — the decision this document
   lands; consensus `sess-modeb-negotiation` (2026-12-24) — Reviewer mode,
-  pre-draft negotiation, scenario E, stage-0 audit point.
+  pre-draft negotiation, scenario E, negotiation audit point.

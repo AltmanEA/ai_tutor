@@ -1,6 +1,6 @@
 # Assistant Threat Model
 id: assistant-threat-model
-Version: 0.1.0
+Version: 0.2.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/assistant-threat-model.changes.md
@@ -23,7 +23,7 @@ declared, never gated.
   predicate binds to concrete submission-schema elements — definition,
   example, and assignment atom bodies, typed markers, link groups, and
   frontmatter provenance (docs/spec/material-format/index.md §2–§5) — never a
-  generic input string. The stage-0 proposal payload is covered by
+  generic input string. The negotiation proposal payload is covered by
   scenario E below.
 - **Attack scenarios and defense invariants:**
   - *A — `framing-pattern` carry-in:* instruction-shaped syntax from
@@ -45,7 +45,7 @@ declared, never gated.
     advisory self-hallucination signals
     (docs/spec/assistant-contract/index.md §2).
   - *E — proposal-payload injection (consensus `sess-modeb-negotiation`):*
-    free-text stage-0 proposal fields (contested items, rationales,
+    free-text negotiation proposal fields (contested items, rationales,
     translation clarifications;
     docs/spec/material-authoring-negotiation/index.md §1) carry
     instruction-shaped spans before any submission exists; A/B carriers are
@@ -70,7 +70,7 @@ declared, never gated.
 - Self-hallucination checks (docs/spec/assistant-contract/index.md §2) are
   advisory-signal classification: reproducible from payloads + journal data,
   never gating.
-- **Stage-0 audit point** (consensus `sess-modeb-negotiation`): proposal
+- **Negotiation audit point** (consensus `sess-modeb-negotiation`): proposal
   **form** checks (closed fields, enum values, no extras, rationale present
   per invented atom;
   docs/spec/material-authoring-negotiation/index.md §1) run on structured
@@ -83,11 +83,11 @@ declared, never gated.
 
 - docs/spec/assistant-contract/index.md — the owning contract: prompt
   invariants (§2), residual-risk chapter (§6), approval surface (§7).
-- docs/spec/material-authoring-negotiation/index.md — stage-0 proposal
-  fields behind scenario E and the stage-0 audit point.
+- docs/spec/material-authoring-negotiation/index.md — negotiation proposal
+  fields behind scenario E and the negotiation audit point.
 - docs/spec/weak-spot-typology/index.md — the closed typology whose
   predicates bind to the elements enumerated in §1.
 - docs/spec/examiner-contract/index.md §8 — the pre-pilot-audit precedent.
 - consensus `sess-assistant-spec` (2026-12-08) — threat model and corpus
   as decided; consensus `sess-modeb-negotiation` (2026-12-24) — scenario
-  E, stage-0 audit point, and this document's split.
+  E, negotiation audit point, and this document's split.

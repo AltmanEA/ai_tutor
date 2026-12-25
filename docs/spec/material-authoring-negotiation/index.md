@@ -1,11 +1,11 @@
 # Material Authoring Negotiation
 id: material-authoring-negotiation
-Version: 0.1.0
+Version: 0.2.0
 Status: draft
 Abstraction: conceptual
 changelog-path: CHANGELOGS/material-authoring-negotiation.changes.md
 
-The Mode B **stage-0 terminology & structure negotiation** contract: the
+The Mode B **terminology negotiation** (terminology & structure) contract: the
 structured proposal the Assistant submits before drafting any atom body,
 the Professor's approval of it as a binding plan, and the renegotiation
 loop that keeps drafting faithful to that plan. Detailized out of
@@ -14,10 +14,10 @@ documentation-rules size limit; the Mode B flow and the two approval gates
 (docs/spec/material-authoring/index.md section 2) are assumed and not
 redefined here. Decided by consensus `sess-modeb-negotiation` (2026-12-24).
 
-## 1. The stage-0 proposal
+## 1. The negotiation proposal
 
 - Before drafting any atom body, the Assistant's **authoring mode**
-  submits a structured **stage-0 proposal** with a closed field set: the
+  submits a structured **negotiation proposal** with a closed field set: the
   new-term table (term, atom type, origin label `source-derived |
   reorganized | invented` plus a source-fragment boolean, proposed
   `requires` edges), the segment skeleton, the atom inventory with
@@ -96,7 +96,7 @@ redefined here. Decided by consensus `sess-modeb-negotiation` (2026-12-24).
   section 7). There is **no numeric table cap** — the fatigue guard is
   the mechanism, not a constant.
 
-## 4. What stage-0 is not
+## 4. What the terminology negotiation is not
 
 - Not a third gate: the two gates of
   docs/spec/material-authoring/index.md section 2 remain the sole
@@ -110,7 +110,8 @@ redefined here. Decided by consensus `sess-modeb-negotiation` (2026-12-24).
 ## Cross-References
 
 - docs/spec/material-authoring-modes/index.md section 2.1 — the Mode B
-  flow stage-0 opens; sections 2.3, 2.5, 2.6 — fidelity ordering, terms
+  flow the terminology negotiation opens; sections 2.3, 2.5, 2.6 — fidelity
+  ordering, terms
   section, residual declarations.
 - docs/spec/assistant-contract/index.md sections 2, 3, 7 — Reviewer
   mode, invented atoms as approval objects, pre-draft negotiation

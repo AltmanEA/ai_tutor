@@ -17,7 +17,7 @@ documents:
   - id: assistant-contract
     path: docs/spec/assistant-contract/index.md
     title: Assistant Contract
-    version: 0.4.0
+    version: 0.5.0
     status: draft
     abstraction: format
     type: spec
@@ -26,7 +26,7 @@ documents:
   - id: assistant-threat-model
     path: docs/spec/assistant-threat-model/index.md
     title: Assistant Threat Model
-    version: 0.1.0
+    version: 0.2.0
     status: draft
     abstraction: format
     type: spec
@@ -256,7 +256,7 @@ documents:
   - id: material-authoring-contract
     path: docs/spec/material-authoring-contract/index.md
     title: Material Authoring Contract
-    version: 0.3.0
+    version: 0.4.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -265,7 +265,7 @@ documents:
   - id: material-authoring-modes
     path: docs/spec/material-authoring-modes/index.md
     title: Material Authoring Modes
-    version: 0.3.0
+    version: 0.4.0
     status: draft
     abstraction: conceptual
     type: spec
@@ -274,7 +274,7 @@ documents:
   - id: material-authoring-negotiation
     path: docs/spec/material-authoring-negotiation/index.md
     title: Material Authoring Negotiation
-    version: 0.1.0
+    version: 0.2.0
     status: draft
     abstraction: conceptual
     type: spec
