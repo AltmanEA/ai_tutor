@@ -607,11 +607,15 @@ pass Council before code, per the boundary litmus.
        "Pilot course creation" item 3 submission step); remove the pilot
        agent's workaround need
        OPERATOR-RULE (2026-12-25, binding): the pilot run happens IN
-       `~/projects/pilot-course/` and is executed BY THE OPERATOR
-       personally. Agents of this repository treat that repo as READ-ONLY
-       — never write into it, never run the batch/pilot there; at most
-       read it for diagnostics and prepare runnable snippets for the
-       operator to execute.
+        `~/projects/pilot-course/`. Agents of this repository treat that
+        repo as READ-ONLY — never write into it, never run the
+        batch/pilot there; at most read it for diagnostics and prepare
+        runnable snippets for the operator to execute. AMENDMENT
+        2026-12-25: the batch git-act (commit + reconcile after
+        commit_batch) belongs to the PILOT agent (pilot AGENTS rule 7,
+        see "Material publish/promotion gap" item 5); other git acts
+        operator-owned. ai_tutor agents write into pilot-course only on
+        an explicitly commissioned act (docs act 2026-12-25).
 
 ## Material publish/promotion gap (surfaced by pilot-001, opened 2026-12-25)
 
@@ -719,13 +723,26 @@ pass Council before code, per the boundary litmus.
         rule 2b subtree list + API line gained reconcile_fixation;
         operator runbook — per-batch git commit then reconcile_fixation,
         pending_git_commit window check, retirement line per D1 residual;
-        pilot-001 legacy mat_committed note). Operator applies personally
-        to pilot-course (read-only ruling binding); acceptance folds into
-        item 5
+        pilot-001 legacy mat_committed note). APPLIED 2026-12-25 BY
+        OPERATOR REQUEST (pilot docs act commit 01048c6 in pilot-course:
+        AGENTS.md 0.4.0 — rule 1 landing rewrite, rule 2b mat_batches/
+        mat_committed-retired, NEW rule 7 batch git-act, API line
+        reconcile_fixation; README step 6 + D6 vocabulary + inventory
+        rows; .gitignore .technician/; plus 6983f18 skeleton samples
+        removed, 5cd63ef glossary PROMPT tracked)
  5. [ ] Return to pilot: forward-built first batch through the real path;
         acceptance = `materials/` non-empty in git with pedagogical file
-        names, `.technician/` fully ignored, operator commits personally
-        (2026-12-25 read-only ruling stays binding)
+        names, `.technician/` fully ignored. OPERATOR RULING 2026-12-25
+        (amendment to 3А, recorded in pilot AGENTS rule 7): the batch
+        git-act is executed by the PILOT AGENT (strict manifest paths,
+        dirty-state stop, no amend/push/rebase, reconcile self-check);
+        other git acts stay operator-owned. ai_tutor agents keep
+        pilot-course read-only EXCEPT acts the operator explicitly
+        commissions (docs act 2026-12-25 was such an act). Ready state
+        2026-12-25: batch 8f8da68c landed (materials/ two pedagogical
+        files, digests match manifest), awaiting the agent's git-act +
+        reconcile per pilot AGENTS rule 7; prompt for the pilot agent at
+        sessions/sess-tec-material-publish-v2/pilot-item5-agent-prompt.md
 
 ## Post-pilot calibration validation (follow-on: sess-calibration-telemetry, opened 2026-12-06)
 
