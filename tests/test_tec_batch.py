@@ -86,11 +86,15 @@ COURSE = "course-batch-1"
 
 FRONTMATTER_OK = "---\nformat_version: 1.0.0\n---\n"
 TOPIC_HEADER = "# Тема курса\n\n## Сегмент\n\n"
+TOPIC_HEADER_2 = "# Вторая тема\n\n## Сегмент\n\n"
 DEF_ALPHA = "**Алгебра** — наука о структурах и операциях над ними.\n"
 DEF_BETA = "**Геометрия** — наука о пространствах и формах.\n"
 
 VALID_DOC_1 = FRONTMATTER_OK + TOPIC_HEADER + DEF_ALPHA
-VALID_DOC_2 = FRONTMATTER_OK + TOPIC_HEADER + DEF_BETA
+# Mechanical update (publish cycle): VALID_DOC_2 carries its OWN topic —
+# the landing gate derives file names from the topic, so a two-file batch
+# (a.md=DOC_1, b.md=DOC_2) must not collide within-batch.
+VALID_DOC_2 = FRONTMATTER_OK + TOPIC_HEADER_2 + DEF_BETA
 
 # Syntactically invalid material (no frontmatter) — refusal paths.
 BAD_DOC = "Это просто текст без frontmatter и темы.\n"
@@ -193,7 +197,7 @@ def crj_kinds(region):
 
 
 def subtree_ids(region, subtree):
-    """Batch directory names present under one of mat_staging|mat_committed|
+    """Batch directory names present under one of mat_staging|mat_batches|
     mat_discarded ([] when the subtree is absent or empty)."""
     root = os.path.join(region, "mat_%s" % subtree)
     if not os.path.isdir(root):
@@ -264,11 +268,18 @@ def parse_iso_ts(value):
 # ---------------------------------------------------------------------------
 
 class BatchTestCase(unittest.TestCase):
+    # Mechanical update (publish cycle impl-run-2026-12-25T13-49-41-1):
+    # the region sits one level under the tmp dir so the sibling-derivation
+    # of materials_dir (dirname(region)/materials) resolves INSIDE the
+    # per-test tmp tree — the pilot layout (.technician region + materials
+    # sibling, postures P2/P3 of the target task).
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="tec-batch-")
         self.addCleanup(self.tmp.cleanup)
-        self.region = self.tmp.name
+        self.region = os.path.join(self.tmp.name, "authoring")
+        self.materials_dir = os.path.join(self.tmp.name, "materials")
+        os.makedirs(self.region, exist_ok=True)
 
     # -- convenience -------------------------------------------------------
 
@@ -290,7 +301,7 @@ class BatchTestCase(unittest.TestCase):
     def commit_ok(self, batch_id, config=None):
         return commit_batch(self.region, COURSE, batch_id,
                             config if config is not None else make_config(),
-                            now=NOW)
+                            now=NOW, materials_dir=self.materials_dir)
 
 
 # ---------------------------------------------------------------------------
@@ -378,7 +389,7 @@ class SubmitRefusalTest(BatchTestCase):
         # ZERO staging dir creation: no batch directory appeared anywhere.
         self.assertEqual(subtree_ids(self.region, "staging"), [])
         self.assertEqual(subtree_ids(self.region, "discarded"), [])
-        self.assertEqual(subtree_ids(self.region, "committed"), [])
+        self.assertEqual(subtree_ids(self.region, "batches"), [])
         # A mat.rejection CRJ event was journaled with the namespaced code.
         self.assertIn("mat.rejection", crj_kinds(self.region))
         entry = [e for e in crj_entries(self.region)
@@ -434,7 +445,7 @@ class SubmitRefusalTest(BatchTestCase):
                               now=NOW)
         self.assert_refusal_shape(result)
         self.assertEqual(subtree_ids(self.region, "staging"), [])
-        self.assertEqual(subtree_ids(self.region, "committed"), [])
+        self.assertEqual(subtree_ids(self.region, "batches"), [])
 
 
 # ---------------------------------------------------------------------------
@@ -453,7 +464,7 @@ class SupersessionTest(BatchTestCase):
         # Predecessor moved to mat_discarded with cause "superseded".
         self.assertEqual(subtree_ids(self.region, "staging"), [new_id])
         self.assertEqual(subtree_ids(self.region, "discarded"), [old_id])
-        self.assertEqual(subtree_ids(self.region, "committed"), [])
+        self.assertEqual(subtree_ids(self.region, "batches"), [])
         # CRJ: batch_discarded(cause superseded) precedes the new submission.
         kinds = crj_kinds(self.region)
         self.assertIn("mat.batch_discarded", kinds)
@@ -471,11 +482,11 @@ class SupersessionTest(BatchTestCase):
     def test_committed_batch_is_never_superseded(self):
         committed_id = self.submit_ok()
         self.commit_ok(committed_id)
-        self.assertIn(committed_id, subtree_ids(self.region, "committed"))
+        self.assertIn(committed_id, subtree_ids(self.region, "batches"))
         # A fresh submission stages normally; the committed batch stays put.
         new_id = self.submit_ok(now=LATER)
         self.assertEqual(subtree_ids(self.region, "staging"), [new_id])
-        self.assertEqual(subtree_ids(self.region, "committed"),
+        self.assertEqual(subtree_ids(self.region, "batches"),
                          [committed_id])
         self.assertEqual(subtree_ids(self.region, "discarded"), [],
                          "a committed batch is NEVER superseded/discarded")
@@ -488,17 +499,29 @@ class SupersessionTest(BatchTestCase):
 class CommitTest(BatchTestCase):
 
     def test_commit_moves_whole_batch_dir_to_committed(self):
+        # Mechanical update (publish cycle, postures P2/P3 + B2/B9): the
+        # commit transition is staging -> mat_batches/; material bytes land
+        # into materials/ (per-file atomic) and leave the batch home, which
+        # keeps meta.json + manifest.json only.
         batch_id = self.submit_ok(
             make_contents(files={"a.md": VALID_DOC_1, "b.md": VALID_DOC_2}))
         self.commit_ok(batch_id)
         self.assertEqual(subtree_ids(self.region, "staging"), [])
-        self.assertIn(batch_id, subtree_ids(self.region, "committed"))
-        # Torn partial commit unobservable: the committed dir is WHOLE —
-        # every material file plus meta.json landed together.
-        committed = batch_dir(self.region, "committed", batch_id)
-        self.assertTrue(os.path.isfile(os.path.join(committed, "a.md")))
-        self.assertTrue(os.path.isfile(os.path.join(committed, "b.md")))
-        self.assertTrue(os.path.isfile(os.path.join(committed, "meta.json")))
+        self.assertIn(batch_id, subtree_ids(self.region, "batches"))
+        # Torn partial commit unobservable: every material file landed
+        # WHOLE in materials/ (byte-identical) together with meta+manifest
+        # in the batch home.
+        home = batch_dir(self.region, "batches", batch_id)
+        self.assertTrue(os.path.isfile(os.path.join(home, "meta.json")))
+        self.assertTrue(os.path.isfile(os.path.join(home, "manifest.json")))
+        published = sorted(os.listdir(self.materials_dir))
+        self.assertEqual(len(published), 2)
+        texts = set()
+        for name in published:
+            with open(os.path.join(self.materials_dir, name),
+                      encoding="utf-8") as fh:
+                texts.add(fh.read())
+        self.assertEqual(texts, {VALID_DOC_1, VALID_DOC_2})
 
     def test_commit_missing_batch_refused_batch_not_found(self):
         self.submit_ok()
@@ -511,13 +534,24 @@ class CommitTest(BatchTestCase):
         self.assertEqual(len(subtree_ids(self.region, "staging")), 1)
 
     def test_commit_already_committed_batch_refused_batch_not_found(self):
+        # Mechanical update (publish cycle, B3 posture change): a batch
+        # wholly in mat_batches/ with fixation "fixed" is no longer "not
+        # found" — re-commit is an accepted idempotent no-op; a batch
+        # absent from BOTH staging and mat_batches still refuses
+        # mat.round.batch-not-found.
         batch_id = self.submit_ok()
         self.commit_ok(batch_id)
         result = commit_batch(self.region, COURSE, batch_id, make_config(),
-                              now=LATER)
+                              now=LATER, materials_dir=self.materials_dir)
+        self.assertEqual(result.get("result"), "accepted",
+                         "commit on a fixed batch is an idempotent no-op")
+        self.assertEqual(subtree_ids(self.region, "batches"), [batch_id])
+        result = commit_batch(self.region, COURSE,
+                              "00000000-0000-4000-8000-000000000000",
+                              make_config(), now=LATER,
+                              materials_dir=self.materials_dir)
         self.assertEqual(result.get("result"), "refused")
         self.assertEqual(result.get("code"), "mat.round.batch-not-found")
-        self.assertEqual(subtree_ids(self.region, "committed"), [batch_id])
 
     def test_commit_revalidation_failure_refuses_staging_untouched(self):
         batch_id = self.submit_ok()
@@ -543,7 +577,7 @@ class CommitTest(BatchTestCase):
     def test_commit_rename_target_exists_refuses_fail_closed(self):
         batch_id = self.submit_ok()
         # Plant the rename target BEFORE the commit (id known after submit).
-        target = batch_dir(self.region, "committed", batch_id)
+        target = batch_dir(self.region, "batches", batch_id)
         os.makedirs(target)
         with open(os.path.join(target, "stale.txt"), "w",
                   encoding="utf-8") as fh:
@@ -898,23 +932,20 @@ class CheckpointTest(BatchTestCase):
                          "checkpoint-passed",
                          "PASS is recomputed from committed state, never "
                          "served from a stored result")
-        # Plant a CORRUPT batch directly in the committed tree (bypassing
-        # the commit gate): a later evaluation must flip back by
-        # revalidation. This proves no stored cache exists.
-        rogue_id = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2"
-        rogue_dir = batch_dir(self.region, "committed", rogue_id)
-        os.makedirs(rogue_dir)
-        with open(os.path.join(rogue_dir, "meta.json"), "w",
-                  encoding="utf-8") as fh:
-            json.dump({"state": "submitted", "mode": "A"}, fh)
-        with open(os.path.join(rogue_dir, "broken.md"), "w",
+        # Plant a CORRUPT published file directly in the materials tree
+        # (bypassing the commit gate): a later evaluation must flip back by
+        # revalidation. This proves no stored cache exists. Mechanical
+        # update (publish cycle, B8 rebind): the predicate reads the
+        # published materials/ tree, not a committed-batch tree.
+        with open(os.path.join(self.materials_dir, "rogue.md"), "w",
                   encoding="utf-8") as fh:
             fh.write(BAD_DOC)
         third = evaluate_checkpoint(self.region, COURSE, True,
-                                    make_config(), now=LATER)
+                                    make_config(), now=LATER,
+                                    materials_dir=self.materials_dir)
         self.assertEqual(third.get("checkpoint_state"),
                          "authoring-in-progress",
-                         "a committed batch that fails revalidation flips "
+                         "a published file that fails revalidation flips "
                          "the state back (recompute-only contract)")
 
     def test_checkpoint_result_carries_no_batch_enumeration(self):
@@ -922,10 +953,12 @@ class CheckpointTest(BatchTestCase):
         self.commit_ok(batch_id)
         result = evaluate_checkpoint(self.region, COURSE, True,
                                      make_config(), now=NOW)
+        # Mechanical update (publish cycle, B6): the re-presentation key
+        # pending_git_commit (an int — no enumeration) joins the shape.
         self.assertEqual(set(result.keys()),
-                         {"result", "checkpoint_state"},
-                         "checkpoint returns ONLY the two-valued state — "
-                         "no committed/discarded batch enumeration")
+                         {"result", "checkpoint_state", "pending_git_commit"},
+                         "checkpoint returns ONLY the two-valued state + "
+                         "the pending count — no batch enumeration")
 
     def test_checkpoint_event_is_counts_only(self):
         batch_id = self.submit_ok()
@@ -1159,12 +1192,14 @@ class LeakProbeTest(BatchTestCase):
                 self.assertNotIn(LEAK_PROBE_TOKEN, value,
                                  "CRJ line %d leaks planted material text"
                                  % lineno)
-        # Positive control: the scan CAN see planted text — the committed
-        # material file carries the probe token right now.
-        committed_file = os.path.join(
-            batch_dir(self.region, "committed", batch2), "probe.md")
-        self.assertTrue(os.path.isfile(committed_file))
-        with open(committed_file, encoding="utf-8") as fh:
+        # Positive control: the scan CAN see planted text — the published
+        # material file carries the probe token right now. Mechanical
+        # update (publish cycle, B9): committed bytes live in materials/,
+        # the batch home keeps meta+manifest only.
+        published = os.path.join(self.materials_dir,
+                                 sorted(os.listdir(self.materials_dir))[0])
+        self.assertTrue(os.path.isfile(published))
+        with open(published, encoding="utf-8") as fh:
             self.assertIn(LEAK_PROBE_TOKEN, fh.read())
 
 
@@ -1276,7 +1311,7 @@ class TeardownTest(BatchTestCase):
         staged_id = self.submit_ok(make_contents(files={"probe.md":
                                                         PROBE_DOC}))
         self.assertEqual(subtree_ids(self.region, "staging"), [staged_id])
-        self.assertEqual(subtree_ids(self.region, "committed"),
+        self.assertEqual(subtree_ids(self.region, "batches"),
                          [committed_id])
         self.assertEqual(subtree_ids(self.region, "discarded"),
                          [discarded_id])
@@ -1289,7 +1324,7 @@ class TeardownTest(BatchTestCase):
                          "course-end horizon: the region directory itself "
                          "must be removed")
         for subtree, batch_id in (("staging", staged_id),
-                                  ("committed", committed_id),
+                                  ("batches", committed_id),
                                   ("discarded", discarded_id)):
             self.assertFalse(
                 os.path.isdir(batch_dir(self.region, subtree, batch_id)),

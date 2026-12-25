@@ -24,7 +24,9 @@ Spec anchors (docs/spec/material-format/index.md v0.2.1, binding givens):
   references legal.
 - §6 Two-level errors: per-file syntax diagnostics vs. course-wide
   semantic diagnostics; every diagnostic names file, line, column, scope
-  and a stable closed-enum ``mat.*`` rule id.
+  and a stable closed-enum ``mat.*`` rule id. §6 of material-format 0.3.0
+  also carries the collision-refusal norm (the batch publish gate owns
+  enforcement; name derivation is implementation — see ``topic_filename``).
 - technician-contract §3 (material validation row) + §6 hash-vs-value:
   ``content_digest()`` covers identifier/structural fields only via
   ``technician.canon.hash_payload(INPUT_HASH_TAG, ...)`` — never raw body
@@ -41,17 +43,24 @@ Public surface (frozen by tests/test_tec_material.py):
   .body, .line_number), ``Link`` (.type, .targets),
   ``Segment`` (.title, .line_number), ``Diagnostic`` (scope, rule, file,
   line, col, message).
+- ``topic_filename(topic) -> "<slug>.md" | None`` — deterministic
+  pedagogical file name for a topic heading (publish cycle,
+  target-task impl-run-2026-12-25T13-49-41-1 §Public surface: the slug
+  rule is implementation per material-format 0.3.0 §6; pure over the
+  parsed topic — no batch/service identifiers ever enter the name).
 
 Purity guarantees (AC #9): pure functions only — no filesystem I/O, no
 globals mutation, no randomness; identical input yields identical output
 including diagnostic order (deterministic sort keys throughout).
 """
 import re
+import unicodedata as _unicodedata
 
 from technician import canon
 
 __all__ = ["Atom", "Diagnostic", "Link", "MaterialSyntaxError",
-           "ParsedMaterial", "Segment", "parse_material", "validate_files"]
+           "ParsedMaterial", "Segment", "parse_material", "topic_filename",
+           "validate_files"]
 
 DEFAULT_FILE_NAME = "<material>"
 
@@ -970,3 +979,29 @@ def validate_files(materials):
 
     diags.sort(key=lambda d: (d.file, d.line, d.col, d.rule, d.message))
     return diags
+
+
+def topic_filename(topic):
+    """Deterministic pedagogical file name for a topic heading (the slug
+    rule is implementation per material-format 0.3.0 §6; the collision
+    refusal norm is enforced by the batch publish gate).
+
+    Rule (deterministic, Unicode-preserving, closed): NFKC-normalize ->
+    strip -> casefold -> every run of characters outside ``[\\w-]``
+    (Unicode word characters, underscores included) becomes a single ``-``
+    -> strip leading/trailing ``-`` -> append ``.md``. Pure over the
+    parsed topic (parsed values only; no batch/service identifiers ever
+    enter the name — identical topic yields identical name). Non-string
+    or slug-empty-after-rule inputs return ``None`` (the batch gate turns
+    ``None`` into a refusal). Pure function: no I/O, no globals mutation,
+    no randomness.
+    """
+    if not isinstance(topic, str):
+        return None
+    folded = _unicodedata.normalize("NFKC", topic).strip().casefold()
+    # Every run outside [\w-] (Unicode word chars) collapses to one dash;
+    # edge dashes then strip, so a punctuation-only topic lands empty.
+    slug = re.sub(r"[^\w-]+", "-", folded, flags=re.UNICODE).strip("-")
+    if not slug:
+        return None
+    return slug + ".md"

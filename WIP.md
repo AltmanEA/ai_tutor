@@ -656,11 +656,59 @@ pass Council before code, per the boundary litmus.
         norm, `technician-contract` provenance annotation (NO new
         inventory row), ADR D6 narrowing, guide re-pin + manifest
         regeneration — per consensus Landing obligations 1
- 3. [ ] Implementation Worker cycle: batch.py per-file landing + slug +
+ 3. [x] Implementation Worker cycle: batch.py per-file landing + slug +
         collision/supersession gate, evaluate_checkpoint rebind to
         materials/, reconcile/re-presentation; oracle tests per batch.py
         precedent (no torn file, idempotent re-run, zero service bytes
-        in git, collision refusal, re-presentation line)
+        in git, collision refusal, re-presentation line) —
+        done 2026-12-25: cycle `sess-tec-impl-batch-publish/
+        impl-run-2026-12-25T13-49-41-1` GREEN iteration 1 (63 oracle tests
+        new + full suite 613 green in both worktree and main tree; operator
+        pre-cycle rulings: whitelist as proposed, git-less reconcile posture
+        — manifest {slug: digest} + `reconcile_fixation` disk-close called
+        by the flow executor after git commit, Technician never invokes git
+        (R6); committed-batch home `mat_batches/<id>/` meta+manifest,
+        `mat_committed/` retired — never created or read); `technician/
+        batch.py` (per-file atomic landing temp-inside-materials + fsync +
+        os.replace, keyword > sibling-of-region materials_dir derivation,
+        within-batch duplicate-slug refuse, digest-based cross-batch
+        collision gate `mat.round.collision` (identical bytes = not a
+        collision), supersession closed enum refuse/replace in meta+manifest,
+        commit sequence rename staging->mat_batches->landing->manifest->
+        strip-bytes->fixation pending, idempotent completion re-run on
+        pending, honest pending + crash-tail re-land in
+        `reconcile_fixation`, whole-tree checkpoint rebind to materials/ +
+        mode-B provenance over mat_batches, `pending_git_commit`
+        re-presentation on every dict-shaped accepted result (refusals
+        never carry it; sweep keeps list shape), purge NOT extended per D1
+        residual); `technician/material.py` gained public `topic_filename`
+        (NFKC -> strip -> casefold -> non-[word|-] runs -> '-' -> strip
+        dashes -> '.md', Unicode-preserving, degenerate -> None — slug rule
+        is implementation per material-format 0.3.0 §6, collision norm
+        enforced at the gate); `tests/test_tec_batch_publish.py` oracle
+        landed (63 tests, 11 classes; sealed before Code Author, final
+        78bea1eb…); orchestrator mechanical rework of sealed
+        test_tec_batch.py (mat_committed pins -> mat_batches+materials
+        retarget, commit-on-fixed posture change accepted idempotent no-op,
+        checkpoint fixture reads materials/, VALID_DOC_2 gained own topic —
+        otherwise within-batch slug collision; 64 sealed tests stayed green
+        byte-identical, 16 re-targeted); Code Author adjudicated 5 oracle
+        fixture defects (3x sorted-order literal vs sorted() helper —
+        codepoint в<т; 1x CRJ >=3 floor unreachable under the sealed no-commit-
+        event posture -> >=2; 1x pending==1 asserted after a CLEAN reconcile
+        that correctly closes -> checked on the open window + closed 0; all
+        test-side, zero real implementation defects); orchestrator probes
+        10/10 beyond the oracle (slug-collision across distinct topic
+        strings A/B vs A B, crash-mid-landing whole-files + re-run
+        completion + reconcile close, supersession end-to-end + manifest
+        mode, re-presentation across all dict surfaces + refusal key
+        absence, mat_committed decoy ignored + tamper/provenance flips,
+        hostile-region reconcile never raises + no id leak, purge leaves
+        materials/ intact per residual, identical-bytes re-land, sibling
+        derivation, full-file CRJ leak scan + hex-only digests); path-gate
+        PASS 4 paths, Tier-2 clean, git-execution scan clean (docstring
+        provenance mentions only); cycle artifacts under
+        sessions/sess-tec-impl-batch-publish/impl-run-2026-12-25T13-49-41-1/
  4. [ ] Operator-owned pilot-repo follow (agent executes nothing in
         pilot-course; prepares snippets only): runbook lines, AGENTS.md
         rule re materials/, retirement line
