@@ -709,9 +709,19 @@ pass Council before code, per the boundary litmus.
         PASS 4 paths, Tier-2 clean, git-execution scan clean (docstring
         provenance mentions only); cycle artifacts under
         sessions/sess-tec-impl-batch-publish/impl-run-2026-12-25T13-49-41-1/
- 4. [ ] Operator-owned pilot-repo follow (agent executes nothing in
+ 4. [x] Operator-owned pilot-repo follow (agent executes nothing in
         pilot-course; prepares snippets only): runbook lines, AGENTS.md
-        rule re materials/, retirement line
+        rule re materials/, retirement line —
+        done 2026-12-25: insertable snippets landed
+        `sessions/sess-tec-material-publish-v2/pilot-followup-snippets.md`
+        (README step-6 fixation block + D6 vocabulary; README «Что где
+        лежит» materials/ + .technician/ rows; AGENTS.md rule 1 rewrite +
+        rule 2b subtree list + API line gained reconcile_fixation;
+        operator runbook — per-batch git commit then reconcile_fixation,
+        pending_git_commit window check, retirement line per D1 residual;
+        pilot-001 legacy mat_committed note). Operator applies personally
+        to pilot-course (read-only ruling binding); acceptance folds into
+        item 5
  5. [ ] Return to pilot: forward-built first batch through the real path;
         acceptance = `materials/` non-empty in git with pedagogical file
         names, `.technician/` fully ignored, operator commits personally
