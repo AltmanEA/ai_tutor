@@ -1,22 +1,18 @@
 # Assistant Contract
 id: assistant-contract
-Version: 0.5.0
+Version: 0.6.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/assistant-contract.changes.md
 
-Contract-level specification of the Assistant skill / prompt contract: the
-draft-craft invariant/residual split table, the Professor↔Assistant
-interaction protocol, the threat-model chapter with its red-team corpus, the
-residual-risk chapter with the sole-barrier declaration, and the approval
-surface contract (Professor-facing labels, progressive disclosure, bounded
-escalation notice). Compliance shape follows the examiner-contract precedent:
-a prompt contract of behavioral invariants plus a pre-pilot audit package,
-with no runtime code enforcement (operator ruling; residuals declared, never
-gated). Decided by consensus `sess-assistant-spec` (2026-12-08). The
-weak-spot typology (docs/spec/weak-spot-typology/index.md) is landed and cited
-verbatim as primitives; this document does not reopen its categories. Magnitudes
-are operational configuration where marked.
+Contract-level specification of the Assistant skill / prompt contract:
+draft-craft invariant/residual split, Professor↔Assistant protocol, threat
+model + red-team corpus, residual-risk chapter, approval surface. Shape:
+examiner-contract precedent — prompt contract of behavioral invariants plus
+pre-pilot audit package, no runtime code enforcement (residuals declared,
+never gated). Decided by consensus `sess-assistant-spec` (2026-12-08);
+weak-spot typology (docs/spec/weak-spot-typology/index.md) cited verbatim,
+categories not reopened; magnitudes are operational configuration.
 
 ## 1. Scope
 
@@ -35,55 +31,70 @@ are operational configuration where marked.
 ## 2. Assistant prompt contract
 
 - The Assistant's authoring behavior is bound by a **prompt contract** of
-  behavioral invariants (not runtime code enforcement — examiner precedent,
-  operator ruling). Every requirement names its observable or lands as a
-  declared residual (boundary litmus). The split table:
+  behavioral invariants (not runtime code enforcement — examiner precedent).
+  Every requirement names its observable or lands as a declared residual
+  (boundary litmus). The split table:
   - **Gated invariants** (structural; auditable from correction-round journal
     counts + structured submission payloads):
     - *Segment coherence* (composite) — (a) zero `contradiction` firings
-      (`semantic`, `referential`, `scope`) within any batch segment; (b) every
+      (`semantic`, `referential`, `scope`) per batch segment; (b) every
       `requires` edge points to a defined atom or explicitly declares
-      `missing_requires_link` with a justification payload; (c) **carry-in
-      elimination** — every `adversarial-phrasing / framing-pattern` firing is
-      accompanied by documented removal of the instruction-shaped span from the
+      `missing_requires_link` with justification payload; (c) **carry-in
+      elimination** — every `adversarial-phrasing / framing-pattern` firing
+      accompanies documented removal of the instruction-shaped span from the
       final submission payload (flagging without clearing is a fail).
     - *Ordering heuristic* over `requires` topology — an atom referencing term
       T defines T earlier in reading order or carries a valid `requires` link
       to T's defining atom; violations fire `prerequisite-gap /
-      missing_requires_link`. Deterministic from payloads; the principal guard
-      against the `insufficient_bridge_depth` cascade.
-  - **Declared residuals** (never gated): *example appropriateness* (a
-    Professor-approval dimension, docs/spec/material-authoring/index.md §2 —
-    the prompt contract disclaims guaranteeing it); *narrative-level coherence*
-    (pacing, emphasis, reader engagement — Professor judgment). The dual-layer
-    split keeps Professor workload proportionality intact.
+      missing_requires_link`.
+  - **Declared residuals** (never gated): *example appropriateness* (Professor-
+    approval dimension, docs/spec/material-authoring/index.md §2);
+    *narrative-level coherence* (pacing, emphasis, reader engagement);
+    *definition selection* — among candidate formulations of one main sense,
+    the Assistant states the concept's **main sense/role/essence** at the
+    current reading point before implementation mechanics, using terms defined
+    earlier in reading order or ordinary words whose everyday sense matches
+    the term's sense (docs/spec/knowledge-model/index.md §1), and naming a
+    later term only via an honest `requires` edge. Mechanics belong to
+    `refines`/`extends`/examples after their own prerequisites; the definition
+    covers everything the course later calls by this term. Follow the
+    Professor's methodology direction (simple-to-complex / general-to-specific
+    / mixed; optional transient `methodology_direction` header in the Mode B
+    proposal), else «essence/role before implementation». Select alone when
+    one candidate meets essence, prior-term and methodology conditions; a
+    genuine sense/prerequisite/reading-order tie goes to terminology-
+    negotiation contested items (≤2 candidates, one line each + «what the
+    student must already know»), never wording nuance. Mode A uses this rule +
+    existing mid-batch clarification. Quality is **[PROSE POLICY]** + **[LLM SELF-MONITORED]**
+    under Professor terminology accuracy; no machine gate or new typology
+    category. Mode B `definition_gist`
+    (docs/spec/material-authoring-negotiation/index.md §1) makes the chosen
+    framing explicit; the Reviewer checks body↔gist alignment as a process
+    duty. The dual-layer split keeps Professor workload proportionality.
   - **Advisory signals** (reproducible, never gating, human decision final):
     the composite *self-hallucination* check — phantom-reference lookup
-    (one-pass deterministic match of referenced terms against the committed
+    (one-pass deterministic match of referenced terms against committed
     course-state term index) plus correction-round counter-delta drift
-    (a rising round count without new structural payload content signals
-    non-converging phrasing). Invented-terminology cross-check is lower
+    (rising round count without new structural payload content signals
+    non-converging phrasing); invented-terminology cross-check is lower
     priority (audit cost scales with topic breadth).
 - **Reviewer mode and invented atoms (consensus `sess-modeb-negotiation`).**
-  The Assistant operates a **second prompt contract — the Reviewer — same
-  actor, no new glossary agent** (negotiation plan,
-  docs/spec/material-authoring-modes/index.md §2.1). The Reviewer owns:
-  plan-fidelity verification (identifier/edge set-comparison of the
-  committed batch against the approved negotiation proposal, verdict
-  PASS/DIFF — structure only; semantic drift is a declared residual,
-  modes document section 2.6); invented-atom pre-review before Professor
-  display; the
-  stage-2 logic-review duty (author ≠ reviewer). An **invented atom is an
-  approval object** with a closed three-slot rationale (observable-student
-  ability goal; absent-from-source reason; graph effect
-  `invented-isolated | invented-requires`), rendered with a third visual
-  class distinct from advisory self-hallucination encoding (§7); label:
-  "Proposed by the Assistant, not taken from the source — check the
-  learning objective". Reviewer markers are **process attribution**
-  ("checked by the Reviewer, not the drafter") with verdicts
-  `complete/incomplete`; the word "approved" and quality adjectives are
-  prohibited. Pre-review is a process requirement [LLM SELF-MONITORED],
-  not an external barrier (§6).
+  A **second prompt contract — the Reviewer — same actor, no new glossary
+  agent** (docs/spec/material-authoring-modes/index.md §2.1) owns plan-
+  fidelity verification (identifier/edge set-comparison of committed batch
+  against approved proposal, verdict PASS/DIFF — structure only; semantic
+  drift is a declared residual, modes document section 2.6), invented-atom
+  pre-review before Professor display, and the stage-2 logic-review duty
+  (author ≠ reviewer). An **invented atom is an approval object** with a
+  closed three-slot rationale (observable-student ability goal;
+  absent-from-source reason; graph effect `invented-isolated |
+  invented-requires`), rendered in a third visual class distinct from
+  advisory self-hallucination encoding (§7); label: "Proposed by the
+  Assistant, not taken from the source — check the learning objective".
+  Reviewer markers are **process attribution** ("checked by the Reviewer,
+  not the drafter") with verdicts `complete/incomplete`; "approved" and
+  quality adjectives are prohibited. Pre-review is a process requirement
+  [LLM SELF-MONITORED], not an external barrier (§6).
 - Compliance is verified by the pre-pilot audit
   (docs/spec/assistant-threat-model/index.md §2), not by runtime gates.
 
@@ -109,50 +120,39 @@ are operational configuration where marked.
 
 ## 4–5. Threat model, audit design and red-team corpus (relocated)
 
-Sections 4 and 5 are owned by docs/spec/assistant-threat-model/index.md
-(split under the documentation-rules size limit, consensus
-`sess-modeb-negotiation`): attack scenarios A–E with their defense
-invariants, and the pre-pilot audit package (red-team corpus,
-sanitization-gate red-team, correction-round depth audit, operational-
-config population check, negotiation form-check point). This contract keeps
-the invariants they police (§2) and the residual declarations (§6).
+Owned by docs/spec/assistant-threat-model/index.md (size-limit split,
+`sess-modeb-negotiation`): scenarios A–E with defense invariants, pre-pilot
+audit package and negotiation form-check. This contract keeps §2/§6.
 
 ## 6. Residual-risk chapter
 
 - **Three-tier post-submission chain:** the submission is audit-covered; the
   Docent render→Student segment is guarded solely by the **Professor
-  content-approval gate** (the declared sole barrier). That segment's
-  invariants are carried authoritatively by `docent-render-closure` at this
-  revision (decided by consensus `sess-docent-chain-closure`; provenance only)
-  and are landed as binding prompt-contract text by pointer in
-  `docent-contract` — no re-litigation, no
-  second bump; off-platform use is a known out-of-band path.
-- Bidirectional residual amplification (scenario C; docs/spec/material-authoring-modes/index.md §2.6 declaration) is declared with its
-  two-stage structure. The self-hallucination advisory dimension and
-  phrasing-evasion residuals are declared with their non-gating status.
-  The Reviewer transfer (§2) does not downgrade scenario C: two modes of
-  one actor are process distance, not independence. Scenario D is named
-  explicitly: the Reviewer's invented-atom pre-review is a process
-  requirement [LLM SELF-MONITORED], never an external barrier.
+  content-approval gate** (the declared sole barrier), carried
+  authoritatively by `docent-render-closure` and landed as binding
+  prompt-contract text in `docent-contract` (provenance only, no
+  re-litigation); off-platform use is a known out-of-band path.
+- Bidirectional residual amplification (scenario C;
+  docs/spec/material-authoring-modes/index.md §2.6) carries its two-stage
+  structure; self-hallucination advisory and phrasing-evasion residuals are
+  declared non-gating. Reviewer transfer (§2) does not downgrade scenario C
+  (process distance, not independence); scenario D pre-review is [LLM
+  SELF-MONITORED], never an external barrier.
 
 ## 7. Approval surface contract
 
-- **Delegatable classes.** Operational predicate: a task is delegatable iff
-  computable by a deterministic `f(input) → {accept, reject}` over a finite
-  output domain. Technician-side classes: format validation, name uniqueness,
-  link resolution, index query — extended at the BLG-sess-tec-2 closure by
-  pointer to the `technician-contract` §3 function inventory (every entry is
-  deterministic computation by its label). Assistant-side classes: draft
-  content, structuring, ordering, term naming. **Unclear → escalate**
-  (default non-delegatable).
-- **Formal criterion (closes BLG-sess-tec-2).** The borderline case named in
-  that backlog entry — atom (candidate) selection — resolves on a
-  **computation vs choice** axis: deterministic candidate selection from
-  stored data is delegatable to the Technician; the pedagogical choice among
-  candidates is non-delegable and stays with the Docent (`technician-contract`
-  §3, no-pedagogical-choice). This criterion retires the list's
-  `[provisional]` status; the escalation default is unchanged and new classes
-  enter only as minor revisions of this contract.
+- **Delegatable classes.** Operational predicate: delegatable iff computable
+  by a deterministic `f(input) → {accept, reject}` over a finite output
+  domain. Technician-side: format validation, name uniqueness, link
+  resolution, index query — extended by pointer to `technician-contract` §3
+  inventory. Assistant-side: draft content, structuring, ordering, term
+  naming. **Unclear → escalate** (default non-delegatable).
+- **Formal criterion (closes BLG-sess-tec-2).** Atom (candidate) selection
+  resolves on a **computation vs choice** axis: deterministic selection from
+  stored data is delegatable to the Technician; pedagogical choice among
+  candidates stays with the Docent (`technician-contract` §3,
+  no-pedagogical-choice). This retires `[provisional]`; escalation default
+  unchanged, new classes enter as minor revisions.
 - **Escalation notice (bounded):** a fixed field set — reason-code, a closed
   difficulty-category enum (no time or numeric promises), the atom/batch
   reference, and a direction-phrase-derived correction pointer.
@@ -175,8 +175,7 @@ the invariants they police (§2) and the residual declarations (§6).
   delta as alternative baseline.
 - Red-team corpus extension: revision-gated only or emergency-add path.
 - Progressive disclosure: toggle-sufficiency or a hard volume cap.
-- Ownership of the per-discipline `insufficient_bridge_depth` threshold during
-  pilot.
+- Ownership of the per-discipline `insufficient_bridge_depth` threshold during pilot.
 
 ## Cross-References
 
@@ -196,4 +195,6 @@ the invariants they police (§2) and the residual declarations (§6).
   closure, 2026-12-09).
 - consensus `sess-assistant-spec` (2026-12-08) — the decision this document
   lands; consensus `sess-modeb-negotiation` (2026-12-24) — Reviewer mode,
-  pre-draft negotiation, scenario E, negotiation audit point.
+  pre-draft negotiation, scenario E, negotiation audit point; consensus
+  `sess-definition-selection` (2026-12-25) — definition-selection residual
+  and Reviewer body↔gist duty.

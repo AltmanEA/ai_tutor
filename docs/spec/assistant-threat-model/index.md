@@ -1,6 +1,6 @@
 # Assistant Threat Model
 id: assistant-threat-model
-Version: 0.2.0
+Version: 0.3.0
 Status: draft
 Abstraction: format
 changelog-path: CHANGELOGS/assistant-threat-model.changes.md
@@ -45,9 +45,10 @@ declared, never gated.
     advisory self-hallucination signals
     (docs/spec/assistant-contract/index.md §2).
   - *E — proposal-payload injection (consensus `sess-modeb-negotiation`):*
-    free-text negotiation proposal fields (contested items, rationales,
-    translation clarifications;
-    docs/spec/material-authoring-negotiation/index.md §1) carry
+    **any free-text field of the negotiation proposal payload** — by class,
+    not a named list: `definition_gist`, `methodology_direction`, contested
+    items, rationales, translation clarifications
+    (docs/spec/material-authoring-negotiation/index.md §1) — carries
     instruction-shaped spans before any submission exists; A/B carriers are
     submission-schema elements and do not cover the proposal. Defense: the A
     carry-in invariant applied **two-stage** — elimination runs on the
@@ -72,7 +73,8 @@ declared, never gated.
   never gating.
 - **Negotiation audit point** (consensus `sess-modeb-negotiation`): proposal
   **form** checks (closed fields, enum values, no extras, rationale present
-  per invented atom;
+  per invented atom, one-line `definition_gist` without `{}` syntax or atom
+  markers, one-line `methodology_direction`;
   docs/spec/material-authoring-negotiation/index.md §1) run on structured
   payloads as [MACHINE ENFORCED] **on this audit-package path only**;
   content completeness stays [PROSE POLICY] / [LLM SELF-MONITORED]; the
@@ -90,4 +92,6 @@ declared, never gated.
 - docs/spec/examiner-contract/index.md §8 — the pre-pilot-audit precedent.
 - consensus `sess-assistant-spec` (2026-12-08) — threat model and corpus
   as decided; consensus `sess-modeb-negotiation` (2026-12-24) — scenario
-  E, negotiation audit point, and this document's split.
+  E, negotiation audit point, and this document's split; consensus
+  `sess-definition-selection` (2026-12-25) — scenario E field-class rule
+  covering `definition_gist` and `methodology_direction`.
