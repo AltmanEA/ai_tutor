@@ -730,7 +730,20 @@ pass Council before code, per the boundary litmus.
         reconcile_fixation; README step 6 + D6 vocabulary + inventory
         rows; .gitignore .technician/; plus 6983f18 skeleton samples
         removed, 5cd63ef glossary PROMPT tracked)
- 5. [ ] Return to pilot: forward-built first batch through the real path;
+ 5. [x] Return to pilot: ACCEPTED 2026-12-25 — pilot agent executed the
+        batch git-act per pilot AGENTS rule 7 (pilot commit 803586a
+        "materials: batch 8f8da68c-... — компоненты.md,
+        импорт-и-экспорт-компонентов.md", 2 files +129); operator-side
+        verification: fixation "fixed" in meta, reconcile_fixation honest
+        no-op (fixed 0 / still_pending 0 / pending_git_commit 0),
+        evaluate_checkpoint checkpoint-passed with pending 0, git
+        ls-files leak-scan clean (no mat_*/crj in git), .technician/
+        fully ignored (git status --ignored shows whole region),
+        materials/ non-empty in git with pedagogical Unicode slug names;
+        working tree clean. First symptom from pilot-001 (empty
+        materials/, "no publish function") closed end-to-end.
+        Original plan line follows: forward-built first batch through
+        the real path;
         acceptance = `materials/` non-empty in git with pedagogical file
         names, `.technician/` fully ignored. OPERATOR RULING 2026-12-25
         (amendment to 3А, recorded in pilot AGENTS rule 7): the batch
