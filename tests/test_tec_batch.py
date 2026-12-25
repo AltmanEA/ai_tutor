@@ -1595,5 +1595,217 @@ class SweepHookTest(unittest.TestCase):
                          [batch_id])
 
 
+# ===========================================================================
+# Follow-up cycle impl-run-2026-12-25T00-05-00-1 (target-task 3b) — argv
+# coexistence of --data-dir and --authoring-dir. One shared strict scanner
+# replaces the two positional mirrors: both flags recognized in free order,
+# malformed argv -> BOTH parsers return None (fail-closed contamination).
+# Existing classes above are untouched; symbols resolve lazily inside
+# methods so this module stays importable against the pre-implementation
+# tree (the new tests go red one by one — expected red: the coexistence
+# assertions, today `_parse_data_dir(["--data-dir", D, "--authoring-dir", A])`
+# returns None). Sleeping is forbidden.
+# ===========================================================================
+
+
+class ArgvCoexistenceTest(unittest.TestCase):
+    """Acceptance criteria 1–3: coexistence, contamination matrix, pinned
+    single-flag regression. Pure in-process parse tests over
+    technician.cli._parse_data_dir / _parse_authoring_dir."""
+
+    DATA_DIR = "/tmp/argv-coexist-data"
+    AUTHORING_DIR = "/tmp/argv-coexist-authoring"
+
+    def assert_both_none(self, argv):
+        """One verdict for the whole argv: BOTH parsers return None."""
+        from technician import cli
+        self.assertIsNone(
+            cli._parse_data_dir(argv),
+            "malformed argv %r must poison _parse_data_dir (both parsers "
+            "share one verdict)" % (argv,))
+        self.assertIsNone(
+            cli._parse_authoring_dir(argv),
+            "malformed argv %r must poison _parse_authoring_dir (both "
+            "parsers share one verdict)" % (argv,))
+
+    # -- AC 1: coexistence, free order both ways -----------------------------
+
+    def test_data_dir_first_coexistence(self):
+        from technician import cli
+        argv = ["--data-dir", self.DATA_DIR,
+                "--authoring-dir", self.AUTHORING_DIR]
+        self.assertEqual(cli._parse_data_dir(argv), self.DATA_DIR)
+        self.assertEqual(cli._parse_authoring_dir(argv), self.AUTHORING_DIR)
+
+    def test_authoring_dir_first_coexistence(self):
+        # Mirrored order: identical verdicts (flag order is free).
+        from technician import cli
+        argv = ["--authoring-dir", self.AUTHORING_DIR,
+                "--data-dir", self.DATA_DIR]
+        self.assertEqual(cli._parse_data_dir(argv), self.DATA_DIR)
+        self.assertEqual(cli._parse_authoring_dir(argv), self.AUTHORING_DIR)
+
+    # -- AC 2: contamination matrix (each case poisons BOTH parsers) --------
+
+    def test_unknown_flag_poisons_both_parsers(self):
+        self.assert_both_none(
+            ["--data-dir", self.DATA_DIR, "--bogus", self.AUTHORING_DIR])
+        self.assert_both_none(
+            ["--authoring-dir", self.AUTHORING_DIR, "--bogus", self.DATA_DIR])
+
+    def test_duplicate_flag_poisons_both_parsers(self):
+        self.assert_both_none(["--data-dir", self.DATA_DIR,
+                               "--data-dir", "/tmp/argv-coexist-etc"])
+        self.assert_both_none(["--authoring-dir", self.AUTHORING_DIR,
+                               "--authoring-dir", "/tmp/argv-coexist-etc"])
+
+    def test_missing_value_trailing_flag_poisons_both_parsers(self):
+        # Recognized flag at the tail with NO value token after it.
+        self.assert_both_none(["--authoring-dir", self.AUTHORING_DIR,
+                               "--data-dir"])
+
+    def test_flag_in_value_slot_poisons_both_parsers(self):
+        self.assert_both_none(["--data-dir", "--authoring-dir",
+                               self.AUTHORING_DIR])
+        self.assert_both_none(["--authoring-dir", "--data-dir",
+                               self.DATA_DIR])
+
+    def test_stray_positional_poisons_both_parsers(self):
+        self.assert_both_none(["--data-dir", self.DATA_DIR, "foo"])
+        self.assert_both_none(["foo"])
+
+    # -- AC 3: today's pinned parse posture preserved (regression) ----------
+
+    def test_pinned_single_flag_posture_preserved(self):
+        from technician import cli
+        # The authoring flag alone still parses.
+        self.assertEqual(
+            cli._parse_authoring_dir(["--authoring-dir", self.AUTHORING_DIR]),
+            self.AUTHORING_DIR)
+        # Bare flag without value -> None.
+        self.assertIsNone(cli._parse_authoring_dir(["--authoring-dir"]))
+        # Flag in value slot -> None.
+        self.assertIsNone(
+            cli._parse_authoring_dir(["--authoring-dir", "--data-dir"]))
+        # The data flag alone: data parses, authoring stays None.
+        self.assertEqual(
+            cli._parse_data_dir(["--data-dir", self.DATA_DIR]),
+            self.DATA_DIR)
+        self.assertIsNone(
+            cli._parse_authoring_dir(["--data-dir", self.DATA_DIR]),
+            "data-dir-only argv must NOT yield an authoring dir")
+        # None / empty argv -> None from both parsers.
+        for parser in (cli._parse_data_dir, cli._parse_authoring_dir):
+            self.assertIsNone(parser(None))
+            self.assertIsNone(parser([]))
+
+
+# ---------------------------------------------------------------------------
+# AC 4: end-to-end subprocess with BOTH flags — `python3 -m technician
+# --data-dir D --authoring-dir A` performs the primary operation AND sweeps
+# an aged staged batch in A. Mirrors the tests/test_tec_cli_dispatch.py
+# `_run` subprocess pattern; helper fixtures (_aged_batch, subtree_ids,
+# crj_entries, iter_strings) reused from the upper section of this file.
+# The step_id is unique per invocation (uuid4) — the tec.write.step-id-reused
+# gate refuses a second call with the same step_id in one store.
+# ---------------------------------------------------------------------------
+
+
+class ArgvCoexistenceE2ETest(unittest.TestCase):
+    """Acceptance criterion 4: combined-flag subprocess sweep, mirrored
+    order identical. RED until implementation (today the combined argv
+    parses to (None, None): the store operation exits 6 and no sweep
+    fires)."""
+
+    UUID_B = "123e4567-e89b-42d3-b456-426614187654"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="tec-argv-coexist-e2e-")
+        self.addCleanup(self.tmp.cleanup)
+        self.data_dir = os.path.join(self.tmp.name, "data")
+        self.authoring_dir = os.path.join(self.tmp.name, "authoring")
+
+    def _repo_root(self):
+        return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def envelope(self, operation, **extra):
+        """Valid tec-in-v1 announce envelope; step_id is a fresh uuid4 per
+        call (never reused within one store — tec.write.step-id-reused)."""
+        return {
+            "schema_version": "1.0",
+            "step_id": str(uuid.uuid4()),
+            "scope": {"student_scope": self.UUID_B},
+            "data": dict({"operation": operation}, **extra),
+        }
+
+    def run_cli(self, argv, payload):
+        """Invoke `python3 -m technician <argv>` with the JSON payload on
+        stdin from the repo root (zero-install posture, as in
+        tests/test_tec_cli_dispatch.py)."""
+        import subprocess
+        import sys as _sys
+        proc = subprocess.run(
+            [_sys.executable, "-m", "technician"] + argv,
+            input=json.dumps(payload), capture_output=True, text=True,
+            cwd=self._repo_root(), timeout=60,
+        )
+        return proc
+
+    def assert_primary_and_sweep(self, proc):
+        """Shared assertions: primary accept untouched + the aged staged
+        batch in the authoring region was swept with operational_timeout."""
+        self.assertEqual(proc.returncode, 0,
+                         f"stderr: {proc.stderr!r}\nstdout: {proc.stdout!r}")
+        out = json.loads(proc.stdout)
+        self.assertEqual(out["result"]["code"], "tec.write.accepted")
+        # The aged batch was swept out of staging into discarded...
+        self.assertEqual(subtree_ids(self.authoring_dir, "staging"), [],
+                         "the aged staged batch must be swept")
+        # ...and the CRJ carries exactly one batch_discarded event with
+        # cause operational_timeout.
+        events = [entry for entry in crj_entries(self.authoring_dir)
+                  if entry.get("kind") == "mat.batch_discarded"]
+        self.assertEqual(len(events), 1,
+                         "exactly one batch_discarded CRJ event per sweep")
+        self.assertIn("operational_timeout", list(iter_strings(events[0])))
+        return out
+
+    def test_combined_flags_primary_and_sweep_data_dir_first(self):
+        os.makedirs(self.authoring_dir, exist_ok=True)
+        batch_id = _aged_batch(self.authoring_dir)
+        proc = self.run_cli(
+            ["--data-dir", self.data_dir, "--authoring-dir",
+             self.authoring_dir],
+            self.envelope("announce", declared_token_count="4"))
+        out = self.assert_primary_and_sweep(proc)
+        # Positive control: the swept batch is the one we aged (it is the
+        # only batch that ever entered the authoring region).
+        self.assertIn(batch_id, subtree_ids(self.authoring_dir, "discarded"),
+                      "the aged batch must land in mat_discarded")
+        # The primary operation really ran against the data dir: the store
+        # journal grew under --data-dir.
+        self.assertTrue(os.path.isfile(os.path.join(self.data_dir,
+                                                    "cj.jsonl")),
+                        "the primary store operation must journal under "
+                        "--data-dir")
+        self.assertRegex(out["journal_ref"]["entry_hash"], r"^[0-9a-f]{64}$")
+
+    def test_combined_flags_primary_and_sweep_authoring_dir_first(self):
+        # Mirrored argv order: identical outcome.
+        os.makedirs(self.authoring_dir, exist_ok=True)
+        batch_id = _aged_batch(self.authoring_dir)
+        proc = self.run_cli(
+            ["--authoring-dir", self.authoring_dir, "--data-dir",
+             self.data_dir],
+            self.envelope("announce", declared_token_count="4"))
+        self.assert_primary_and_sweep(proc)
+        self.assertIn(batch_id, subtree_ids(self.authoring_dir, "discarded"),
+                      "the aged batch must land in mat_discarded")
+        self.assertTrue(os.path.isfile(os.path.join(self.data_dir,
+                                                    "cj.jsonl")),
+                        "the primary store operation must journal under "
+                        "--data-dir")
+
+
 if __name__ == "__main__":
     unittest.main()

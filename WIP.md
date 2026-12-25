@@ -582,12 +582,26 @@ pass Council before code, per the boundary litmus.
        (role-boundary breach, operator-reviewable — original 52 tests
        byte-identical, diff additive-only); cosmetic: teardown generic
        except reuses the already-purged code for collateral faults.
- 3b. [ ] argv-flag coexistence: `--data-dir` and `--authoring-dir` are
+ 3b. [x] argv-flag coexistence: `--data-dir` and `--authoring-dir` are
        mutually exclusive by the mirrored parser posture (each returns
        None when the other flag is present) — the pilot's combined
        append+sweep call needs both; relaxation touches the pinned
        `_parse_data_dir` behavior (test-pinned), needs a decided posture
-       (extend both parsers to skip-foreign tokens) via a small cycle
+       (extend both parsers to skip-foreign tokens) via a small cycle —
+       done 2026-12-25: cycle `impl-run-2026-12-25T00-05-00-1` GREEN
+       iteration 1 (10 new tests, full suite 550 green). Decided posture
+       (target-task binding): one shared strict scanner
+       (`_scan_argv_flags`, closed recognized set) replaces the two
+       positional mirrors — flags coexist in free order, each at most
+       once immediately before its value; any unknown `--…` token,
+       duplicate flag, missing/flag-in-value slot, or stray positional
+       makes the WHOLE argv malformed -> BOTH parsers None (symmetric
+       fail-closed contamination). Deliberate tightening vs the old
+       `--data-dir` path: a positional stray after the value now
+       poisons the argv (was silently tolerated); pinned red-first by
+       the new tests, no existing caller depended on it. End-to-end
+       combined-flag subprocess tests (primary + sweep in one call)
+       green both orders.
 4. [ ] Return to pilot: run the forward-built first batch through the real
        submission path (unblocks "Pilot probe remediation" item 4 and
        "Pilot course creation" item 3 submission step); remove the pilot

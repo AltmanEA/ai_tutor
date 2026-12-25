@@ -104,37 +104,77 @@ def _identity_digest(envelope):
     })
 
 
+# WIP 3b (target-task impl-run-2026-12-25T00-05-00-1, decided posture): the
+# closed set of recognized CLI flag tokens. Both flags live in ONE argv, in
+# free order; the scanner below is the single source of their verdicts.
+_RECOGNIZED_FLAGS = ("--data-dir", "--authoring-dir")
+
+
+def _scan_argv_flags(argv):
+    """Strict argv scanner for the recognized flag tokens (WIP 3b decided
+    posture — ONE verdict for the whole argv, shared by both parsers).
+
+    Returns a dict {flag_token: value_or_None} for a CLEAN argv (each
+    recognized flag yields its value, or None when the flag is absent), or
+    None when the argv is MALFORMED. Malformed conditions (any of):
+    - an unrecognized token starting with ``--`` (unknown flag);
+    - a recognized flag repeated (at most one occurrence each);
+    - a recognized flag not immediately followed by exactly one value token;
+    - a value token that is empty or starts with ``--`` (flag in value slot);
+    - a stray non-``--`` token outside any value slot (no positional strays).
+
+    None and [] are CLEAN (no flags, no strays) -> {flag: None for all}.
+    Malformed -> None: fail-closed contamination, symmetric across parsers.
+    """
+    if argv is None:
+        return None
+    values = {flag: None for flag in _RECOGNIZED_FLAGS}
+    tokens = list(argv)
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+        if token.startswith("--"):
+            if token not in _RECOGNIZED_FLAGS:
+                return None                    # unknown flag -> malformed
+            if values[token] is not None:
+                return None                    # duplicate flag -> malformed
+            if i + 1 >= len(tokens):
+                return None                    # trailing flag, no value
+            value = tokens[i + 1]
+            if not value or value.startswith("--"):
+                return None                    # empty or flag-in-value slot
+            values[token] = value
+            i += 2
+            continue
+        # Not a flag: only legal inside a value slot, which the loop above
+        # already consumes — a non-``--`` token here is a positional stray.
+        return None
+    return values
+
+
 def _parse_data_dir(argv):
-    """Parse the optional ``--data-dir <path>`` argv flag (target-task
-    pre-approval). Any malformed/unknown argv falls through safely: no value
-    follows the flag, or unknown tokens present -> None (a fail-closed
-    direction: operations needing a directory then exit 6 without writing
-    anywhere, rather than guessing)."""
-    if argv is None or len(argv) < 2:
+    """Parse the optional ``--data-dir <path>`` flag (WIP 3b: shared strict
+    scanner, target-task impl-run-2026-12-25T00-05-00-1). Both flags coexist
+    in one argv in free order; malformed argv (unknown flag, duplicate flag,
+    missing value, stray positional, ...) yields None for BOTH parsers — a
+    fail-closed direction: operations needing a directory then exit 6 without
+    writing anywhere, rather than guessing."""
+    verdict = _scan_argv_flags(argv)
+    if verdict is None:
         return None
-    head, first = argv[0], argv[1]
-    if head != "--data-dir" or not first or first.startswith("--"):
-        return None
-    if any(token.startswith("--") for token in argv[2:]):
-        return None
-    return first
+    return verdict["--data-dir"]
 
 
 def _parse_authoring_dir(argv):
-    """Parse the optional ``--authoring-dir <path>`` argv flag (follow-up
-    obligation 1: the piggyback sweep's course authoring region). EXACT
-    sibling mirror of ``_parse_data_dir``: any malformed/unknown argv falls
-    through safely — no value follows the flag, or unknown tokens present ->
-    None (a fail-closed direction: None means NO sweep and zero side
-    effects, rather than guessing)."""
-    if argv is None or len(argv) < 2:
+    """Parse the optional ``--authoring-dir <path>`` flag (WIP 3b: shared
+    strict scanner — the piggyback sweep's course authoring region, target-
+    task impl-run-2026-12-25T00-05-00-1). Sibling of ``_parse_data_dir``
+    over the SAME single verdict: malformed argv -> None means NO sweep and
+    zero side effects, rather than guessing."""
+    verdict = _scan_argv_flags(argv)
+    if verdict is None:
         return None
-    head, first = argv[0], argv[1]
-    if head != "--authoring-dir" or not first or first.startswith("--"):
-        return None
-    if any(token.startswith("--") for token in argv[2:]):
-        return None
-    return first
+    return verdict["--authoring-dir"]
 
 
 def _typed_int(value):
