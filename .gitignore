@@ -16,3 +16,6 @@ sessions/**
 .council-rollback-*/
 .council/telemetry/**/*.jsonl
 **/techdoc-translator/.env
+
+# Temporary session dumps (operator scratch)
+tmp/
